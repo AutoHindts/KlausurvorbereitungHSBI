@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="carbon">
+<title>SQL-Lernstudio — Datenbanken-Praktikum (HSBI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface-container-low: #f4f4f4;
+  --surface-container: #f4f4f4;
+  --surface-container-high: #e0e0e0;
+  --on-surface: #161616;
+  --on-surface-variant: #525252;
+  --outline: #8d8d8d;
+  --outline-variant: #e0e0e0;
+  --primary: #0f62fe;
+  --on-primary: #ffffff;
+  --primary-container: #d0e2ff;
+  --on-primary-container: #161616;
+  --secondary: #6f6f6f;
+  --tertiary: #198038;
+  --error: #da1e28;
+  --on-error: #ffffff;
+  --positive: #198038;
+  --positive-bg: #defbe6;
+  --warning: #b28600;
+  --warning-bg: #fcf4d6;
+  --error-bg: #fff1f1;
+  --focus: #0f62fe;
+
+  --code-bg: #f4f4f4;
+  --code-kw: #0f62fe;
+  --code-fn: #6929c4;
+  --code-str: #198038;
+  --code-num: #9f1853;
+  --code-cmt: #6f6f6f;
+
+  --data-1: #0f62fe;
+  --data-2: #6929c4;
+  --data-3: #005d5d;
+  --data-4: #9f1853;
+  --data-context: #8d8d8d;
+
+  --font-headline: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #161616;
+  --surface-container-low: #262626;
+  --surface-container: #262626;
+  --surface-container-high: #393939;
+  --on-surface: #f4f4f4;
+  --on-surface-variant: #c6c6c6;
+  --outline: #8d8d8d;
+  --outline-variant: #393939;
+  --primary: #78a9ff;
+  --on-primary: #161616;
+  --primary-container: #002d9c;
+  --on-primary-container: #f4f4f4;
+  --secondary: #a8a8a8;
+  --tertiary: #42be65;
+  --error: #ff8389;
+  --on-error: #161616;
+  --positive: #42be65;
+  --positive-bg: #07190d;
+  --warning: #f1c21b;
+  --warning-bg: #241b00;
+  --error-bg: #2d0709;
+  --focus: #78a9ff;
+
+  --code-bg: #262626;
+  --code-kw: #78a9ff;
+  --code-fn: #be95ff;
+  --code-str: #42be65;
+  --code-num: #ff7eb6;
+  --code-cmt: #a8a8a8;
+
+  --shadow-1: 0 2px 6px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  background: var(--background);
+  color: var(--on-surface);
+  transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.app-shell * { min-width: 0; }
+
+.sidebar {
+  background: var(--surface-container);
+  border-right: var(--rule);
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.brand-block {
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-md);
+}
+.brand-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+.brand-title {
+  font-family: var(--font-headline);
+  font-weight: 300;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  margin: 0;
+}
+.brand-title strong { font-weight: 600; }
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.nav-btn:hover { background: var(--surface-container-high); }
+.nav-btn.is-active {
+  background: var(--background);
+  border-left: var(--indicator);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.sidebar-section {
+  border-top: var(--rule);
+  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-container-high);
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  border-bottom: var(--rule);
+  background: var(--background);
+}
+
+.mobile-nav-row {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container);
+  border-bottom: var(--rule);
+}
+
+.content-wrap {
+  padding: var(--space-xl);
+  max-width: 1180px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.headline {
+  font-family: var(--font-headline);
+  font-weight: 300;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  margin: 0;
+}
+.headline strong { font-weight: 600; }
+
+.section-head {
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-sm);
+  margin: 0 0 var(--space-md) 0;
+  font-size: var(--headline-size);
+  font-weight: 600;
+}
+.sub-head {
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.lead-text {
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-xs) 0 0 0;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.kpi-tile {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.kpi-tile.is-key { border-bottom: var(--indicator); }
+.key-value {
+  font-family: var(--font-label);
+  font-weight: 300;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.layer {
+  background: var(--surface-container);
+  padding: var(--space-md);
+}
+.layer .layer { background: var(--surface-container-high); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 40px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: color-mix(in srgb, var(--primary), var(--on-surface) 20%); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover { background: var(--primary-container); color: var(--on-primary-container); }
+.btn-ghost {
+  background: transparent;
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-ghost:hover { background: var(--surface-container-high); }
+.btn-sm { min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: var(--rule);
+  gap: var(--space-xs);
+}
+.tab-btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+.tab-btn:hover { color: var(--on-surface); background: var(--surface-container); }
+.tab-btn.is-active {
+  color: var(--on-surface);
+  font-weight: 600;
+  border-bottom: var(--indicator);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.tag-neutral { background: var(--surface-container-high); color: var(--on-surface); }
+.tag-ok { background: var(--positive-bg); color: var(--positive); }
+.tag-warn { background: var(--warning-bg); color: var(--warning); }
+.tag-err { background: var(--error-bg); color: var(--error); }
+
+.notice {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  border-left: 3px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.notice-warn { border-left-color: var(--error); background: var(--error-bg); }
+.notice-tip { border-left-color: var(--tertiary); background: var(--positive-bg); }
+.notice-oracle { border-left-color: var(--warning); background: var(--warning-bg); }
+
+.code-block-wrap {
+  position: relative;
+  background: var(--code-bg);
+  border-left: 2px solid var(--outline);
+  margin: var(--space-sm) 0;
+}
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border-bottom: var(--rule);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+pre.sql-code {
+  margin: 0;
+  padding: var(--space-md);
+  overflow-x: auto;
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--on-surface);
+  white-space: pre;
+}
+.tok-kw { color: var(--code-kw); font-weight: 600; }
+.tok-fn { color: var(--code-fn); font-weight: 500; }
+.tok-str { color: var(--code-str); }
+.tok-num { color: var(--code-num); }
+.tok-cmt { color: var(--code-cmt); font-style: italic; }
+
+.table-scroll { width: 100%; overflow-x: auto; }
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+table.data-table thead th {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule);
+}
+table.data-table tbody td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule);
+  vertical-align: top;
+}
+table.data-table tbody tr:nth-child(even) { background: var(--surface-container-low); }
+table.data-table td.num, table.data-table th.num {
+  text-align: right;
+  font-family: var(--font-label);
+}
+.null-val {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  font-style: italic;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.field-input, .field-select, .field-textarea {
+  min-height: 40px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 0;
+  border-bottom: var(--field-rule);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9375rem;
+}
+.field-select { padding-right: 2.25rem; }
+.field-textarea {
+  min-height: 110px;
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  resize: vertical;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.split-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.split-equal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--surface-container);
+  border-bottom: var(--rule);
+  cursor: pointer;
+}
+.checklist-item:hover { background: var(--surface-container-high); }
+.checklist-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.checklist-item.is-done .check-title {
+  text-decoration: line-through;
+  color: var(--on-surface-variant);
+}
+
+.module-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.module-toc {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-container);
+}
+.module-toc-btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-left: 2px solid transparent;
+  border-bottom: var(--rule);
+  background: transparent;
+  color: var(--on-surface);
+  text-align: left;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.module-toc-btn:hover { background: var(--surface-container-high); }
+.module-toc-btn.is-active {
+  border-left: var(--indicator);
+  background: var(--background);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.exercise-card {
+  background: var(--surface-container);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  border-left: 3px solid var(--outline);
+}
+.exercise-card.is-solved { border-left-color: var(--positive); }
+
+.flashcard {
+  background: var(--surface-container);
+  border-top: var(--indicator);
+  padding: var(--space-xl);
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.exec-step-row {
+  display: grid;
+  grid-template-columns: 44px 130px minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule);
+  align-items: center;
+  cursor: pointer;
+}
+.exec-step-row.is-active { background: var(--primary-container); color: var(--on-primary-container); }
+
+.schema-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--surface-container);
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 920px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .mobile-nav-row { display: flex; }
+  .module-layout { grid-template-columns: 1fr; }
+  .split-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .content-wrap { padding: var(--space-md); }
+  .top-bar { padding: var(--space-md); }
+  .exec-step-row { grid-template-columns: 36px minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Hauptnavigation">
+    <div class="brand-block">
+      <p class="brand-kicker">HSBI · Modul Datenbanken</p>
+      <h1 class="brand-title">SQL <strong>Lernstudio</strong></h1>
+    </div>
+
+    <nav class="nav-list">
+      <button class="nav-btn is-active" data-view="dashboard" onclick="switchView('dashboard')">
+        <i class="ti ti-layout-dashboard" aria-hidden="true"></i>
+        <span>Dashboard &amp; Lernplan</span>
+      </button>
+      <button class="nav-btn" data-view="modules" onclick="switchView('modules')">
+        <i class="ti ti-book-2" aria-hidden="true"></i>
+        <span>Themen &amp; Cheat-Sheets</span>
+      </button>
+      <button class="nav-btn" data-view="trainer" onclick="switchView('trainer')">
+        <i class="ti ti-code" aria-hidden="true"></i>
+        <span>Übungs-Trainer</span>
+      </button>
+      <button class="nav-btn" data-view="exam" onclick="switchView('exam')">
+        <i class="ti ti-cards" aria-hidden="true"></i>
+        <span>Karten &amp; Probeklausur</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-section">
+      <span class="label">Gesamtfortschritt</span>
+      <div class="progress-bar-track" aria-hidden="true">
+        <div class="progress-bar-fill" id="sidebar-progress-fill" style="width: 0%;"></div>
+      </div>
+      <div id="sidebar-progress-text" style="font-size: 0.8125rem; color: var(--on-surface-variant);">0% abgeschlossen</div>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="label">Dialekt-Fokus</span>
+      <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">
+        <strong>Oracle SQL</strong> (SQL Developer)<br>
+        Fallstudien: <code>BestConsult</code> &amp; <code>BestCar</code>
+      </div>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: auto;">
+      <button class="btn btn-ghost btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+        <i class="ti ti-refresh" aria-hidden="true"></i>
+        <span>Lernstand zurücksetzen</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="top-bar">
+      <div>
+        <span class="label" id="topbar-context">Prüfungsvorbereitung · Probeklausur &amp; Hauptklausur</span>
+        <div style="font-size: 0.875rem; color: var(--on-surface-variant);" id="topbar-status">Lernstand wird lokal im Notebook gespeichert</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm" id="theme-toggle-btn" onclick="toggleTheme()">
+          <i class="ti ti-moon" id="theme-icon" aria-hidden="true"></i>
+          <span id="theme-label">Dark Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav-row" aria-label="Mobile Navigation">
+      <button class="btn btn-sm btn-ghost is-active-mob" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</button>
+      <button class="btn btn-sm btn-ghost" data-view="modules" onclick="switchView('modules')">Themen</button>
+      <button class="btn btn-sm btn-ghost" data-view="trainer" onclick="switchView('trainer')">Trainer</button>
+      <button class="btn btn-sm btn-ghost" data-view="exam" onclick="switchView('exam')">Klausur</button>
+    </nav>
+
+    <main class="content-wrap">
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view-panel">
+        <div>
+          <h2 class="headline">Prüfungsvorbereitung <strong>SQL-Praktikum</strong></h2>
+          <p class="lead-text">Alle Inhalte, Tabellen und Aufgaben aus den Praktikumseinheiten SQL-1 bis SQL-8 — optimiert für das Schreiben von Oracle-SQL-Abfragen auf Papier und das sichere Vorhersagen von Ergebnissen.</p>
+        </div>
+
+        <div class="kpi-grid" id="dashboard-kpis"></div>
+
+        <div class="split-2">
+          <div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <h3 class="section-head" style="margin: 0; border: 0; padding: 0;">Lernplan nach Zieltermin</h3>
+              <div class="btn-row">
+                <button class="btn btn-sm" id="plan-btn-48h" onclick="setPlanMode('48h')">48h-Sprint (Probeklausur)</button>
+                <button class="btn btn-sm btn-secondary" id="plan-btn-15d" onclick="setPlanMode('15d')">15-Tage-Vertiefung</button>
+              </div>
+            </div>
+            <div id="plan-list"></div>
+          </div>
+
+          <div>
+            <h3 class="section-head">Schemadiagramm BestConsult</h3>
+            <svg class="schema-svg" viewBox="0 0 520 360" role="img" aria-label="Relationenschema BestConsult: NL, PRJ, MA, TASK mit Primär- und Fremdschlüsseln">
+              <defs>
+                <marker id="arrow-fk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+                </marker>
+              </defs>
+              <!-- NL -->
+              <g transform="translate(20,20)">
+                <rect width="190" height="106" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect width="190" height="28" fill="var(--primary)"/>
+                <text x="10" y="19" fill="var(--on-primary)" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">NL (Niederlassung)</text>
+                <text x="10" y="48" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11.5"><tspan font-weight="700">PK</tspan> nlnr (NUMBER(2))</text>
+                <text x="10" y="68" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11.5">   bezeichnung</text>
+                <text x="10" y="88" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11.5">   sitz</text>
+              </g>
+              <!-- PRJ -->
+              <g transform="translate(300,20)">
+                <rect width="200" height="126" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect width="200" height="28" fill="var(--primary)"/>
+                <text x="10" y="19" fill="var(--on-primary)" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">PRJ (Projekt)</text>
+                <text x="10" y="48" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11.5"><tspan font-weight="700">PK</tspan> prjnr</text>
+                <text x="10" y="68" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="11.5"><tspan font-weight="700">FK</tspan> nlnr → NL</text>
+                <text x="10" y="88" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11.5">   kdnr</text>
+                <text x="10" y="108" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11.5">   titel</text>
+              </g>
+              <!-- MA -->
+              <g transform="translate(20,175)">
+                <rect width="215" height="166" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect width="215" height="28" fill="var(--primary)"/>
+                <text x="10" y="19" fill="var(--on-primary)" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">MA (Mitarbeiter)</text>
+                <text x="10" y="48" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11.5"><tspan font-weight="700">PK</tspan> manr</text>
+                <text x="10" y="66" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11.5">   name, job</text>
+                <text x="10" y="84" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="11.5"><tspan font-weight="700">FK1</tspan> vorgnr → MA (NULL mögl.)</text>
+                <text x="10" y="102" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11.5">   gehalt</text>
+                <text x="10" y="120" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11.5">   prov (oft NULL!)</text>
+                <text x="10" y="138" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="11.5"><tspan font-weight="700">FK2</tspan> nlnr → NL</text>
+              </g>
+              <!-- TASK -->
+              <g transform="translate(300,200)">
+                <rect width="200" height="126" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect width="200" height="28" fill="var(--primary)"/>
+                <text x="10" y="19" fill="var(--on-primary)" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">TASK (Tätigkeit)</text>
+                <text x="10" y="48" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="11.5"><tspan font-weight="700">PK,FK</tspan> manr → MA</text>
+                <text x="10" y="68" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="11.5"><tspan font-weight="700">PK,FK</tspan> prjnr → PRJ</text>
+                <text x="10" y="88" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11.5">   dauer (Minuten)</text>
+                <text x="10" y="108" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11.5">   am (Datum)</text>
+              </g>
+              <!-- Connectors -->
+              <g stroke="var(--primary)" stroke-width="1.5" fill="none" style="color: var(--primary);">
+                <line x1="300" y1="84" x2="214" y2="64" marker-end="url(#arrow-fk)"/>
+                <line x1="115" y1="175" x2="115" y2="130" marker-end="url(#arrow-fk)"/>
+                <path d="M 235 256 L 260 256 L 260 218 L 238 218" marker-end="url(#arrow-fk)"/>
+                <line x1="300" y1="244" x2="239" y2="230" marker-end="url(#arrow-fk)"/>
+                <line x1="400" y1="200" x2="400" y2="150" marker-end="url(#arrow-fk)"/>
+              </g>
+            </svg>
+            <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+              Hinweis: In den Aufgabenblättern (SQL-4) gibt es zusätzlich die Übungsdatenbanken <strong>KUNDE/APA</strong> sowie <strong>BestCar</strong> (<code>KATEG</code>, <code>FL</code>, <code>KU</code>, <code>KFZ</code>, <code>BG</code>).
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="section-head">Beispieldaten-Explorer (Quellzustand aus SQL-1-Einleitung)</h3>
+          <div class="tabs-bar" id="schema-table-tabs">
+            <button class="tab-btn is-active" onclick="selectSchemaTable('MA')">MA (20)</button>
+            <button class="tab-btn" onclick="selectSchemaTable('NL')">NL (5)</button>
+            <button class="tab-btn" onclick="selectSchemaTable('PRJ')">PRJ (4)</button>
+            <button class="tab-btn" onclick="selectSchemaTable('TASK')">TASK (24)</button>
+            <button class="tab-btn" onclick="selectSchemaTable('BESTCAR')">BestCar-Schema (DDL)</button>
+          </div>
+          <div id="schema-table-view" style="margin-top: var(--space-md);"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MODULES -->
+      <section id="view-modules" class="view-panel hidden">
+        <div>
+          <h2 class="headline">Themen-Module &amp; <strong>Cheat-Sheets</strong></h2>
+          <p class="lead-text">Kompakte Lernmodule nach Praktikumsblättern — jeweils mit Syntax-Schablone, getestetem Oracle-SQL-Beispiel auf <code>BestConsult</code>, Ergebnistabelle und Klausurfalle.</p>
+        </div>
+
+        <div class="module-layout">
+          <aside class="module-toc" id="module-toc" aria-label="Module"></aside>
+          <div id="module-detail"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: TRAINER -->
+      <section id="view-trainer" class="view-panel hidden">
+        <div>
+          <h2 class="headline">Interaktiver <strong>Übungs-Trainer</strong></h2>
+          <p class="lead-text">Originalaufgaben aus allen Praktikumsblättern (SQL-2 bis SQL-8) plus Zusatzaufgaben, Ergebnis-Vorhersage, Fehleranalyse und Klausel-Zerlegung.</p>
+        </div>
+
+        <div class="tabs-bar" id="trainer-mode-tabs">
+          <button class="tab-btn is-active" onclick="setTrainerMode('catalog')">Aufgabenkatalog</button>
+          <button class="tab-btn" onclick="setTrainerMode('predict')">Ergebnis vorhersagen</button>
+          <button class="tab-btn" onclick="setTrainerMode('debug')">Finde den Fehler</button>
+          <button class="tab-btn" onclick="setTrainerMode('puzzle')">Text → SQL-Puzzle</button>
+        </div>
+
+        <div id="trainer-content"></div>
+      </section>
+
+      <!-- VIEW 4: FLASHCARDS & EXAM -->
+      <section id="view-exam" class="view-panel hidden">
+        <div>
+          <h2 class="headline">Karteikarten &amp; <strong>Probeklausur-Simulator</strong></h2>
+          <p class="lead-text">Aktive Wiederholung wichtiger Unterschiede sowie zeitgesteuerte Klausursimulation mit Auswertung nach Themengebieten.</p>
+        </div>
+
+        <div class="tabs-bar" id="exam-mode-tabs">
+          <button class="tab-btn is-active" onclick="setExamTab('flashcards')">Karteikarten</button>
+          <button class="tab-btn" onclick="setExamTab('simulator')">Probeklausur-Simulator</button>
+        </div>
+
+        <div id="exam-content"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== SOURCE DATA (BestConsult & BestCar) ====================
+const DB_DATA = {
+  NL: {
+    desc: `Niederlassungen von BestConsult. Primärschlüssel: nlnr.`,
+    cols: [`NLNR`, `BEZEICHNUNG`, `SITZ`],
+    types: [`NUMBER(2) PK NN`, `VARCHAR2(20) NN`, `VARCHAR2(20)`],
+    rows: [
+      [10, `Zentrale`, `Berlin`],
+      [20, `SAP`, `Bielefeld`],
+      [30, `Rechenzentrum`, `Dortmund`],
+      [40, `Netzwerk`, `Hamburg`],
+      [50, `Education`, `Münster`]
+    ]
+  },
+  PRJ: {
+    desc: `Projekte mit verantwortlicher Niederlassung (FK nlnr → NL).`,
+    cols: [`PRJNR`, `NLNR`, `KDNR`, `TITEL`],
+    types: [`NUMBER PK`, `NUMBER(2) FK`, `VARCHAR2`, `VARCHAR2`],
+    rows: [
+      [232, 20, `M341`, `SAP-MM`],
+      [244, 10, `T56`, `StarFix`],
+      [212, 20, `A12`, `SAP-CRM`],
+      [256, 20, `M341`, `SAP-MM`]
+    ]
+  },
+  MA: {
+    desc: `Mitarbeiter mit Selbstreferenz vorgnr → manr und FK nlnr → NL. Achtung: prov ist bei 17 von 20 Mitarbeitern NULL!`,
+    cols: [`MANR`, `NAME`, `JOB`, `VORGNR`, `GEHALT`, `PROV`, `NLNR`],
+    types: [`NUMBER PK`, `VARCHAR2`, `VARCHAR2`, `NUMBER FK`, `NUMBER`, `NUMBER`, `NUMBER(2) FK`],
+    rows: [
+      [7739, `Meier`, `Projektleiter`, 7900, 3200, null, 20],
+      [7900, `Karl`, `Manager`, 7656, 7200, null, 20],
+      [8801, `Langer`, `Vertrieb`, 7656, 4800, 1200, 10],
+      [7656, `Hansen`, `Geschäftsführer`, null, 9800, null, 10],
+      [7329, `Frohn`, `Programmierer`, 7900, 2900, null, 20],
+      [8722, `Werther`, `Programmierer`, 7900, 2700, null, 20],
+      [7643, `Kurt`, `Vertrieb`, 8801, 3100, 900, 10],
+      [7767, `John`, `Controller`, 7656, 4900, null, 10],
+      [8800, `Beier`, `Trainer`, 7783, 2700, null, 50],
+      [7621, `Klaas`, `Trainer`, 7783, 3200, null, 50],
+      [7783, `Kron`, `Manager`, 7656, 5200, null, 50],
+      [7768, `Schulte`, `Vertrieb`, 8801, 2900, 500, 10],
+      [8956, `Dorn`, `Administrator`, 7745, 3000, null, 40],
+      [8969, `Walter`, `Administrator`, 7112, 2500, null, 30],
+      [7112, `Born`, `Manager`, 7656, 4800, null, 30],
+      [8322, `Frei`, `Administrator`, 7745, 2500, null, 40],
+      [7769, `Meyer`, `SAP-Berater`, 7900, 5200, null, 20],
+      [8659, `Sorge`, `SAP-Berater`, 7900, 5800, null, 20],
+      [7745, `Meier`, `Manager`, 7656, 5500, null, 40],
+      [8247, `Holle`, `Administrator`, 7112, 2900, null, 30]
+    ]
+  },
+  TASK: {
+    desc: `Erfasste Projekttätigkeiten (24 Datensätze). Zusammengesetzter PK im Schema (manr, prjnr), in den Testdaten auch mehrere Einträge pro Paar mit unterschiedlichem Datum am.`,
+    cols: [`PRJNR`, `MANR`, `DAUER`, `AM`],
+    types: [`NUMBER FK`, `NUMBER FK`, `NUMBER`, `DATE`],
+    rows: [
+      [232, 7739, 360, `11.10.2010`],
+      [244, 7745, 480, `12.10.2010`],
+      [212, 7739, 360, `12.10.2010`],
+      [212, 8659, 150, `14.10.2010`],
+      [244, 8322, 360, `14.10.2010`],
+      [232, 7739, 480, `14.10.2010`],
+      [232, 7769, 480, `14.10.2010`],
+      [232, 7769, 480, `15.10.2010`],
+      [232, 7769, 270, `18.10.2010`],
+      [232, 7329, 480, `18.10.2010`],
+      [244, 8322, 510, `18.10.2010`],
+      [244, 8956, 360, `18.10.2010`],
+      [232, 7329, 420, `19.10.2010`],
+      [232, 7329, 450, `20.10.2010`],
+      [244, 8956, 390, `25.10.2010`],
+      [232, 7329, 360, `25.10.2010`],
+      [232, 7769, 210, `02.11.2010`],
+      [212, 8956, 270, `02.11.2010`],
+      [244, 7745, 330, `02.11.2010`],
+      [232, 7900, 270, `03.11.2010`],
+      [232, 7769, 450, `04.11.2010`],
+      [212, 7739, 420, `08.11.2010`],
+      [212, 8659, 270, `08.11.2010`],
+      [244, 8322, 180, `09.11.2010`]
+    ]
+  }
+};
+
+const STUDY_PLANS = {
+  '48h': [
+    { id: `p48_1`, day: `Tag 1 · Vormittag`, sheet: `SQL-1 & SQL-2`, title: `Schema BestConsult + SELECT-FROM-WHERE sicher beherrschen`, tasks: `Tabellen/Spalten einprägen, LIKE (_ und %), BETWEEN, IN, AND/OR-Klammerung, ORDER BY, Aufgaben SQL-2 A1–A11.` },
+    { id: `p48_2`, day: `Tag 1 · Nachmittag`, sheet: `SQL-5 & SQL-6`, title: `Joins, Self-Join & Verbundausdrücke`, tasks: `Implizite Joins vs. INNER JOIN ... ON, 3-Tabellen-Joins (ma-task-prj), Auto-Join (Mitarbeiter–Vorgesetzter), OUTER JOIN.` },
+    { id: `p48_3`, day: `Tag 1 · Abend`, sheet: `SQL-7`, title: `GROUP BY, HAVING & NULL-Fallen`, tasks: `COUNT(*) vs COUNT(spalte), WHERE vor GROUP BY vor HAVING, NVL(prov, 0), dreiwertige Logik.` },
+    { id: `p48_4`, day: `Tag 2 · Vormittag`, sheet: `SQL-8`, title: `Unterabfragen (IN, ANY/ALL, EXISTS, FROM)`, tasks: `Skalare Subqueries, NOT IN vs. NOT EXISTS bei NULL, doppeltes NOT EXISTS („für alle“), Aufgaben SQL-8 A1–A8.` },
+    { id: `p48_5`, day: `Tag 2 · Nachmittag`, sheet: `SQL-3 & SQL-4`, title: `DDL-Schemaabbildung & DML-Änderungen`, tasks: `CREATE TABLE mit PK/FK/UK/NOT NULL (BestCar & KUNDE/APA), INSERT/UPDATE/DELETE inkl. Unterabfragen.` },
+    { id: `p48_6`, day: `Tag 2 · Abend`, sheet: `Simulation`, title: `Probeklausur unter Zeitdruck + Fehleranalyse`, tasks: `45-Minuten-Simulator im Reiter „Probeklausur“, „Finde den Fehler“ & „Ergebnis vorhersagen“ wiederholen.` }
+  ],
+  '15d': [
+    { id: `p15_1`, day: `Tag 1–2`, sheet: `SQL-1`, title: `Grundlagen, Datentypen & BestConsult-Datenmodell`, tasks: `Bezeichnerregeln, Datentypen (NUMBER, VARCHAR2, CHAR, DATE), alle 4 Relationen und Testdaten verinnerlichen.` },
+    { id: `p15_2`, day: `Tag 3–4`, sheet: `SQL-2`, title: `SFW-Abfragen, Wertausdrücke & Sortierung`, tasks: `DISTINCT, Aliase, arithmetische Ausdrücke, UPPER/LENGTH/FLOOR, BETWEEN/IN/LIKE, Priorität NOT > AND > OR.` },
+    { id: `p15_3`, day: `Tag 5`, sheet: `SQL-3`, title: `DML & Transaktionskonzept`, tasks: `INSERT (einzel & mit SELECT), UPDATE mit Subquery, DELETE, COMMIT/ROLLBACK, Fremdschlüssel-Reihenfolge.` },
+    { id: `p15_4`, day: `Tag 6–7`, sheet: `SQL-4`, title: `DDL & Schema-Implementierung`, tasks: `Spalten- vs. Tabellenbedingungen, Constraints benennen, BestCar (5 Tabellen) & KUNDE/APA fehlerfrei auf Papier schreiben.` },
+    { id: `p15_5`, day: `Tag 8–9`, sheet: `SQL-5 & SQL-6`, title: `Verbundbildung & Auto-Join`, tasks: `Kreuzprodukt vermeiden, Tupelvariablen, Mehrfach-Joins, Hierarchie-Abfragen (Chef / 2. Ebene unter GF), OUTER JOIN.` },
+    { id: `p15_6`, day: `Tag 10–11`, sheet: `SQL-7`, title: `Gruppenfunktionen & NULL-Semantik`, tasks: `GROUP BY-Regel, HAVING-Filter, COUNT-Varianten, NVL vs. COALESCE, Aufgaben SQL-7 A1–A11.` },
+    { id: `p15_7`, day: `Tag 12–13`, sheet: `SQL-8 + Zusatz`, title: `Unterabfragen, Korrelation & Mengenoperationen`, tasks: `ANY/ALL, EXISTS/NOT EXISTS, Division, FROM-Subqueries, UNION/UNION ALL/INTERSECT/MINUS, Views.` },
+    { id: `p15_8`, day: `Tag 14–15`, sheet: `Generalprobe`, title: `Papier-Simulation, Fehlerjagd & Karteikarten`, tasks: `Alle „Unsicher“-Karteikarten abbauen, 2 Durchläufe im Probeklausur-Simulator, Handschrift-Check der Syntax.` }
+  ]
+};
+
+// ==================== TOPIC MODULES (CHEAT-SHEETS) ====================
+const MODULES = [
+  {
+    id: `m_intro`,
+    sheet: `SQL-1`,
+    title: `1. Grundlagen, Syntax & Datentypen`,
+    summary: `SQL ist mengenorientiert, deskriptiv und standardisiert (SQL-86 bis SQL:2008, Core-SQL). Im Praktikum kommt Oracle SQL zum Einsatz.`,
+    syntax: `-- Bezeichner: Buchstabe am Anfang, A–Z/0–9/_, keine Umlaute, max. 18–30 Zeichen,
+-- Groß-/Kleinschreibung bei Namen egal (case-insensitive), nicht wie Schlüsselwörter!
+-- Oracle-Datentypen:
+NUMBER(P, S)    -- Festkomma/Ganzzahl (Standard-SQL: NUMERIC/DECIMAL/INTEGER)
+VARCHAR2(L)     -- Variable Zeichenkette bis L Zeichen (Standard-SQL: VARCHAR)
+CHAR(L)         -- Feste Länge L (mit Leerzeichen aufgefüllt)
+DATE            -- Datum (im Praktikum Format 'TT.MM.JJJJ', Standard-SQL: 'JJJJ-MM-TT')
+CLOB / BLOB     -- Große Text- bzw. Binärobjekte`,
+    exampleSql: `SELECT name, job, gehalt
+  FROM ma
+ WHERE nlnr = 20
+   AND gehalt < 4000;`,
+    exampleDesc: `Aus SQL-1-Einleitung: Alle Mitarbeiter der Niederlassung 20 mit Gehalt unter 4000.`,
+    resultCols: [`NAME`, `JOB`, `GEHALT`],
+    resultRows: [
+      [`Meier`, `Projektleiter`, 3200],
+      [`Frohn`, `Programmierer`, 2900],
+      [`Werther`, `Programmierer`, 2700]
+    ],
+    oracleNote: `Oracle nutzt NUMBER und VARCHAR2 statt INTEGER/VARCHAR. Datumsliterale werden im Praktikum deutsch notiert ('20.02.2010'), im ISO-Standard amerikanisch ('2010-02-20').`,
+    trap: `Zeichenketten in SQL immer in einfache Hochkommata ('Berlin') setzen — doppelte Anführungszeichen ("W-Geld") stehen in Oracle ausschließlich für Spaltenaliase mit Sonderzeichen oder erhaltener Groß-/Kleinschreibung!`
+  },
+  {
+    id: `m_sfw`,
+    sheet: `SQL-2`,
+    title: `2. SELECT-FROM-WHERE & Sortierung`,
+    summary: `Projektion (SELECT), Duplikateliminierung (DISTINCT), Aliase (AS), Selektion (WHERE) mit BETWEEN, IN, LIKE und Sortierung (ORDER BY).`,
+    syntax: `SELECT [DISTINCT] werteausdruck1 [AS alias1], ...
+  FROM tabellenname
+ [WHERE bedingung]
+ [ORDER BY ausdruck1 [ASC|DESC], ausdruck2 [ASC|DESC]];
+
+-- Vergleich & Muster:
+spalte [NOT] IN (wert1, wert2, ...)
+spalte BETWEEN untergrenze AND obergrenze   -- Grenzen INKLUSIVE!
+spalte LIKE 'Muster'   -- % = beliebig viele Zeichen (auch 0), _ = genau 1 Zeichen`,
+    exampleSql: `SELECT upper(name) AS NAME, job, floor(gehalt / 3) AS WGeld
+  FROM ma
+ WHERE nlnr = 50
+ ORDER BY gehalt DESC;`,
+    exampleDesc: `Orientiert an Q_07 (SQL-2): Mitarbeiter der NL 50 mit Großbuchstaben und gekürztem Drittelgehalt.`,
+    resultCols: [`NAME`, `JOB`, `WGELD`],
+    resultRows: [
+      [`KRON`, `Manager`, 1733],
+      [`KLAAS`, `Trainer`, 1066],
+      [`BEIER`, `Trainer`, 900]
+    ],
+    oracleNote: `Zeilenlimitierung: In Oracle ab 12c per Standard-SQL „FETCH FIRST n ROWS ONLY“, in älterem Oracle via „WHERE ROWNUM <= n“ (Achtung: ROWNUM wird VOR ORDER BY vergeben!).`,
+    trap: `Operator-Präzedenz! NOT bindet stärker als AND, und AND bindet stärker als OR. Bei Bedingungen wie „NL 10 oder 20 und Gehalt > 4000“ zwingend klammern: (nlnr = 10 OR nlnr = 20) AND gehalt > 4000.`
+  },
+  {
+    id: `m_null`,
+    sheet: `SQL-7b`,
+    title: `3. NULL-Semantik & Dreiwertige Logik`,
+    summary: `NULL bedeutet „unbekannt/nicht vorhanden“ — niemals 0 oder Leerstring. Vergleiche und Rechenoperationen mit NULL ergeben UNKNOWN bzw. NULL.`,
+    syntax: `-- Prüfung auf NULL (NICHT = NULL!):
+WHERE prov IS NULL
+WHERE vorgnr IS NOT NULL
+
+-- NULL-Ersatzwerte:
+NVL(prov, 0)              -- Oracle-spezifisch (genau 2 Argumente)
+COALESCE(prov, 0, ...)    -- Standard-SQL (beliebig viele Argumente)`,
+    exampleSql: `SELECT manr, name, gehalt, prov,
+       gehalt + NVL(prov, 0) AS Gesamt,
+       NVL(prov + gehalt, 0) AS Q37_Falle
+  FROM ma
+ WHERE nlnr = 10;`,
+    exampleDesc: `Vergleich zu Aufgabe 9 (SQL-7, Q_37): Warum liefert NVL(prov + gehalt, 0) bei Hansen und John 0? Weil prov + gehalt erst NULL ergibt!`,
+    resultCols: [`MANR`, `NAME`, `GEHALT`, `PROV`, `GESAMT`, `Q37_FALLE`],
+    resultRows: [
+      [8801, `Langer`, 4800, 1200, 6000, 6000],
+      [7656, `Hansen`, 9800, null, 9800, 0],
+      [7643, `Kurt`, 3100, 900, 4000, 4000],
+      [7767, `John`, 4900, null, 4900, 0],
+      [7768, `Schulte`, 2900, 500, 3400, 3400]
+    ],
+    oracleNote: `NVL(a, b) ist Oracle-spezifisch; Standard-SQL nutzt COALESCE(a, b). Außerdem behandelt Oracle den leeren String '' wie NULL!`,
+    trap: `Dreifach-Klausurfalle: 1) „prov = NULL“ ist immer UNKNOWN (nie wahr). 2) „x NOT IN (SELECT vorgnr FROM ma)“ liefert LEERES Ergebnis, sobald in vorgnr auch nur ein einziger NULL-Wert steckt (bei Hansen ist vorgnr = NULL)! Lösung: „WHERE vorgnr IS NOT NULL“ oder NOT EXISTS. 3) Aggregate wie AVG(prov) oder COUNT(prov) ignorieren NULLs.`
+  },
+  {
+    id: `m_funcs`,
+    sheet: `SQL-2/7`,
+    title: `4. Funktionen, CASE & DUAL`,
+    summary: `Eingebaute Skalarfunktionen für Zahlen, Zeichenketten, Datumswerte, Typkonvertierung sowie bedingte Auswertung mit CASE.`,
+    syntax: `-- Zahlen: ABS(x), FLOOR(x), ROUND(x, d), POWER(x, y), MOD(x, y)
+-- Text:   UPPER(s), LOWER(s), LENGTH(s), SUBSTR(s, pos, len), TRIM(s), s1 || s2
+-- Datum (Oracle): D + n (Tage), ADD_MONTHS(d, n), LAST_DAY(d), SYSDATE
+-- Konvertierung (Oracle): TO_CHAR(d, 'DD.MM.YYYY'), TO_DATE('20.02.2010', 'DD.MM.YYYY')
+
+CASE WHEN gehalt >= 5000 THEN 'Hoch'
+     WHEN gehalt >= 3000 THEN 'Mittel'
+     ELSE 'Basis'
+END`,
+    exampleSql: `SELECT name,
+       LENGTH(name) AS Laenge,
+       CASE WHEN prov IS NOT NULL THEN 'Mit Provision'
+            ELSE 'Festgehalt'
+       END AS Verguetung
+  FROM ma
+ WHERE nlnr = 10
+ ORDER BY name;`,
+    exampleDesc: `Kombination von Zeichenkettenfunktion und CASE WHEN auf Niederlassung 10.`,
+    resultCols: [`NAME`, `LAENGE`, `VERGUETUNG`],
+    resultRows: [
+      [`Hansen`, 6, `Festgehalt`],
+      [`John`, 4, `Festgehalt`],
+      [`Kurt`, 4, `Mit Provision`],
+      [`Langer`, 6, `Mit Provision`],
+      [`Schulte`, 7, `Mit Provision`]
+    ],
+    oracleNote: `In Oracle braucht jedes SELECT ein FROM — zum Testen von Ausdrücken nutzt man die Ein-Zeilen-Tabelle DUAL: „SELECT POWER(2,4) FROM DUAL;“. Standard-SQL erlaubt oft SELECT ohne FROM. Die Praktikumsskripte schreiben teils addmonth/lastday; in Oracle heißen sie ADD_MONTHS / LAST_DAY.`,
+    trap: `In Oracle verkettet man Strings mit „||“ (nicht mit „+“!). Und beim Vergleich von DATE-Spalten immer auf Format/Uhrzeit achten.`
+  },
+  {
+    id: `m_dml`,
+    sheet: `SQL-3`,
+    title: `5. DML: INSERT, UPDATE, DELETE & Transaktionen`,
+    summary: `Datenmanipulation wirkt immer auf genau EINE Zieltabelle pro Anweisung. Änderungen sind erst nach COMMIT dauerhaft und lassen sich mit ROLLBACK rückgängig machen.`,
+    syntax: `INSERT INTO tabelle [(spalte1, ...)] VALUES (wert1, ...);
+INSERT INTO tabelle [(spalte1, ...)] SELECT ...;
+
+UPDATE tabelle SET spalte1 = ausdruck1, ... [WHERE bedingung];
+
+DELETE FROM tabelle [WHERE bedingung];
+
+COMMIT;     -- Änderungen festschreiben
+ROLLBACK;   -- Änderungen seit letztem COMMIT verwerfen`,
+    exampleSql: `UPDATE ma
+   SET job = 'Vertrieb',
+       gehalt = gehalt * 1.2,
+       prov = 300
+ WHERE manr = 7739;`,
+    exampleDesc: `Aufgabe 2 aus SQL-3-DML: Mitarbeiter 7739 (Meier) wird Vertriebsmitarbeiter (+20% Gehalt: 3200 → 3840, Provision 300).`,
+    resultCols: [`MANR`, `NAME`, `JOB`, `GEHALT`, `PROV`],
+    resultRows: [
+      [7739, `Meier`, `Vertrieb`, 3840, 300]
+    ],
+    oracleNote: `Oracle startet Transaktionen implizit mit dem ersten DML-Befehl (kein BEGIN TRANSACTION nötig). DDL-Befehle (CREATE, DROP, ALTER) lösen in Oracle ein implizites COMMIT aus!`,
+    trap: `1) DELETE FROM oder UPDATE ohne WHERE-Klausel verändert/löscht ALLE Zeilen der Tabelle! 2) Fremdschlüssel-Verletzung: Man kann Niederlassung 40 nicht löschen (DELETE FROM nl WHERE nlnr = 40), solange noch Mitarbeiter auf nlnr = 40 verweisen — erst MA umhängen (Aufgabe 3 SQL-3)!`
+  },
+  {
+    id: `m_ddl`,
+    sheet: `SQL-4`,
+    title: `6. DDL: CREATE TABLE, Constraints & Schema-Abbildung`,
+    summary: `Tabellen anlegen, Spalten- vs. Tabellenbedingungen, Primär-, Unique- und Fremdschlüssel sowie ON DELETE und DROP/ALTER TABLE.`,
+    syntax: `CREATE TABLE tabellenname (
+  spalte1 DATENTYP [DEFAULT wert] [CONSTRAINT nn_name NOT NULL],
+  spalte2 DATENTYP,
+  CONSTRAINT pk_name PRIMARY KEY (spalte1),
+  CONSTRAINT uk_name UNIQUE (spalte2),
+  CONSTRAINT fk_name FOREIGN KEY (spalte2)
+    REFERENCES ref_tabelle(ref_spalte) [ON DELETE CASCADE | SET NULL],
+  CONSTRAINT chk_name CHECK (bedingung)
+);
+ALTER TABLE tabelle ADD (neue_spalte DATENTYP);
+DROP TABLE tabelle [CASCADE CONSTRAINTS];`,
+    exampleSql: `CREATE TABLE kfz (
+  knz    NUMBER(2)    NOT NULL,
+  marke  VARCHAR2(9)  NOT NULL,
+  typ    VARCHAR2(9)  NOT NULL,
+  ps     NUMBER(3)    NOT NULL,
+  stand  NUMBER(6)    NOT NULL,
+  extras VARCHAR2(20),
+  ktg    VARCHAR2(1)  NOT NULL,
+  flnr   NUMBER(2)    NOT NULL,
+  CONSTRAINT pk_kfz PRIMARY KEY (knz),
+  CONSTRAINT fk_1 FOREIGN KEY (ktg) REFERENCES kateg(ktg),
+  CONSTRAINT fk_2 FOREIGN KEY (flnr) REFERENCES fl(flnr)
+);`,
+    exampleDesc: `Aus SQL-4-DDL-Loesungen-BestCar: Tabelle KFZ referenziert KATEG und FL (die zuerst angelegt werden müssen!).`,
+    resultCols: [`OBJEKT`, `TYP`, `REGEL`],
+    resultRows: [
+      [`pk_kfz`, `PRIMARY KEY`, `(knz)`],
+      [`fk_1`, `FOREIGN KEY`, `ktg → kateg(ktg)`],
+      [`fk_2`, `FOREIGN KEY`, `flnr → fl(flnr)`]
+    ],
+    oracleNote: `Oracle nutzt „DROP TABLE tabelle CASCADE CONSTRAINTS;“ statt „DROP TABLE tabelle CASCADE;“. Schemata werden in Oracle nicht mit CREATE SCHEMA erstellt (jeder User hat sein eigenes Schema).`,
+    trap: `1) Reihenfolge beim Anlegen! Zuerst Tabellen ohne FK (KATEG, FL, KU), erst danach abhängige Tabellen (KFZ, BG). 2) Zusammengesetzte Schlüssel (z.B. PK über 2 Spalten) gehen NUR als Tabellenbedingung am Ende, nicht als Spaltenbedingung! 3) Constraint-Namen müssen im gesamten Schema eindeutig sein.`
+  },
+  {
+    id: `m_joins`,
+    sheet: `SQL-5 & 6`,
+    title: `7. Verbundbildung (Joins) & Auto-Join`,
+    summary: `Daten über mehrere Tabellen verknüpfen: Implizite Joins im WHERE, explizite INNER/OUTER JOIN ... ON, NATURAL JOIN und Selbstverbund (Auto-Join) mit Tupelvariablen.`,
+    syntax: `-- Implizit (im Praktikum häufig):
+SELECT a.name, b.sitz FROM ma a, nl b WHERE a.nlnr = b.nlnr;
+
+-- Explizit (Standard-SQL & empfohlen für Outer Joins):
+SELECT a.name, b.sitz
+  FROM ma a INNER JOIN nl b ON a.nlnr = b.nlnr;
+
+-- OUTER JOIN (behält Datensätze ohne Partner!):
+FROM ma a LEFT OUTER JOIN task t ON a.manr = t.manr   -- auch MA ohne Tasks!
+-- FULL OUTER JOIN behält beide Seiten`,
+    exampleSql: `SELECT x.name, x.job, x.gehalt,
+       y.gehalt - x.gehalt AS Delta
+  FROM ma x, ma y
+ WHERE x.vorgnr = y.manr
+   AND y.name = 'Kron';`,
+    exampleDesc: `Aufgabe 2 aus SQL-6-AutoJoin: Direkte Untergebene von Kron und deren Gehaltsabstand zum Chef.`,
+    resultCols: [`NAME`, `JOB`, `GEHALT`, `DELTA`],
+    resultRows: [
+      [`Klaas`, `Trainer`, 3200, 2000],
+      [`Beier`, `Trainer`, 2700, 2500]
+    ],
+    oracleNote: `Historisch nutzte Oracle für Outer Joins den „(+)“-Operator im WHERE (z.B. a.manr = t.manr(+)). In Prüfungen und modernem Oracle immer die explizite ANSI-Syntax LEFT / RIGHT / FULL OUTER JOIN ... ON verwenden!`,
+    trap: `1) Vergessene Join-Bedingung erzeugt das Kreuzprodukt (20 MA × 5 NL = 100 Zeilen)! 2) Bei NATURAL JOIN werden ALLE gleichnamigen Spalten verknüpft — gefährlich bei ma NATURAL JOIN prj, weil beide nlnr haben (Mitarbeiter-NL ≠ Projekt-NL!). 3) Hardcoding (nlnr = 10 statt Join auf sitz = 'Berlin') gibt laut Musterlösung SQL-5 A6 0 Punkte!`
+  },
+  {
+    id: `m_agg`,
+    sheet: `SQL-7a`,
+    title: `8. Aggregation, GROUP BY & HAVING`,
+    summary: `Gruppenfunktionen verdichten mehrere Zeilen zu einem Wert. WHERE filtert VOR der Gruppierung einzelne Zeilen; HAVING filtert NACH der Gruppierung ganze Gruppen.`,
+    syntax: `SELECT gruppierspalte, AGG(spalte)
+  FROM tabelle
+ [WHERE zeilen_bedingung]       -- VOR Gruppierung! Keine Aggregate erlaubt!
+ GROUP BY gruppierspalte, ...
+ [HAVING gruppen_bedingung]     -- NACH Gruppierung! Nur Gruppenfunktionen/Gruppenspalten
+ [ORDER BY ...];`,
+    exampleSql: `SELECT prj.prjnr, prj.titel, ROUND(AVG(task.dauer), 2) AS D_Dauer
+  FROM task JOIN prj ON task.prjnr = prj.prjnr
+ GROUP BY prj.prjnr, prj.titel
+HAVING AVG(task.dauer) > 300;`,
+    exampleDesc: `Aufgabe 6 aus SQL-7: Projekte mit durchschnittlicher Taskdauer über 300 Minuten.`,
+    resultCols: [`PRJNR`, `TITEL`, `D_DAUER`],
+    resultRows: [
+      [232, `SAP-MM`, 380],
+      [244, `StarFix`, 370]
+    ],
+    oracleNote: `Oracle erlaubt in SELECT bei GROUP BY streng nur Spalten, die auch im GROUP BY stehen (oder in einer Gruppenfunktion eingeschlossen sind) — selbst wenn ein Primärschlüssel bereits eindeutig bestimmt (z.B. prj.titel muss neben prj.prjnr ins GROUP BY!).`,
+    trap: `1) COUNT(*) zählt alle Zeilen (inkl. NULL), COUNT(prov) zählt nur Nicht-NULL-Werte (bei MA: COUNT(*)=20, COUNT(prov)=3!), COUNT(DISTINCT vorgnr) zählt unterschiedliche Chefs (=6). 2) Aggregat im WHERE (WHERE AVG(gehalt) > 4000) ist ein Syntaxfehler! 3) Eine nicht-aggregierte SELECT-Spalte im GROUP BY vergessen → ORA-00979.`
+  },
+  {
+    id: `m_sub`,
+    sheet: `SQL-8`,
+    title: `9. Unterabfragen, EXISTS & Division`,
+    summary: `Skalare Subqueries (=, >), mehrzeilige Subqueries (IN, ANY, ALL), korrelierte Subqueries (EXISTS / NOT EXISTS), Inline-Views im FROM und „für alle“-Abfragen.`,
+    syntax: `-- Skalar (genau 1 Wert):
+WHERE gehalt > (SELECT AVG(gehalt) FROM ma)
+
+-- Mehrzeilig:
+WHERE gehalt > ALL (SELECT gehalt FROM ma WHERE nlnr = 50)
+WHERE nlnr IN (SELECT nlnr FROM prj)
+
+-- Korreliert mit EXISTS (prüft Existenz, NULL-sicher!):
+WHERE NOT EXISTS (SELECT 1 FROM task t WHERE t.manr = m.manr)
+
+-- „Für alle“-Abfrage (Division): Mitarbeiter m, die in ALLEN Projekten von NL 20 arbeiten:
+-- „Es gibt kein Projekt p von NL 20, für das es keinen Task von m gibt“`,
+    exampleSql: `SELECT prj.prjnr, prj.titel, prj.kdnr, COUNT(*) AS Anzahl
+  FROM task, prj
+ WHERE prj.prjnr = task.prjnr
+ GROUP BY prj.prjnr, prj.titel, prj.kdnr
+HAVING COUNT(*) > (SELECT COUNT(*) FROM task WHERE prjnr = 244);`,
+    exampleDesc: `Aufgabe 8 aus SQL-8: Projekte mit mehr Tasks als Projekt 244 (Projekt 244 hat 6 Tasks, 232 hat 12, 212 hat 6).`,
+    resultCols: [`PRJNR`, `TITEL`, `KDNR`, `ANZAHL`],
+    resultRows: [
+      [232, `SAP-MM`, `M341`, 12]
+    ],
+    oracleNote: `In Oracle dürfen Inline-Views im FROM (SELECT ... FROM (SELECT ...) manl) KEIN Schlüsselwort „AS“ vor dem Tabellenalias haben (also „) manl“, NICHT „) AS manl“ — das gilt auch für alle Tabellenaliase in Oracle!`,
+    trap: `1) Skalar-Subquery liefert >1 Zeile → ORA-01427! 2) NOT IN mit NULL im Subquery-Ergebnis liefert immer 0 Zeilen — lieber NOT EXISTS nutzen. 3) Bei ANY/ALL: „> ALL(...)“ entspricht „> MAX(...)“; „< ANY(...)“ entspricht „< MAX(...)“.`
+  },
+  {
+    id: `m_sets`,
+    sheet: `Zusatz`,
+    title: `10. Mengenoperationen, Views, Sequenzen & Indizes`,
+    summary: `Kombination von Ergebnismengen (UNION, UNION ALL, INTERSECT, MINUS) sowie gespeicherte Sichten (Views) und Performance-/Hilfsobjekte.`,
+    syntax: `SELECT nlnr FROM ma
+MINUS                         -- Standard-SQL: EXCEPT!
+SELECT nlnr FROM prj;         -- NL ohne eigenes Projekt (30, 40, 50)
+
+-- UNION (eliminiert Duplikate) vs. UNION ALL (behält Duplikate, schneller)
+-- INTERSECT (Schnittmenge)
+
+CREATE OR REPLACE VIEW ma_nl20 AS
+  SELECT manr, name, job FROM ma WHERE nlnr = 20;
+CREATE SEQUENCE seq_manr START WITH 9000 INCREMENT BY 1;
+CREATE INDEX idx_ma_name ON ma(name);`,
+    exampleSql: `SELECT nlnr FROM nl
+MINUS
+SELECT nlnr FROM prj
+ORDER BY nlnr;`,
+    exampleDesc: `Alle Niederlassungen, denen kein Projekt in PRJ zugeordnet ist — gelöst per Mengen-Differenz.`,
+    resultCols: [`NLNR`],
+    resultRows: [
+      [30],
+      [40],
+      [50]
+    ],
+    oracleNote: `Wichtige Dialekt-Abweichung: Oracle verwendet „MINUS“ statt des SQL-Standards „EXCEPT“! Bei Mengenoperationen müssen beide SELECTs exakt gleich viele Spalten mit kompatiblen Datentypen haben; Spaltennamen kommen vom ersten SELECT, ORDER BY steht ganz am Ende.`,
+    trap: `UNION sortiert und entfernt Duplikate (teuer); UNION ALL lässt Duplikate stehen. Ein ORDER BY in der ersten Teilabfrage von UNION/MINUS ist ein Syntaxfehler!`
+  },
+  {
+    id: `m_order`,
+    sheet: `Merkhilfe`,
+    title: `11. Logische Ausführungsreihenfolge`,
+    summary: `SQL wird anders ausgewertet, als es geschrieben wird. Wer die 6 Schritte kennt, versteht sofort, warum Aliase im WHERE scheitern und warum HAVING nach GROUP BY kommt.`,
+    syntax: `Schreibweise:   SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY
+Ausführung:    1. FROM (inkl. JOIN/ON)
+               2. WHERE
+               3. GROUP BY
+               4. HAVING
+               5. SELECT (inkl. DISTINCT & Spaltenaliase!)
+               6. ORDER BY`,
+    exampleSql: `SELECT nlnr, AVG(gehalt) AS avg_gh
+  FROM ma
+ WHERE job <> 'Geschäftsführer'
+ GROUP BY nlnr
+HAVING COUNT(*) >= 3
+ ORDER BY avg_gh DESC;`,
+    exampleDesc: `Warum funktioniert „avg_gh“ im ORDER BY (Schritt 6), aber NICHT im WHERE (Schritt 2) oder HAVING (Schritt 4)? Weil SELECT erst in Schritt 5 ausgewertet wird!`,
+    resultCols: [`NLNR`, `AVG_GH`],
+    resultRows: [
+      [20, 4500],
+      [10, 3925],
+      [40, 3666.67],
+      [30, 3400],
+      [50, 3700]
+    ],
+    oracleNote: `Im ORDER BY dürfen Spaltenaliase aus SELECT verwendet werden (und in Oracle auch Spaltenpositionen wie ORDER BY 2 DESC — in der Klausur aber immer sprechende Namen verwenden).`,
+    trap: `Interaktiver Check unten: Klicke jede Phase an, um die Konsequenzen für Klausuraufgaben direkt zu sehen.`
+  }
+];
+
+const EXEC_STEPS = [
+  { step: 1, clause: `FROM / JOIN`, desc: `Basistabellen laden, Kreuzprodukt bilden bzw. über ON verknüpfen. Tupelvariablen werden hier gebunden.`, rule: `Spaltenaliase aus SELECT sind noch unbekannt.` },
+  { step: 2, clause: `WHERE`, desc: `Filtert einzelne Datensätze heraus, bevor irgendetwas gruppiert wird.`, rule: `Keine Gruppenfunktionen (AVG, COUNT) und keine SELECT-Aliase erlaubt!` },
+  { step: 3, clause: `GROUP BY`, desc: `Fasst die verbliebenen Zeilen zu Gruppen mit gleichen Werten zusammen.`, rule: `Jede nicht-aggregierte SELECT-Spalte muss hier stehen.` },
+  { step: 4, clause: `HAVING`, desc: `Filtert ganze Gruppen auf Basis von Aggregaten.`, rule: `Nur Aggregate und GROUP-BY-Spalten verwenden (keine SELECT-Aliase!).` },
+  { step: 5, clause: `SELECT`, desc: `Berechnet Ausdrücke, benennt Spaltenaliase (AS) und entfernt ggf. Duplikate (DISTINCT).`, rule: `Ab hier existieren Spaltenaliase wie AS WGeld.` },
+  { step: 6, clause: `ORDER BY`, desc: `Sortiert das endgültige Ergebnis (ASC Standard, DESC absteigend).`, rule: `Hier sind sowohl SELECT-Aliase als auch Spaltennamen erlaubt.` }
+];
+
+// ==================== EXERCISES CATALOG (ALL SOURCE SHEETS + EXTRA) ====================
+const EXERCISES = [
+  {
+    id: `ex_2_1`, sheet: `SQL-2`, diff: `leicht`, title: `SQL-2 · Aufgabe 1: DISTINCT mit zwei Spalten (Q_06)`,
+    prompt: `Wieso erscheint im Ergebnis der Anfrage „SELECT DISTINCT job, nlnr FROM ma WHERE gehalt > 5000;“ trotz DISTINCT die Tätigkeit „Manager“ mehrfach?`,
+    hints: [`Schau dir die gesamte Projektionsliste an: (job, nlnr).`, `DISTINCT prüft immer auf Eindeutigkeit der gesamten Ergebniszeile (Tupel), nicht nur der ersten Spalte.`],
+    sql: `-- Anfrage Q_06:
+SELECT DISTINCT job, nlnr
+  FROM ma
+ WHERE gehalt > 5000;`,
+    explain: [`DISTINCT bezieht sich immer auf die Kombination aller Spalten in der SELECT-Liste.`, `Es gibt Manager mit Gehalt > 5000 in drei verschiedenen Niederlassungen: (Manager, 50), (Manager, 20) und (Manager, 40).`, `Da sich das Paar (job, nlnr) unterscheidet, sind die drei Zeilen keine Duplikate.`],
+    altSql: ``,
+    resCols: [`JOB`, `NLNR`],
+    resRows: [[`Manager`, 50], [`Manager`, 20], [`Manager`, 40], [`Geschäftsführer`, 10], [`SAP-Berater`, 20]]
+  },
+  {
+    id: `ex_2_2`, sheet: `SQL-2`, diff: `leicht`, title: `SQL-2 · Aufgabe 2: Projektion aller Mitarbeiter`,
+    prompt: `Lassen Sie sich eine Tabelle aller Mitarbeiter mit den Spalten NAME, JOB, GEHALT, NLNR ausgeben.`,
+    hints: [`Alle Mitarbeiter → kein WHERE nötig.`, `Spaltennamen durch Komma trennen.`],
+    sql: `SELECT name, job, gehalt, nlnr
+  FROM ma;`,
+    explain: [`SELECT wählt die vier Spalten aus.`, `FROM ma gibt die Mitarbeitertabelle an.`, `Ohne WHERE werden alle 20 Datensätze ausgegeben.`],
+    altSql: ``,
+    resCols: [`NAME`, `JOB`, `GEHALT`, `NLNR`],
+    resRows: [[`Meier`, `Projektleiter`, 3200, 20], [`Karl`, `Manager`, 7200, 20], [`... (20 Zeilen)`, `...`, `...`, `...`]]
+  },
+  {
+    id: `ex_2_3`, sheet: `SQL-2`, diff: `leicht`, title: `SQL-2 · Aufgabe 3: Großbuchstaben & Weihnachtsgeld`,
+    prompt: `Geben Sie NAME und JOB aller Mitarbeiter komplett in Großbuchstaben sowie das Gehalt und das Weihnachtsgeld (55% des Grundgehalts, Überschrift „W-Geld“) aus.`,
+    hints: [`Funktion UPPER(spalte) wandelt Text in Großbuchstaben um.`, `Für Überschriften mit Bindestrich („W-Geld“) in Oracle doppelte Anführungszeichen nutzen.`],
+    sql: `SELECT UPPER(name) AS NAME,
+       UPPER(job) AS "JOB",
+       gehalt,
+       gehalt * 0.55 AS "W-Geld"
+  FROM ma;`,
+    explain: [`UPPER(name) und UPPER(job) konvertieren in Großbuchstaben.`, `gehalt * 0.55 berechnet 55% des Grundgehalts.`, `AS "W-Geld" schützt den Bindestrich im Spaltenalias.`],
+    altSql: ``,
+    resCols: [`NAME`, `JOB`, `GEHALT`, `W-Geld`],
+    resRows: [[`MEIER`, `PROJEKTLEITER`, 3200, 1760], [`KARL`, `MANAGER`, 7200, 3960], [`HANSEN`, `GESCHÄFTSFÜHRER`, 9800, 5390]]
+  },
+  {
+    id: `ex_2_4`, sheet: `SQL-2`, diff: `leicht`, title: `SQL-2 · Aufgabe 4: Mitarbeiter NL 10 oder 20 über 4000`,
+    prompt: `Modifizieren Sie Q_12 so, dass zusätzlich zu den Mitarbeitern der NL 10 (Gehalt > 4000) auch die der NL 20 mit Gehalt > 4000 ausgegeben werden (Spalten: name, gehalt, prov, nlnr).`,
+    hints: [`Achtung bei AND und OR: AND bindet stärker als OR!`, `Entweder (nlnr = 10 OR nlnr = 20) klammern oder IN (10, 20) nutzen.`],
+    sql: `SELECT name, gehalt, prov, nlnr
+  FROM ma
+ WHERE gehalt > 4000
+   AND nlnr IN (10, 20);`,
+    explain: [`nlnr IN (10, 20) prüft Zugehörigkeit zur Niederlassung 10 oder 20.`, `Ohne Klammern bei OR würde gehalt > 4000 AND nlnr = 10 OR nlnr = 20 ALLE aus NL 20 liefern!`],
+    altSql: `SELECT name, gehalt, prov, nlnr
+  FROM ma
+ WHERE gehalt > 4000
+   AND (nlnr = 10 OR nlnr = 20);`,
+    resCols: [`NAME`, `GEHALT`, `PROV`, `NLNR`],
+    resRows: [[`Karl`, 7200, null, 20], [`Langer`, 4800, 1200, 10], [`Hansen`, 9800, null, 10], [`John`, 4900, null, 10], [`Meyer`, 5200, null, 20], [`Sorge`, 5800, null, 20]]
+  },
+  {
+    id: `ex_2_5`, sheet: `SQL-2`, diff: `leicht`, title: `SQL-2 · Aufgabe 5: IN und NOT IN ohne IN-Prädikat`,
+    prompt: `Formulieren Sie Q_08 (Programmierer oder Trainer) ohne IN und Q_09 (weder Programmierer noch Trainer) ohne NOT IN.`,
+    hints: [`IN (...) entspricht OR-Verknüpfungen.`, `NOT IN (...) entspricht AND-Verknüpfungen mit <> (De Morgan!).`],
+    sql: `-- 5a (ohne IN):
+SELECT name, job, gehalt, nlnr
+  FROM ma
+ WHERE job = 'Programmierer' OR job = 'Trainer';
+
+-- 5b (ohne NOT IN):
+SELECT name, job, gehalt, nlnr
+  FROM ma
+ WHERE job <> 'Programmierer' AND job <> 'Trainer';`,
+    explain: [`Bei Negation eines OR wird nach De Morgan ein AND aus ungleichen Vergleichen.`, `Häufiger Fehler: job <> 'Programmierer' OR job <> 'Trainer' wäre immer wahr!`],
+    altSql: ``,
+    resCols: [`NAME`, `JOB`, `GEHALT`, `NLNR`],
+    resRows: [[`Frohn`, `Programmierer`, 2900, 20], [`Werther`, `Programmierer`, 2700, 20], [`Beier`, `Trainer`, 2700, 50], [`Klaas`, `Trainer`, 3200, 50]]
+  },
+  {
+    id: `ex_2_6`, sheet: `SQL-2`, diff: `leicht`, title: `SQL-2 · Aufgabe 6: BETWEEN ersetzen`,
+    prompt: `Wie kann Q_10 (Gehalt zwischen 2800 und 3000) ohne BETWEEN formuliert werden?`,
+    hints: [`BETWEEN schließt beide Grenzen ein.`],
+    sql: `SELECT name, gehalt
+  FROM ma
+ WHERE gehalt >= 2800 AND gehalt <= 3000;`,
+    explain: [`BETWEEN a AND b ist äquivalent zu >= a AND <= b.`],
+    altSql: ``,
+    resCols: [`NAME`, `GEHALT`],
+    resRows: [[`Frohn`, 2900], [`Schulte`, 2900], [`Dorn`, 3000], [`Holle`, 2900]]
+  },
+  {
+    id: `ex_2_7`, sheet: `SQL-2`, diff: `mittel`, title: `SQL-2 · Aufgabe 7: LIKE-Muster mit Länge 4`,
+    prompt: `Welche Mitarbeiter der Niederlassungen 20, 30 oder 40 haben einen Namen mit genau 4 Buchstaben und „o“ an zweiter Stelle? (NAME, NLNR)`,
+    hints: [`Jeder Unterstrich _ steht für genau ein Zeichen.`, `4 Buchstaben mit 'o' an Position 2 → '_o__'.`],
+    sql: `SELECT name, nlnr
+  FROM ma
+ WHERE nlnr IN (20, 30, 40)
+   AND name LIKE '_o__';`,
+    explain: [`'_o__' hat genau 4 Zeichen: beliebiges 1. Zeichen, 'o', zwei beliebige Zeichen.`, `Beachte: „John“ wäre zwar '_o__', ist aber in NL 10!`],
+    altSql: ``,
+    resCols: [`NAME`, `NLNR`],
+    resRows: [[`Dorn`, 40], [`Born`, 30]]
+  },
+  {
+    id: `ex_2_8`, sheet: `SQL-2`, diff: `mittel`, title: `SQL-2 · Aufgabe 8: NL 10/20 & Manager oder > 5000`,
+    prompt: `Mitarbeiter der NL 10 oder 20, die Manager sind ODER ein Grundgehalt über 5000 haben (NAME, NLNR, GEHALT, PROV).`,
+    hints: [`Klammern um die OR-Bedingung für Job/Gehalt nicht vergessen!`],
+    sql: `SELECT name, nlnr, gehalt, prov
+  FROM ma
+ WHERE nlnr IN (10, 20)
+   AND (job = 'Manager' OR gehalt > 5000);`,
+    explain: [`nlnr IN (10, 20) schränkt auf die zwei Niederlassungen ein.`, `Die Klammer stellt sicher, dass Manager ODER > 5000 für beide NL gilt.`],
+    altSql: ``,
+    resCols: [`NAME`, `NLNR`, `GEHALT`, `PROV`],
+    resRows: [[`Karl`, 20, 7200, null], [`Hansen`, 10, 9800, null], [`Meyer`, 20, 5200, null], [`Sorge`, 20, 5800, null]]
+  },
+  {
+    id: `ex_2_9`, sheet: `SQL-2`, diff: `mittel`, title: `SQL-2 · Aufgabe 9: Zwei Mitarbeiter-Profile`,
+    prompt: `Alle Mitarbeiter mit Profil 1 (Gehalt < 5000 UND Job weder Programmierer noch Administrator) ODER Profil 2 (Job Controller oder Trainer). (NAME, NLNR, JOB, GEHALT)`,
+    hints: [`Jedes Profil sauber mit NOT IN bzw. IN formulieren und bei Bedarf klammern.`],
+    sql: `SELECT name, nlnr, job, gehalt
+  FROM ma
+ WHERE (gehalt < 5000 AND job NOT IN ('Programmierer', 'Administrator'))
+    OR job IN ('Controller', 'Trainer');`,
+    explain: [`Profil 1 verknüpft gehalt < 5000 mit job NOT IN (...).`, `Profil 2 prüft job IN ('Controller', 'Trainer').`, `In NL 10/20/50 treffen z.B. Meier (3200), Langer (4800), Kurt (3100), John (4900), Beier (2700), Klaas (3200), Schulte (2900), Born (4800) zu.`],
+    altSql: ``,
+    resCols: [`NAME`, `NLNR`, `JOB`, `GEHALT`],
+    resRows: [[`Meier`, 20, `Projektleiter`, 3200], [`Langer`, 10, `Vertrieb`, 4800], [`Kurt`, 10, `Vertrieb`, 3100], [`John`, 10, `Controller`, 4900], [`Beier`, 50, `Trainer`, 2700], [`Klaas`, 50, `Trainer`, 3200], [`Schulte`, 10, `Vertrieb`, 2900], [`Born`, 30, `Manager`, 4800]]
+  },
+  {
+    id: `ex_2_10`, sheet: `SQL-2`, diff: `leicht`, title: `SQL-2 · Aufgabe 10 & 11: Mehrfach-Sortierung`,
+    prompt: `A10: Alle Tasks sortiert nach prjnr (absteigend), dauer (aufsteigend), am (chronologisch). A11: Alle MA nach nlnr (aufsteigend), gehalt (absteigend), prov (absteigend).`,
+    hints: [`Für jedes Kriterium einzeln ASC oder DESC angeben.`],
+    sql: `-- Aufgabe 10:
+SELECT prjnr, manr, dauer, am
+  FROM task
+ ORDER BY prjnr DESC, dauer ASC, am ASC;
+
+-- Aufgabe 11:
+SELECT manr, nlnr, gehalt, prov
+  FROM ma
+ ORDER BY nlnr ASC, gehalt DESC, prov DESC;`,
+    explain: [`ASC ist Standard, kann aber explizit notiert werden.`, `In Oracle stehen NULL-Werte bei DESC standardmäßig ZUERST (NULLS FIRST), bei ASC ZULETZT (NULLS LAST).`],
+    altSql: ``,
+    resCols: [`PRJNR`, `MANR`, `DAUER`, `AM`],
+    resRows: [[244, 8322, 180, `09.11.2010`], [244, 7745, 330, `02.11.2010`], [244, 8322, 360, `14.10.2010`]]
+  },
+  {
+    id: `ex_3_1`, sheet: `SQL-3`, diff: `mittel`, title: `SQL-3 · Aufgaben 1–5: DML mit Unterabfragen & Integrität`,
+    prompt: `Lösen Sie die DML-Aufgaben: (A1) Neues Projekt 222 für Hamburg, Titel wie 244, Kunde wie 232. (A3) NL 40 schließen: alle MA nach Münster versetzen und NL 40 löschen. (A5) Neue NL 60 „Research“ am Sitz von NL 10.`,
+    hints: [`Bei A1 & A5 Skalar-Subqueries direkt in VALUES (...) einsetzen.`, `Bei A3 zuerst UPDATE ma, DANN DELETE FROM nl (wegen Fremdschlüssel)!`],
+    sql: `-- Aufgabe 1:
+INSERT INTO prj VALUES (
+  222,
+  (SELECT nlnr FROM nl WHERE sitz = 'Hamburg'),
+  (SELECT kdnr FROM prj WHERE prjnr = 232),
+  (SELECT titel FROM prj WHERE prjnr = 244)
+);
+
+-- Aufgabe 3:
+UPDATE ma
+   SET nlnr = (SELECT nlnr FROM nl WHERE sitz = 'Münster')
+ WHERE nlnr = 40;
+DELETE FROM nl WHERE nlnr = 40;
+
+-- Aufgabe 5:
+INSERT INTO nl VALUES (60, 'Research', (SELECT sitz FROM nl WHERE nlnr = 10));`,
+    explain: [`Unterabfragen in VALUES ersetzen Einzelwerte dynamisch ohne Hardcoding.`, `In A3 würde DELETE vor UPDATE einen Foreign-Key-Fehler auslösen, da noch MA auf nlnr = 40 verweisen.`],
+    altSql: ``,
+    resCols: [`PRJNR`, `NLNR`, `KDNR`, `TITEL`],
+    resRows: [[222, 40, `M341`, `StarFix`]]
+  },
+  {
+    id: `ex_4_1`, sheet: `SQL-4`, diff: `mittel`, title: `SQL-4 · Aufgaben 1–4: Tabellen KUNDE & APA`,
+    prompt: `Erstellen Sie die Tabellen KUNDE (PK kdnr, UK name, ort) und APA (PK apanr, FK kdnr → KUNDE, name) mit Tabellenbedingungen sowie alternativ mit Spaltenbedingungen.`,
+    hints: [`KUNDE muss vor APA angelegt werden.`, `Spaltenbedingungen stehen direkt hinter dem Datentyp.`],
+    sql: `-- Tabellenbedingungen:
+CREATE TABLE kunde (
+  kdnr NUMBER(2) NOT NULL,
+  name VARCHAR2(20) NOT NULL,
+  ort  VARCHAR2(20),
+  CONSTRAINT pk_kdnr PRIMARY KEY (kdnr),
+  CONSTRAINT uk_name UNIQUE (name)
+);
+
+CREATE TABLE apa (
+  apanr NUMBER(4) NOT NULL,
+  kdnr  NUMBER(2) NOT NULL,
+  name  VARCHAR2(12),
+  CONSTRAINT pk_apa PRIMARY KEY (apanr),
+  CONSTRAINT fk_apa_kunde FOREIGN KEY (kdnr) REFERENCES kunde(kdnr)
+);`,
+    explain: [`Beachte in den Quelllösungen SQL-4: Der Datentyp von kdnr in apa muss mit dem in kunde übereinstimmen (in der gedruckten Musterlösung von A3 stand versehentlich varchar(5) statt number(2) — in A4 korrigiert!).`],
+    altSql: `-- Spaltenbedingungen (A4):
+CREATE TABLE apa (
+  apanr NUMBER(2) NOT NULL CONSTRAINT pk_apanr PRIMARY KEY,
+  kdnr  NUMBER(2) NOT NULL CONSTRAINT fk1 REFERENCES kunde(kdnr),
+  name  VARCHAR2(20) NOT NULL
+);`,
+    resCols: [`TABELLE`, `CONSTRAINTS`],
+    resRows: [[`KUNDE`, `pk_kdnr (PK), uk_name (UK)`], [`APA`, `pk_apa (PK), fk_apa_kunde (FK → kunde)`]]
+  },
+  {
+    id: `ex_4_2`, sheet: `SQL-4`, diff: `schwer`, title: `SQL-4 · Projekt BestCar: Alle 5 Relationen in DDL`,
+    prompt: `Erstellen Sie das komplette Datenbankschema BestCar (KATEG, FL, KU, KFZ, BG) aus SQL-4 inkl. aller PK-, UK-, FK- und NOT-NULL-Constraints in gültiger Anlegereihenfolge.`,
+    hints: [`Zuerst die 3 unabhängigen Tabellen KATEG, FL, KU anlegen.`, `Erst danach KFZ (referenziert KATEG und FL) und BG (referenziert KFZ und KU).`],
+    sql: `CREATE TABLE kateg (
+  ktg   VARCHAR2(1) NOT NULL,
+  preis NUMBER(3)   NOT NULL,
+  CONSTRAINT pk_kateg PRIMARY KEY (ktg)
+);
+CREATE TABLE fl (
+  flnr      NUMBER(2)    NOT NULL,
+  flughafen VARCHAR2(11) NOT NULL,
+  plz       VARCHAR2(7)  NOT NULL,
+  telnr     VARCHAR2(11) NOT NULL,
+  CONSTRAINT pk_fl PRIMARY KEY (flnr),
+  CONSTRAINT uk_1 UNIQUE (telnr)
+);
+CREATE TABLE ku (
+  kunr NUMBER(3)    NOT NULL,
+  name VARCHAR2(10) NOT NULL,
+  ort  VARCHAR2(14) NOT NULL,
+  CONSTRAINT pk_ku PRIMARY KEY (kunr)
+);
+CREATE TABLE kfz (
+  knz    NUMBER(2)    NOT NULL,
+  marke  VARCHAR2(9)  NOT NULL,
+  typ    VARCHAR2(9)  NOT NULL,
+  ps     NUMBER(3)    NOT NULL,
+  stand  NUMBER(6)    NOT NULL,
+  extras VARCHAR2(20),
+  ktg    VARCHAR2(1)  NOT NULL,
+  flnr   NUMBER(2)    NOT NULL,
+  CONSTRAINT pk_kfz PRIMARY KEY (knz),
+  CONSTRAINT fk_1 FOREIGN KEY (ktg)  REFERENCES kateg(ktg),
+  CONSTRAINT fk_2 FOREIGN KEY (flnr) REFERENCES fl(flnr)
+);
+CREATE TABLE bg (
+  knz   NUMBER(2) NOT NULL,
+  kunr  NUMBER(3) NOT NULL,
+  datum DATE      NOT NULL,
+  dauer NUMBER(2) NOT NULL,
+  CONSTRAINT pk_bg PRIMARY KEY (knz),
+  CONSTRAINT fk_3 FOREIGN KEY (knz)  REFERENCES kfz(knz),
+  CONSTRAINT fk_4 FOREIGN KEY (kunr) REFERENCES ku(kunr)
+);`,
+    explain: [`KATEG, FL und KU haben keine Fremdschlüssel und können in beliebiger Reihenfolge zuerst angelegt werden.`, `In FL ist telnr als Unique Key (uk_1) definiert.`, `BG verweist auf KFZ und KU und muss daher zuletzt stehen.`],
+    altSql: ``,
+    resCols: [`REIHENFOLGE`, `TABELLE`, `SCHLÜSSEL`],
+    resRows: [[1, `KATEG`, `PK ktg`], [2, `FL`, `PK flnr, UK telnr`], [3, `KU`, `PK kunr`], [4, `KFZ`, `PK knz, FK ktg, FK flnr`], [5, `BG`, `PK knz, FK knz, FK kunr`]]
+  },
+  {
+    id: `ex_5_1`, sheet: `SQL-5`, diff: `mittel`, title: `SQL-5 · Aufgaben 1–6: Verbundbildung (BestConsult)`,
+    prompt: `Lösen Sie A5 (MA aus Berlin, Bielefeld oder Dortmund, die für ein Projekt des Kunden M341 tätig waren → MANAME, SITZ, PRJ_TITEL, AM) und A6 (MA aus Berlin mit Task-Dauer zwischen 300 und 440 Min → MANR, NAME).`,
+    hints: [`Für A5 werden alle 4 Tabellen benötigt: ma, task, nl, prj.`, `Für A6 darf NICHT „nlnr = 10“ hartcodiert werden — stattdessen Join über nl mit sitz = 'Berlin'!`],
+    sql: `-- Aufgabe 5:
+SELECT DISTINCT ma.name AS MANAME, sitz, titel AS PRJ_TITEL, am
+  FROM ma, task, nl, prj
+ WHERE ma.manr = task.manr
+   AND ma.nlnr = nl.nlnr
+   AND task.prjnr = prj.prjnr
+   AND kdnr = 'M341'
+   AND sitz IN ('Berlin', 'Bielefeld', 'Dortmund');
+
+-- Aufgabe 6:
+SELECT DISTINCT ma.manr, ma.name
+  FROM ma, nl, task
+ WHERE ma.nlnr = nl.nlnr
+   AND ma.manr = task.manr
+   AND sitz = 'Berlin'
+   AND task.dauer BETWEEN 300 AND 440;`,
+    explain: [`Für 4 Tabellen braucht man 3 Join-Bedingungen (n - 1 Regel).`, `In A6 liefert die Abfrage auf dem gegebenen Zustand 0 Zeilen, weil kein Berliner Mitarbeiter (NL 10) einen Task im Bereich 300–440 Min hat — trotzdem ist der Join auf nl.sitz = 'Berlin' zwingend gefordert!`],
+    altSql: `SELECT DISTINCT ma.manr, ma.name
+  FROM ma
+  JOIN nl ON ma.nlnr = nl.nlnr
+  JOIN task ON ma.manr = task.manr
+ WHERE nl.sitz = 'Berlin'
+   AND task.dauer BETWEEN 300 AND 440;`,
+    resCols: [`MANAME`, `SITZ`, `PRJ_TITEL`, `AM`],
+    resRows: [[`Meier`, `Bielefeld`, `SAP-MM`, `11.10.2010`], [`Frohn`, `Bielefeld`, `SAP-MM`, `18.10.2010`], [`Meyer`, `Bielefeld`, `SAP-MM`, `14.10.2010`], [`Karl`, `Bielefeld`, `SAP-MM`, `03.11.2010`], [`...`, `...`, `...`, `...`]]
+  },
+  {
+    id: `ex_6_1`, sheet: `SQL-6`, diff: `schwer`, title: `SQL-6 · Aufgaben 1–4: Auto-Join & Hierarchien`,
+    prompt: `Lösen Sie A3 (Mitarbeiter in der 2. Hierarchiestufe unter dem Geschäftsführer → NAME, NLNR, BEZEICHNUNG, SITZ) und A4 (MA mit gleichem Job wie 7900, aber anderem Arbeitsort sitz → NAME, JOB, NLNR, SITZ).`,
+    hints: [`Für A3 braucht man ma dreimal: x (Mitarbeiter), y (Vorgesetzter), z (Geschäftsführer) + nl.`, `Für A4 muss man für beide Mitarbeiter (ma1 und ma7900) jeweils die nl-Tabelle dazujoinen!`],
+    sql: `-- Aufgabe 3 (2. Ebene unter Geschäftsführer):
+SELECT x.name, x.nlnr, nl.bezeichnung AS NL_BEZEICHNUNG, nl.sitz AS NL_SITZ
+  FROM ma x, ma y, ma z, nl
+ WHERE x.nlnr = nl.nlnr
+   AND x.vorgnr = y.manr
+   AND y.vorgnr = z.manr
+   AND z.job = 'Geschäftsführer';
+
+-- Aufgabe 4 (gleicher Job wie 7900, anderer Sitz):
+SELECT ma1.name, ma1.job, ma1.nlnr, ma1_nl.sitz
+  FROM ma ma1, ma ma7900, nl ma1_nl, nl nl7900
+ WHERE ma7900.manr = 7900
+   AND ma1.nlnr = ma1_nl.nlnr
+   AND ma7900.nlnr = nl7900.nlnr
+   AND ma1.job = ma7900.job
+   AND ma1_nl.sitz <> nl7900.sitz;`,
+    explain: [`In A3 läuft die Kette x → y → z bis z.job = 'Geschäftsführer' (Hansen).`, `In A4 hat 7900 (Karl) den Job 'Manager' in Bielefeld; andere Manager an anderen Orten sind Kron (Münster), Born (Dortmund) und Meier (Hamburg).`],
+    altSql: `SELECT x.name, x.nlnr, nl.bezeichnung, nl.sitz
+  FROM ma x
+  JOIN ma y ON x.vorgnr = y.manr
+  JOIN ma z ON y.vorgnr = z.manr
+  JOIN nl ON x.nlnr = nl.nlnr
+ WHERE z.job = 'Geschäftsführer';`,
+    resCols: [`NAME`, `JOB`, `NLNR`, `SITZ`],
+    resRows: [[`Kron`, `Manager`, 50, `Münster`], [`Born`, `Manager`, 30, `Dortmund`], [`Meier`, `Manager`, 40, `Hamburg`]]
+  },
+  {
+    id: `ex_7_1`, sheet: `SQL-7`, diff: `mittel`, title: `SQL-7 · Aufgaben 1–7: Gruppenfunktionen & HAVING`,
+    prompt: `Lösen Sie A2 (Anzahl Mitarbeiter mit Vorgesetztenfunktion), A5 (Projekte mit < 6 Tasks) und A7 (Vorgesetzte mit > 2 Untergebenen → MANR, Name, Anz_Unter).`,
+    hints: [`Für A2 reicht COUNT(DISTINCT vorgnr) auf ma!`, `Für A7 braucht man einen Self-Join zwischen Chef (y) und Untergebenen (x), gruppiert nach Chef.`],
+    sql: `-- Aufgabe 2:
+SELECT COUNT(DISTINCT vorgnr) AS Anzahl FROM ma;
+
+-- Aufgabe 5:
+SELECT prjnr, COUNT(*) AS Anzahl
+  FROM task
+ GROUP BY prjnr
+HAVING COUNT(*) < 6;
+
+-- Aufgabe 7:
+SELECT chef.manr, chef.name, COUNT(*) AS Anz_Unter
+  FROM ma unt, ma chef
+ WHERE unt.vorgnr = chef.manr
+ GROUP BY chef.manr, chef.name
+HAVING COUNT(*) > 2;`,
+    explain: [`COUNT(DISTINCT vorgnr) ignoriert Hansens NULL automatisch und zählt die 6 verschiedenen Vorgesetzten.`, `In A5 hat kein Projekt in TASK weniger als 6 Tasks (244 hat 6, 212 hat 6, 232 hat 12; 256 hat 0 Tasks und taucht in task nicht auf!).`, `In A7 haben Hansen (7656) mit 5 und Karl (7900) mit 4 mehr als 2 Untergebene.`],
+    altSql: ``,
+    resCols: [`MANR`, `NAME`, `ANZ_UNTER`],
+    resRows: [[7656, `Hansen`, 5], [7900, `Karl`, 4]]
+  },
+  {
+    id: `ex_7_2`, sheet: `SQL-7`, diff: `schwer`, title: `SQL-7 · Aufgaben 10 & 11: Komplexe NVL-Ausdrücke`,
+    prompt: `A10: Für NL 10 eine Sonderprämie: pro Zeichen des Namens 10% der Provision; ohne Provision 50 € pro Zeichen (NAME, JOB, S_PRÄMIE). A11: Gesamtgehalt je NL inkl. Provision.`,
+    hints: [`LENGTH(name) * NVL(prov * 0.1, 50) löst A10 in einem Ausdruck!`, `Für A11: SUM(gehalt + NVL(prov, 0)) oder SUM(gehalt) + NVL(SUM(prov), 0).`],
+    sql: `-- Aufgabe 10:
+SELECT name, job,
+       LENGTH(name) * NVL(prov * 0.1, 50) AS "S_PRÄMIE"
+  FROM ma
+ WHERE nlnr = 10;
+
+-- Aufgabe 11:
+SELECT nlnr, SUM(gehalt + NVL(prov, 0)) AS Gesamtgehalt
+  FROM ma
+ GROUP BY nlnr
+ ORDER BY nlnr;`,
+    explain: [`Ist prov NULL, ergibt prov * 0.1 ebenfalls NULL und NVL greift auf 50 zurück!`, `In A11 verhindert NVL(prov, 0), dass Zeilen ohne Provision zu NULL werden.`],
+    altSql: ``,
+    resCols: [`NAME`, `JOB`, `S_PRÄMIE`],
+    resRows: [[`Langer`, `Vertrieb`, 720], [`Hansen`, `Geschäftsführer`, 300], [`Kurt`, `Vertrieb`, 360], [`John`, `Controller`, 200], [`Schulte`, `Vertrieb`, 350]]
+  },
+  {
+    id: `ex_8_1`, sheet: `SQL-8`, diff: `schwer`, title: `SQL-8 · Aufgaben 1, 5 & 6: Unterabfragen & ANY/ALL`,
+    prompt: `Lösen Sie A1 (MA in Projekten der NL 10), A5 (MA mit höherem Gehalt als Maximum von Hamburg, per Skalar & ALL) und A6 (MA aus NL 10 oder 20 ohne Projekt-Task).`,
+    hints: [`Bei A5: „> MAX(...)“ entspricht „> ALL (...)“.`, `Bei A6: manr NOT IN (SELECT manr FROM task) — hier hat task.manr kein NULL, sicherheitshalber geht auch NOT EXISTS.`],
+    sql: `-- Aufgabe 1:
+SELECT manr, name, job, gehalt
+  FROM ma
+ WHERE manr IN (SELECT manr FROM task, prj
+                 WHERE task.prjnr = prj.prjnr AND nlnr = 10);
+
+-- Aufgabe 5 (ALL):
+SELECT manr, name, gehalt, sitz
+  FROM ma, nl
+ WHERE ma.nlnr = nl.nlnr
+   AND gehalt > ALL (SELECT gehalt FROM ma, nl
+                      WHERE ma.nlnr = nl.nlnr AND sitz = 'Hamburg');
+
+-- Aufgabe 6:
+SELECT manr, name, nlnr
+  FROM ma
+ WHERE nlnr IN (10, 20)
+   AND manr NOT IN (SELECT manr FROM task);`,
+    explain: [`Das Maximum in Hamburg (NL 40) liegt bei 5500 (Meier). Darüber verdienen Karl (7200), Hansen (9800) und Sorge (5800).`, `In NL 10/20 ohne Tasks sind Langer, Hansen, Kurt, John, Schulte (NL 10) und Werther (NL 20).`],
+    altSql: `SELECT manr, name, nlnr
+  FROM ma m
+ WHERE nlnr IN (10, 20)
+   AND NOT EXISTS (SELECT 1 FROM task t WHERE t.manr = m.manr);`,
+    resCols: [`MANR`, `NAME`, `GEHALT`, `SITZ`],
+    resRows: [[7900, `Karl`, 7200, `Bielefeld`], [7656, `Hansen`, 9800, `Berlin`], [8659, `Sorge`, 5800, `Bielefeld`]]
+  },
+  {
+    id: `ex_extra_div`, sheet: `Zusatz`, diff: `schwer`, title: `Zusatz (Klausurklassiker): „Für alle“-Abfrage (Division)`,
+    prompt: `Finden Sie alle Mitarbeiter (manr, name), die in ALLEN Projekten des Kunden 'A12' gearbeitet haben.`,
+    hints: [`Relationale Division wird in SQL mit doppeltem NOT EXISTS formuliert.`, `Umformulierung: „Es gibt kein Projekt p des Kunden A12, für das es keinen Task von Mitarbeiter m gibt.“`],
+    sql: `-- Beispiel: Mitarbeiter, die in ALLEN Projekten des Kunden 'A12' tätig waren
+SELECT m.manr, m.name
+  FROM ma m
+ WHERE NOT EXISTS (
+   SELECT 1 FROM prj p
+    WHERE p.kdnr = 'A12'
+      AND NOT EXISTS (
+        SELECT 1 FROM task t
+         WHERE t.manr = m.manr
+           AND t.prjnr = p.prjnr
+      )
+ );`,
+    explain: [`Für jeden Mitarbeiter m prüft die innere Abfrage, ob ein Projekt p des Kunden A12 existiert, in dem m KEINEN Task hat.`, `Wenn kein solches Gegenbeispiel existiert, hat m in allen Projekten von A12 gearbeitet.`],
+    altSql: `SELECT t.manr, m.name
+  FROM task t JOIN prj p ON t.prjnr = p.prjnr JOIN ma m ON t.manr = m.manr
+ WHERE p.kdnr = 'A12'
+ GROUP BY t.manr, m.name
+HAVING COUNT(DISTINCT p.prjnr) = (SELECT COUNT(*) FROM prj WHERE kdnr = 'A12');`,
+    resCols: [`MANR`, `NAME`],
+    resRows: [[7739, `Meier`], [8659, `Sorge`], [8956, `Dorn`]]
+  },
+  {
+    id: `ex_extra_outer`, sheet: `Zusatz`, diff: `mittel`, title: `Zusatz (Klausurklassiker): LEFT OUTER JOIN mit Aggregation`,
+    prompt: `Geben Sie für JEDE Niederlassung (auch wenn sie kein Projekt hat!) die nlnr, bezeichnung und die Anzahl ihrer Projekte aus.`,
+    hints: [`Bei INNER JOIN fallen NL 30, 40, 50 heraus.`, `Wichtig: COUNT(prj.prjnr) zählen, NICHT COUNT(*)!`],
+    sql: `SELECT nl.nlnr, nl.bezeichnung, COUNT(prj.prjnr) AS Anz_Projekte
+  FROM nl
+  LEFT OUTER JOIN prj ON nl.nlnr = prj.nlnr
+ GROUP BY nl.nlnr, nl.bezeichnung
+ ORDER BY nl.nlnr;`,
+    explain: [`LEFT OUTER JOIN behält alle 5 Niederlassungen.`, `Bei NL 30, 40, 50 ist prj.prjnr NULL — COUNT(prj.prjnr) liefert daher korrekt 0 (COUNT(*) würde fälschlich 1 liefern!).`],
+    altSql: ``,
+    resCols: [`NLNR`, `BEZEICHNUNG`, `ANZ_PROJEKTE`],
+    resRows: [[10, `Zentrale`, 1], [20, `SAP`, 3], [30, `Rechenzentrum`, 0], [40, `Netzwerk`, 0], [50, `Education`, 0]]
+  }
+];
+
+// ==================== PREDICT THE OUTPUT ====================
+const PREDICT_ITEMS = [
+  {
+    id: `pr_1`,
+    title: `NOT IN mit NULL-Wert (Klassische Klausurfalle)`,
+    sql: `SELECT name FROM ma
+ WHERE manr NOT IN (SELECT vorgnr FROM ma);`,
+    options: [
+      { label: `Alle 14 Mitarbeiter ohne Untergebene`, ok: false },
+      { label: `Leere Ergebnismenge (0 Zeilen)`, ok: true },
+      { label: `Alle 20 Mitarbeiter`, ok: false },
+      { label: `Nur Hansen (7656)`, ok: false }
+    ],
+    reason: `Die Unterabfrage liefert für Hansen (7656) vorgnr = NULL mit zurück. „manr NOT IN (..., NULL)“ wird zu „manr <> 7900 AND ... AND manr <> NULL“. Da „manr <> NULL“ UNKNOWN ist, ist das gesamte AND nie TRUE → 0 Zeilen!`
+  },
+  {
+    id: `pr_2`,
+    title: `COUNT(*) vs. COUNT(spalte) auf MA`,
+    sql: `SELECT COUNT(*) AS a, COUNT(prov) AS b, COUNT(DISTINCT vorgnr) AS c
+  FROM ma;`,
+    options: [
+      { label: `a = 20, b = 20, c = 7`, ok: false },
+      { label: `a = 20, b = 3, c = 6`, ok: true },
+      { label: `a = 20, b = 3, c = 7`, ok: false },
+      { label: `a = 17, b = 3, c = 6`, ok: false }
+    ],
+    reason: `COUNT(*) zählt alle 20 Zeilen. Nur Langer (1200), Kurt (900) und Schulte (500) haben eine Provision (b = 3). Es gibt 6 verschiedene Vorgesetztennummern (7900, 7656, 8801, 7783, 7745, 7112); NULL bei Hansen wird von COUNT(DISTINCT vorgnr) ignoriert.`
+  },
+  {
+    id: `pr_3`,
+    title: `LEFT OUTER JOIN + COUNT(*) Falle`,
+    sql: `SELECT nl.nlnr, COUNT(*) AS anz
+  FROM nl LEFT OUTER JOIN prj ON nl.nlnr = prj.nlnr
+ WHERE nl.nlnr >= 30
+ GROUP BY nl.nlnr;`,
+    options: [
+      { label: `30 → 0, 40 → 0, 50 → 0`, ok: false },
+      { label: `30 → 1, 40 → 1, 50 → 1`, ok: true },
+      { label: `Leere Ergebnismenge`, ok: false }
+    ],
+    reason: `Durch LEFT OUTER JOIN existiert für NL 30, 40 und 50 jeweils 1 aufgefüllte Zeile mit prj-Spalten = NULL. COUNT(*) zählt diese NULL-Zeilen mit und liefert 1 statt 0! Richtig wäre COUNT(prj.prjnr).`
+  },
+  {
+    id: `pr_4`,
+    title: `AND vor OR (Q_13 aus SQL-2)`,
+    sql: `SELECT name, gehalt, job FROM ma
+ WHERE gehalt > 5500 AND job = 'Manager' OR job = 'SAP-Berater';`,
+    options: [
+      { label: `Karl (7200) und Sorge (5800)`, ok: false },
+      { label: `Karl (7200), Meyer (5200) und Sorge (5800)`, ok: true },
+      { label: `Nur Karl (7200)`, ok: false }
+    ],
+    reason: `AND bindet stärker als OR! Deshalb wird geprüft: (gehalt > 5500 AND job = 'Manager') OR (job = 'SAP-Berater'). Meyer (5200) ist SAP-Berater und rutscht trotz Gehalt ≤ 5500 ins Ergebnis!`
+  },
+  {
+    id: `pr_5`,
+    title: `NULL-Arithmetik mit NVL (Aufgabe 9 aus SQL-7)`,
+    sql: `SELECT name, NVL(prov + gehalt, 0) AS gesamt
+  FROM ma WHERE manr = 7656;`,
+    options: [
+      { label: `Hansen | 9800`, ok: false },
+      { label: `Hansen | 0`, ok: true },
+      { label: `Hansen | NULL`, ok: false }
+    ],
+    reason: `Zuerst wird das innere Argument berechnet: prov + gehalt = NULL + 9800 = NULL. Danach ersetzt NVL(NULL, 0) diesen Wert durch 0! Korrekt ist: gehalt + NVL(prov, 0).`
+  }
+];
+
+// ==================== FIND THE BUG ====================
+const DEBUG_ITEMS = [
+  {
+    id: `dbg_1`,
+    title: `Fehler 1: Fehlende GROUP-BY-Spalte`,
+    badSql: `SELECT prj.prjnr, prj.titel, COUNT(*) AS anzahl
+  FROM prj JOIN task ON prj.prjnr = task.prjnr
+ GROUP BY prj.prjnr;`,
+    bugName: `ORA-00979: Nicht-aggregierte Spalte prj.titel fehlt im GROUP BY`,
+    fixSql: `SELECT prj.prjnr, prj.titel, COUNT(*) AS anzahl
+  FROM prj JOIN task ON prj.prjnr = task.prjnr
+ GROUP BY prj.prjnr, prj.titel;`,
+    why: `Jede Spalte im SELECT, die nicht innerhalb von COUNT/SUM/AVG/MIN/MAX steht, muss zwingend im GROUP BY aufgeführt werden.`
+  },
+  {
+    id: `dbg_2`,
+    title: `Fehler 2: Gruppenfunktion im WHERE`,
+    badSql: `SELECT nlnr, AVG(gehalt) AS avg_gh
+  FROM ma
+ WHERE AVG(gehalt) > 4000
+ GROUP BY nlnr;`,
+    bugName: `ORA-00934: Gruppenfunktion im WHERE unzulässig`,
+    fixSql: `SELECT nlnr, AVG(gehalt) AS avg_gh
+  FROM ma
+ GROUP BY nlnr
+HAVING AVG(gehalt) > 4000;`,
+    why: `WHERE filtert einzelne Zeilen VOR der Gruppenbildung. Gruppenbedingungen gehören in die HAVING-Klausel.`
+  },
+  {
+    id: `dbg_3`,
+    title: `Fehler 3: Vergleich mit = NULL`,
+    badSql: `SELECT name, job FROM ma WHERE prov = NULL;`,
+    bugName: `Semantischer Fehler: Vergleich mit = NULL liefert immer 0 Zeilen`,
+    fixSql: `SELECT name, job FROM ma WHERE prov IS NULL;`,
+    why: `In der dreiwertigen Logik ergibt „prov = NULL“ niemals TRUE, sondern UNKNOWN. Auf NULL prüft man ausschließlich mit IS NULL / IS NOT NULL.`
+  },
+  {
+    id: `dbg_4`,
+    title: `Fehler 4: Vergessene Join-Bedingung (Kreuzprodukt)`,
+    badSql: `SELECT ma.name, nl.sitz
+  FROM ma, nl
+ WHERE nl.sitz = 'Berlin';`,
+    bugName: `Logischer Fehler: Verbundbedingung ma.nlnr = nl.nlnr fehlt`,
+    fixSql: `SELECT ma.name, nl.sitz
+  FROM ma, nl
+ WHERE ma.nlnr = nl.nlnr
+   AND nl.sitz = 'Berlin';`,
+    why: `Ohne ma.nlnr = nl.nlnr wird jeder der 20 Mitarbeiter mit Berlin kombiniert — alle 20 Mitarbeiter erscheinen fälschlich als Berliner!`
+  },
+  {
+    id: `dbg_5`,
+    title: `Fehler 5: Spaltenalias im WHERE verwendet`,
+    badSql: `SELECT name, gehalt * 0.55 AS wgeld
+  FROM ma
+ WHERE wgeld > 2000;`,
+    bugName: `ORA-00904: Alias „wgeld“ im WHERE nicht bekannt`,
+    fixSql: `SELECT name, gehalt * 0.55 AS wgeld
+  FROM ma
+ WHERE gehalt * 0.55 > 2000;`,
+    why: `WHERE wird in Schritt 2 ausgewertet, der Alias „wgeld“ entsteht aber erst in Schritt 5 (SELECT).`
+  },
+  {
+    id: `dbg_6`,
+    title: `Fehler 6: Fehlende Klammerung bei AND/OR`,
+    badSql: `SELECT name, nlnr, gehalt
+  FROM ma
+ WHERE nlnr = 10 OR nlnr = 20 AND gehalt > 4000;`,
+    bugName: `Präzedenzfehler: AND bindet stärker als OR`,
+    fixSql: `SELECT name, nlnr, gehalt
+  FROM ma
+ WHERE (nlnr = 10 OR nlnr = 20) AND gehalt > 4000;`,
+    why: `Ohne Klammern werden ALLE Mitarbeiter aus NL 10 ausgegeben (auch unter 4000), weil AND zuerst ausgewertet wird.`
+  }
+];
+
+// ==================== TEXT -> SQL PUZZLE ====================
+const PUZZLES = [
+  {
+    id: `puz_1`,
+    text: `„Bestimmen Sie je Projekt (Projektnummer und Titel) die Anzahl der durchgeführten Tasks, aber nur für Mitarbeiter aus Bielefeld und nur für Projekte mit mindestens 2 solcher Tasks, sortiert nach der Anzahl absteigend.“`,
+    clauses: [
+      { q: `1. Welche Tabellen werden im FROM benötigt?`, opts: [`prj, task`, `prj, task, ma, nl`, `task, nl`], ans: 1, why: `Projekttitel (prj), Taskanzahl (task), Mitarbeiter-Zuordnung (ma) und Sitz 'Bielefeld' (nl).` },
+      { q: `2. Welche Join-Bedingungen sind nötig?`, opts: [`prj.prjnr = task.prjnr AND task.manr = ma.manr AND ma.nlnr = nl.nlnr`, `prj.nlnr = nl.nlnr AND task.manr = ma.manr`], ans: 0, why: `Achtung: Der Dienstsitz der Mitarbeiter geht über ma.nlnr = nl.nlnr, nicht über prj.nlnr!` },
+      { q: `3. Wohin gehört „sitz = 'Bielefeld'“ und wohin „COUNT(*) >= 2“?`, opts: [`Beide ins WHERE`, `sitz ins WHERE, COUNT(*) >= 2 ins HAVING`, `Beide ins HAVING`], ans: 1, why: `sitz filtert einzelne Zeilen vor der Gruppierung (WHERE); COUNT(*) >= 2 filtert Gruppen (HAVING).` },
+      { q: `4. Was muss im GROUP BY stehen?`, opts: [`prj.prjnr`, `prj.prjnr, prj.titel`, `prj.prjnr, prj.titel, nl.sitz`], ans: 1, why: `Alle nicht-aggregierten SELECT-Spalten (prj.prjnr und prj.titel).` }
+    ],
+    finalSql: `SELECT prj.prjnr, prj.titel, COUNT(*) AS anzahl
+  FROM prj
+  JOIN task ON prj.prjnr = task.prjnr
+  JOIN ma   ON task.manr = ma.manr
+  JOIN nl   ON ma.nlnr   = nl.nlnr
+ WHERE nl.sitz = 'Bielefeld'
+ GROUP BY prj.prjnr, prj.titel
+HAVING COUNT(*) >= 2
+ ORDER BY anzahl DESC;`
+  },
+  {
+    id: `puz_2`,
+    text: `„Welche Mitarbeiter der Niederlassung 10 oder 20 haben noch an keinem einzigen Task mitgearbeitet? Ausgabe: manr, name.“`,
+    clauses: [
+      { q: `1. Welcher Ansatz eignet sich am sichersten (NULL-fest)?`, opts: [`manr NOT IN (SELECT manr FROM task)`, `NOT EXISTS (SELECT 1 FROM task t WHERE t.manr = m.manr)`, `LEFT JOIN mit HAVING COUNT(*) > 0`], ans: 1, why: `NOT EXISTS ist immer NULL-sicher und drückt „kein Task existiert“ direkt aus.` },
+      { q: `2. Wie lautet die Filterbedingung auf der äußeren Tabelle?`, opts: [`nlnr = 10 AND nlnr = 20`, `nlnr IN (10, 20)`], ans: 1, why: `Ein Mitarbeiter gehört immer genau einer NL an — AND wäre immer falsch.` }
+    ],
+    finalSql: `SELECT m.manr, m.name
+  FROM ma m
+ WHERE m.nlnr IN (10, 20)
+   AND NOT EXISTS (
+     SELECT 1 FROM task t WHERE t.manr = m.manr
+   );`
+  }
+];
+
+// ==================== FLASHCARDS ====================
+const FLASHCARDS = [
+  { id: `fc_1`, topic: `SFW`, front: `In welcher Reihenfolge werden SQL-Klauseln logisch ausgewertet?`, back: `FROM (inkl. JOIN) → WHERE → GROUP BY → HAVING → SELECT (inkl. DISTINCT & Aliase) → ORDER BY.` },
+  { id: `fc_2`, topic: `Aggregation`, front: `Unterschied zwischen WHERE und HAVING?`, back: `WHERE filtert einzelne Zeilen VOR der Gruppenbildung (keine Aggregate erlaubt). HAVING filtert ganze Gruppen NACH GROUP BY (Aggregate erlaubt).` },
+  { id: `fc_3`, topic: `NULL`, front: `Warum liefert „x NOT IN (SELECT y FROM t)“ oft 0 Zeilen?`, back: `Wenn die Unterabfrage mindestens ein NULL liefert, wird die Bedingung zu „x <> a AND ... AND x <> NULL (= UNKNOWN)“ → niemals TRUE. Lösung: NOT EXISTS oder „y IS NOT NULL“.` },
+  { id: `fc_4`, topic: `Aggregation`, front: `Unterschied zwischen COUNT(*), COUNT(spalte) und COUNT(DISTINCT spalte)?`, back: `COUNT(*) zählt alle Zeilen inkl. NULL. COUNT(spalte) zählt nur Nicht-NULL-Werte. COUNT(DISTINCT spalte) zählt eindeutige Nicht-NULL-Werte.` },
+  { id: `fc_5`, topic: `Mengen`, front: `Unterschied zwischen UNION und UNION ALL (und wie heißt EXCEPT in Oracle)?`, back: `UNION entfernt Duplikate (sortiert/teurer); UNION ALL behält alle Zeilen inkl. Duplikaten. Standard-SQL EXCEPT heißt in Oracle MINUS.` },
+  { id: `fc_6`, topic: `Joins`, front: `Wann ist NATURAL JOIN gefährlich (Beispiel BestConsult)?`, back: `NATURAL JOIN verknüpft ALLE gleichnamigen Spalten. Zwischen MA und PRJ wäre das nlnr — es würde also nur matchen, wenn Mitarbeiter und Projekt zufällig zur selben NL gehören!` },
+  { id: `fc_7`, topic: `Joins`, front: `Wann braucht man einen Auto-Join (Selbstverbund)?`, back: `Wenn Zeilen einer Tabelle mit anderen Zeilen derselben Tabelle verglichen oder verknüpft werden (z.B. ma x JOIN ma y ON x.vorgnr = y.manr). Zwingend mit unterschiedlichen Tupelvariablen.` },
+  { id: `fc_8`, topic: `Oracle`, front: `Wichtige Oracle-Eigenheiten gegenüber Standard-SQL?`, back: `Datentypen NUMBER/VARCHAR2; NVL(a,b) statt COALESCE; MINUS statt EXCEPT; kein AS vor Tabellenaliasen; FROM DUAL bei Konstanten; DDL löst implizites COMMIT aus.` },
+  { id: `fc_9`, topic: `DDL`, front: `Wann muss eine Constraint-Definition als Tabellenbedingung statt Spaltenbedingung geschrieben werden?`, back: `Immer bei zusammengesetzten Schlüsseln (z.B. PRIMARY KEY (manr, prjnr) in TASK) — Spaltenbedingungen können sich immer nur auf genau eine Spalte beziehen.` },
+  { id: `fc_10`, topic: `DML`, front: `Welche Reihenfolge gilt beim Löschen referenzierter Datensätze (z.B. NL 40 schließen)?`, back: `Erst alle verweisenden Fremdschlüssel in Kind-Tabellen (MA) umhängen oder löschen, erst danach den Eltern-Datensatz in NL löschen (sonst FK-Verletzung).` }
+];
+
+// ==================== EXAM SIMULATOR QUESTIONS ====================
+const EXAM_QUESTIONS = [
+  {
+    id: `eq_1`, topic: `NULL & Logik`, type: `mc`,
+    prompt: `Welches Ergebnis liefert auf dem BestConsult-Datenbestand die Anfrage: SELECT COUNT(prov) FROM ma WHERE nlnr = 20;`,
+    options: [`6`, `0`, `NULL`, `Fehler`],
+    answer: 1,
+    explain: `In Niederlassung 20 haben alle 6 Mitarbeiter prov = NULL. COUNT(spalte) ignoriert NULLs und liefert 0 (im Gegensatz zu SUM/AVG, die NULL liefern würden).`
+  },
+  {
+    id: `eq_2`, topic: `Joins`, type: `mc`,
+    prompt: `Wie viele Ergebniszeilen entstehen bei „SELECT * FROM ma, nl;“ (ohne WHERE-Bedingung) auf den BestConsult-Testdaten?`,
+    options: [`20`, `25`, `100`, `5`],
+    answer: 2,
+    explain: `Ohne Verbundbedingung entsteht das Kreuzprodukt: 20 Mitarbeiter × 5 Niederlassungen = 100 Zeilen.`
+  },
+  {
+    id: `eq_3`, topic: `Aggregation`, type: `mc`,
+    prompt: `Welche Klausel wird logisch direkt NACH GROUP BY ausgewertet?`,
+    options: [`WHERE`, `SELECT`, `HAVING`, `ORDER BY`],
+    answer: 2,
+    explain: `Reihenfolge: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.`
+  },
+  {
+    id: `eq_4`, topic: `DDL`, type: `ddl`,
+    prompt: `Schema: ABT(PK abtnr NUMBER(2) nn, UK bez VARCHAR2(15) nn) und PROJ(PK pnr NUMBER(4) nn, FK abtnr → ABT). Prüfe: Welche CREATE-TABLE-Aussage ist korrekt?`,
+    options: [
+      `PROJ kann vor ABT angelegt werden; PK über 2 Spalten geht als Spaltenbedingung.`,
+      `ABT muss vor PROJ angelegt werden; in PROJ lautet die FK-Tabellenbedingung CONSTRAINT fk_p_a FOREIGN KEY (abtnr) REFERENCES abt(abtnr).`,
+      `Ein UNIQUE-Constraint darf in SQL niemals NULL enthalten.`
+    ],
+    answer: 1,
+    explain: `Referenzierte Tabellen (ABT) müssen vor den verweisenden Tabellen (PROJ) existieren. Zusammengesetzte PKs gehen nur als Tabellenbedingung, und UNIQUE erlaubt i.d.R. NULL.`
+  },
+  {
+    id: `eq_5`, topic: `Unterabfragen`, type: `mc`,
+    prompt: `Welche Bedingung findet sicher alle Mitarbeiter, die KEINEN Task ausgeführt haben — auch falls task.manr NULL enthalten könnte?`,
+    options: [
+      `WHERE manr NOT IN (SELECT manr FROM task)`,
+      `WHERE manr <> ALL (SELECT manr FROM task)`,
+      `WHERE NOT EXISTS (SELECT 1 FROM task t WHERE t.manr = ma.manr)`
+    ],
+    answer: 2,
+    explain: `Sowohl NOT IN als auch <> ALL scheitern, sobald NULL in der Subquery vorkommt. NOT EXISTS prüft korreliert auf Existenz und bleibt NULL-sicher.`
+  },
+  {
+    id: `eq_6`, topic: `SFW & Syntax`, type: `mc`,
+    prompt: `Welcher LIKE-Ausdruck passt auf exakt 5 Zeichen mit „e“ an dritter Stelle (z.B. „Meier“)?`,
+    options: [`LIKE '%e%'`, `LIKE '__e__'`, `LIKE '_e___'`],
+    answer: 1,
+    explain: `Zwei Unterstriche vor 'e' und zwei danach ergeben exakt 5 Zeichen mit 'e' an Position 3.`
+  },
+  {
+    id: `eq_7`, topic: `Oracle SQL`, type: `mc`,
+    prompt: `Welche Aussage zu Oracle SQL im Vergleich zu Standard-SQL stimmt?`,
+    options: [
+      `Oracle verwendet EXCEPT für die Mengendifferenz.`,
+      `In Oracle löst DDL (z.B. CREATE TABLE) ein implizites COMMIT aus; Mengendifferenz heißt MINUS.`,
+      `In Oracle darf bei Tabellenaliasen „FROM ma AS m“ geschrieben werden.`
+    ],
+    answer: 1,
+    explain: `Oracle nutzt MINUS statt EXCEPT, erlaubt KEIN AS vor Tabellenaliasen und führt vor/nach DDL implizit COMMIT aus.`
+  },
+  {
+    id: `eq_8`, topic: `DML`, type: `mc`,
+    prompt: `Du willst Niederlassung 40 löschen („DELETE FROM nl WHERE nlnr = 40;“). Was passiert auf BestConsult zuerst?`,
+    options: [
+      `NL 40 wird gelöscht und alle MA von NL 40 erhalten automatisch nlnr = NULL.`,
+      `Die Datenbank weist das DELETE wegen Integritätsverletzung ab, solange noch Mitarbeiter (Dorn, Frei, Meier) auf nlnr = 40 verweisen.`,
+      `DELETE löscht automatisch auch alle Mitarbeiter der NL 40.`
+    ],
+    answer: 1,
+    explain: `Ohne ON DELETE CASCADE / SET NULL schützt der Fremdschlüssel fk_ma_nl die referentielle Integrität und blockiert das Löschen.`
+  }
+];
+
+// ==================== APPLICATION STATE ====================
+let appState = {
+  theme: `light`,
+  view: `dashboard`,
+  planMode: `48h`,
+  checkedPlan: {},
+  solvedExercises: {},
+  predictAnswers: {},
+  flashcardRatings: {},
+  examHistory: []
+};
+
+let currentSchemaTable = `MA`;
+let currentModuleId = `m_intro`;
+let currentTrainerMode = `catalog`;
+let trainerFilterSheet = `ALL`;
+let trainerFilterDiff = `ALL`;
+let currentExamTab = `flashcards`;
+let currentCardIdx = 0;
+let cardFlipped = false;
+let activeExecStep = 1;
+let puzzleSelections = {};
+
+// Exam simulator runtime state
+let simActive = false;
+let simAnswers = {};
+let simSecondsLeft = 0;
+let simTimerId = null;
+let simSubmitted = false;
+
+// ==================== SYNTAX HIGHLIGHTING ====================
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`);
+}
+
+function highlightSql(raw) {
+  const escaped = escapeHtml(raw);
+  const tokens = [];
+  let text = escaped.replace(/--[^\n]*/g, (m) => {
+    const idx = tokens.length;
+    tokens.push(`<span class="tok-cmt">${m}</span>`);
+    return `\u0000${idx}\u0000`;
+  });
+  text = text.replace(/'[^']*'/g, (m) => {
+    const idx = tokens.length;
+    tokens.push(`<span class="tok-str">${m}</span>`);
+    return `\u0000${idx}\u0000`;
+  });
+  const kwRe = /\b(SELECT|DISTINCT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|BY|ASC|DESC|AS|GROUP|HAVING|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|NATURAL|ON|INSERT|INTO|VALUES|UPDATE|SET|DELETE|COMMIT|ROLLBACK|CREATE|TABLE|ALTER|DROP|VIEW|SEQUENCE|INDEX|CONSTRAINT|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|CHECK|DEFAULT|CASCADE|CONSTRAINTS|UNION|ALL|INTERSECT|MINUS|EXCEPT|ANY|EXISTS|CASE|WHEN|THEN|ELSE|END|WITH|DATA|NO|FETCH|FIRST|ROWS|ONLY|REPLACE|START|INCREMENT)\b/gi;
+  text = text.replace(kwRe, (m) => `<span class="tok-kw">${m.toUpperCase()}</span>`);
+  const fnRe = /\b(COUNT|SUM|AVG|MIN|MAX|NVL|COALESCE|UPPER|LOWER|LENGTH|FLOOR|ROUND|ABS|POWER|SUBSTR|TRIM|ADD_MONTHS|LAST_DAY|TO_CHAR|TO_DATE|SYSDATE|NUMBER|VARCHAR2|VARCHAR|CHAR|DATE|CLOB|BLOB|DUAL)\b/gi;
+  text = text.replace(fnRe, (m) => `<span class="tok-fn">${m}</span>`);
+  text = text.replace(/\b(\d+(?:\.\d+)?)\b/g, `<span class="tok-num">$1</span>`);
+  return text.replace(/\u0000(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
+}
+
+let codeBlockCounter = 0;
+const codeRegistry = {};
+
+function renderSqlBlock(sql, label = `ORACLE SQL`) {
+  const id = `cb_${++codeBlockCounter}`;
+  codeRegistry[id] = sql;
+  return `<div class="code-block-wrap">
+    <div class="code-header">
+      <span>${escapeHtml(label)}</span>
+      <button class="btn btn-ghost btn-sm" onclick="copySqlCode('${id}', this)">
+        <i class="ti ti-copy" aria-hidden="true"></i>
+        <span>Kopieren</span>
+      </button>
+    </div>
+    <pre class="sql-code">${highlightSql(sql)}</pre>
+  </div>`;
+}
+
+function copySqlCode(id, btn) {
+  const sql = codeRegistry[id];
+  if (!sql) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(sql).then(() => {
+      if (btn) {
+        const prev = btn.innerHTML;
+        btn.innerHTML = `<i class="ti ti-check" aria-hidden="true"></i><span>Kopiert</span>`;
+        setTimeout(() => { btn.innerHTML = prev; }, 1400);
+      }
+    }).catch(() => {});
+  }
+}
+
+function renderDataTable(cols, rows, types) {
+  let html = `<div class="table-scroll"><table class="data-table"><thead><tr>`;
+  cols.forEach((c, i) => {
+    const isNum = rows.length > 0 && typeof rows[0][i] === `number`;
+    html += `<th class="${isNum ? `num` : ``}">${escapeHtml(c)}${types && types[i] ? `<br><span style="font-weight:400;opacity:0.75;text-transform:none;">${escapeHtml(types[i])}</span>` : ``}</th>`;
+  });
+  html += `</tr></thead><tbody>`;
+  rows.forEach((r) => {
+    html += `<tr>`;
+    r.forEach((cell) => {
+      if (cell === null || cell === undefined) {
+        html += `<td><span class="null-val">NULL</span></td>`;
+      } else if (typeof cell === `number`) {
+        html += `<td class="num">${cell}</td>`;
+      } else {
+        html += `<td>${escapeHtml(cell)}</td>`;
+      }
+    });
+    html += `</tr>`;
+  });
+  html += `</tbody></table></div>`;
+  return html;
+}
+
+// ==================== PERSISTENCE ====================
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {}
+  updateProgressIndicator();
+}
+
+function applyTheme(theme) {
+  appState.theme = theme === `dark` ? `dark` : `light`;
+  document.documentElement.setAttribute(`data-theme`, appState.theme);
+  const lbl = document.getElementById(`theme-label`);
+  const icon = document.getElementById(`theme-icon`);
+  if (lbl) lbl.textContent = appState.theme === `dark` ? `Light Mode` : `Dark Mode`;
+  if (icon) icon.className = appState.theme === `dark` ? `ti ti-sun` : `ti ti-moon`;
+}
+
+function toggleTheme() {
+  applyTheme(appState.theme === `dark` ? `light` : `dark`);
+  saveState();
+}
+
+function updateProgressIndicator() {
+  const planItems = STUDY_PLANS[appState.planMode] || [];
+  const planDone = planItems.filter((i) => appState.checkedPlan[i.id]).length;
+  const exDone = Object.values(appState.solvedExercises).filter(Boolean).length;
+  const fcDone = Object.values(appState.flashcardRatings).filter((v) => v === `sicher`).length;
+  const total = planItems.length + EXERCISES.length + FLASHCARDS.length;
+  const done = planDone + exDone + fcDone;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  const fill = document.getElementById(`sidebar-progress-fill`);
+  const txt = document.getElementById(`sidebar-progress-text`);
+  if (fill) fill.style.width = `${pct}%`;
+  if (txt) txt.textContent = `${pct}% abgeschlossen (${done}/${total})`;
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.innerHTML = `<i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Nochmal klicken zum Löschen</span>`;
+    setTimeout(() => {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i class="ti ti-refresh" aria-hidden="true"></i><span>Lernstand zurücksetzen</span>`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.innerHTML = `<i class="ti ti-refresh" aria-hidden="true"></i><span>Lernstand zurücksetzen</span>`;
+  appState.checkedPlan = {};
+  appState.solvedExercises = {};
+  appState.predictAnswers = {};
+  appState.flashcardRatings = {};
+  appState.examHistory = [];
+  saveState();
+  renderAll();
+}
+
+// ==================== VIEW SWITCHING ====================
+function switchView(viewName) {
+  appState.view = viewName;
+  document.querySelectorAll(`.view-panel`).forEach((el) => el.classList.add(`hidden`));
+  const target = document.getElementById(`view-${viewName}`);
+  if (target) target.classList.remove(`hidden`);
+
+  document.querySelectorAll(`.nav-btn`).forEach((b) => {
+    b.classList.toggle(`is-active`, b.dataset.view === viewName);
+  });
+  document.querySelectorAll(`.mobile-nav-row button`).forEach((b) => {
+    b.classList.toggle(`btn-secondary`, b.dataset.view === viewName);
+  });
+  saveState();
+}
+
+// ==================== RENDER VIEW 1: DASHBOARD ====================
+function renderDashboard() {
+  const planItems = STUDY_PLANS[appState.planMode] || [];
+  const planDone = planItems.filter((i) => appState.checkedPlan[i.id]).length;
+  const exDone = Object.values(appState.solvedExercises).filter(Boolean).length;
+  const fcSafe = Object.values(appState.flashcardRatings).filter((v) => v === `sicher`).length;
+  const lastExam = appState.examHistory.length > 0 ? `${appState.examHistory[appState.examHistory.length - 1].pct}%` : `—`;
+
+  const kpiWrap = document.getElementById(`dashboard-kpis`);
+  if (kpiWrap) {
+    kpiWrap.innerHTML = `
+      <div class="kpi-tile is-key">
+        <span class="label">Lernplan (${appState.planMode === `48h` ? `48h-Sprint` : `15 Tage`})</span>
+        <div class="key-value">${planDone}/${planItems.length}</div>
+        <span style="font-size:0.8125rem;color:var(--on-surface-variant);">abgehakte Blöcke</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Praktikumsaufgaben</span>
+        <div class="key-value">${exDone}/${EXERCISES.length}</div>
+        <span style="font-size:0.8125rem;color:var(--on-surface-variant);">als gelöst markiert</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Karteikarten sicher</span>
+        <div class="key-value">${fcSafe}/${FLASHCARDS.length}</div>
+        <span style="font-size:0.8125rem;color:var(--on-surface-variant);">aktiv wiederholt</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Letzte Probeklausur</span>
+        <div class="key-value">${lastExam}</div>
+        <span style="font-size:0.8125rem;color:var(--on-surface-variant);">${appState.examHistory.length} Durchläufe</span>
+      </div>
+    `;
+  }
+
+  const b48 = document.getElementById(`plan-btn-48h`);
+  const b15 = document.getElementById(`plan-btn-15d`);
+  if (b48 && b15) {
+    b48.className = appState.planMode === `48h` ? `btn btn-sm` : `btn btn-sm btn-secondary`;
+    b15.className = appState.planMode === `15d` ? `btn btn-sm` : `btn btn-sm btn-secondary`;
+  }
+
+  const listWrap = document.getElementById(`plan-list`);
+  if (listWrap) {
+    listWrap.innerHTML = planItems.map((item) => {
+      const checked = !!appState.checkedPlan[item.id];
+      return `<label class="checklist-item ${checked ? `is-done` : ``}">
+        <input type="checkbox" ${checked ? `checked` : ``} onchange="togglePlanItem('${item.id}')">
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;">
+            <span class="tag">${escapeHtml(item.day)}</span>
+            <span class="tag tag-neutral">${escapeHtml(item.sheet)}</span>
+            <strong class="check-title">${escapeHtml(item.title)}</strong>
+          </div>
+          <span style="font-size:0.8125rem;color:var(--on-surface-variant);">${escapeHtml(item.tasks)}</span>
+        </div>
+      </label>`;
+    }).join(``);
+  }
+
+  renderSchemaTable();
+}
+
+function setPlanMode(mode) {
+  appState.planMode = mode === `15d` ? `15d` : `48h`;
+  saveState();
+  renderDashboard();
+}
+
+function togglePlanItem(id) {
+  appState.checkedPlan[id] = !appState.checkedPlan[id];
+  saveState();
+  renderDashboard();
+}
+
+function selectSchemaTable(name) {
+  currentSchemaTable = name;
+  const tabs = document.querySelectorAll(`#schema-table-tabs .tab-btn`);
+  const keys = [`MA`, `NL`, `PRJ`, `TASK`, `BESTCAR`];
+  tabs.forEach((b, idx) => b.classList.toggle(`is-active`, keys[idx] === name));
+  renderSchemaTable();
+}
+
+function renderSchemaTable() {
+  const wrap = document.getElementById(`schema-table-view`);
+  if (!wrap) return;
+  if (currentSchemaTable === `BESTCAR`) {
+    wrap.innerHTML = `
+      <div class="layer">
+        <p style="margin-top:0;">Aus <strong>SQL-4-DDL-Aufgabenblatt</strong> &amp; Musterlösung: Die fünf Tabellen der Fallstudie <strong>BestCar</strong> inkl. Schlüsseln und Constraints:</p>
+        ${renderSqlBlock(`-- Reihenfolge: zuerst KATEG, FL, KU — dann KFZ, BG!
+KATEG (PK ktg VARCHAR2(1), preis NUMBER(3))
+FL    (PK flnr NUMBER(2), flughafen VARCHAR2(11), plz VARCHAR2(7), UK telnr VARCHAR2(11))
+KU    (PK kunr NUMBER(3), name VARCHAR2(10), ort VARCHAR2(14))
+KFZ   (PK knz NUMBER(2), marke VARCHAR2(9), typ VARCHAR2(9), ps NUMBER(3),
+       stand NUMBER(6), extras VARCHAR2(20), FK ktg -> KATEG, FK flnr -> FL)
+BG    (PK/FK knz -> KFZ, FK kunr -> KU, datum DATE, dauer NUMBER(2))`, `SCHEMA BESTCAR (SQL-4)`)}
+      </div>`;
+    return;
+  }
+  const tbl = DB_DATA[currentSchemaTable];
+  if (!tbl) return;
+  wrap.innerHTML = `
+    <p style="margin:0 0 var(--space-sm) 0;font-size:0.875rem;color:var(--on-surface-variant);">${escapeHtml(tbl.desc)}</p>
+    ${renderDataTable(tbl.cols, tbl.rows, tbl.types)}
+  `;
+}
+
+// ==================== RENDER VIEW 2: MODULES ====================
+function renderModules() {
+  const toc = document.getElementById(`module-toc`);
+  if (toc) {
+    toc.innerHTML = MODULES.map((m) => `
+      <button class="module-toc-btn ${m.id === currentModuleId ? `is-active` : ``}" onclick="selectModule('${m.id}')">
+        <span class="label" style="display:block;font-size:0.6875rem;">${escapeHtml(m.sheet)}</span>
+        <span>${escapeHtml(m.title)}</span>
+      </button>
+    `).join(``);
+  }
+  const detail = document.getElementById(`module-detail`);
+  const mod = MODULES.find((m) => m.id === currentModuleId) || MODULES[0];
+  if (!detail || !mod) return;
+
+  let extraInteractive = ``;
+  if (mod.id === `m_order`) {
+    extraInteractive = `
+      <div class="layer" style="margin-top:var(--space-md);">
+        <h4 class="sub-head">Interaktive Ausführungsreihenfolge (Klick auf Phase)</h4>
+        ${EXEC_STEPS.map((s) => `
+          <div class="exec-step-row ${activeExecStep === s.step ? `is-active` : ``}" onclick="selectExecStep(${s.step})">
+            <span class="tag">${s.step}</span>
+            <strong style="font-family:var(--font-label);font-size:0.875rem;">${escapeHtml(s.clause)}</strong>
+            <div>
+              <div style="font-size:0.875rem;">${escapeHtml(s.desc)}</div>
+              <div style="font-size:0.8125rem;color:var(--on-surface-variant);"><strong>Klausur-Folge:</strong> ${escapeHtml(s.rule)}</div>
+            </div>
+          </div>
+        `).join(``)}
+      </div>`;
+  }
+
+  detail.innerHTML = `
+    <article class="layer" style="display:flex;flex-direction:column;gap:var(--space-md);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+        <h3 class="section-head" style="margin:0;border:0;padding:0;">${escapeHtml(mod.title)}</h3>
+        <span class="tag">${escapeHtml(mod.sheet)}</span>
+      </div>
+      <p style="margin:0;">${escapeHtml(mod.summary)}</p>
+
+      <div>
+        <span class="label">Syntax-Schablone</span>
+        ${renderSqlBlock(mod.syntax, `SYNTAX`)}
+      </div>
+
+      <div>
+        <span class="label">Beispiel auf BestConsult / BestCar</span>
+        <p style="margin:var(--space-xs) 0;font-size:0.875rem;color:var(--on-surface-variant);">${escapeHtml(mod.exampleDesc)}</p>
+        ${renderSqlBlock(mod.exampleSql, `ORACLE SQL BEISPIEL`)}
+        ${renderDataTable(mod.resultCols, mod.resultRows)}
+      </div>
+
+      <div class="notice notice-oracle">
+        <strong style="font-size:0.875rem;">Oracle-Dialekt vs. Standard-SQL</strong>
+        <span style="font-size:0.875rem;">${escapeHtml(mod.oracleNote)}</span>
+      </div>
+
+      <div class="notice notice-warn">
+        <strong style="font-size:0.875rem;">Achtung Klausurfalle!</strong>
+        <span style="font-size:0.875rem;">${escapeHtml(mod.trap)}</span>
+      </div>
+
+      ${extraInteractive}
+    </article>
+  `;
+}
+
+function selectModule(id) {
+  currentModuleId = id;
+  renderModules();
+}
+
+function selectExecStep(step) {
+  activeExecStep = step;
+  renderModules();
+}
+
+// ==================== RENDER VIEW 3: TRAINER ====================
+function setTrainerMode(mode) {
+  currentTrainerMode = mode;
+  const modes = [`catalog`, `predict`, `debug`, `puzzle`];
+  document.querySelectorAll(`#trainer-mode-tabs .tab-btn`).forEach((b, i) => {
+    b.classList.toggle(`is-active`, modes[i] === mode);
+  });
+  renderTrainer();
+}
+
+function renderTrainer() {
+  const wrap = document.getElementById(`trainer-content`);
+  if (!wrap) return;
+
+  if (currentTrainerMode === `catalog`) {
+    const filtered = EXERCISES.filter((e) => {
+      const okS = trainerFilterSheet === `ALL` || e.sheet === trainerFilterSheet;
+      const okD = trainerFilterDiff === `ALL` || e.diff === trainerFilterDiff;
+      return okS && okD;
+    });
+    const sheets = [`ALL`, `SQL-2`, `SQL-3`, `SQL-4`, `SQL-5`, `SQL-6`, `SQL-7`, `SQL-8`, `Zusatz`];
+    wrap.innerHTML = `
+      <div class="filter-row" style="margin:var(--space-md) 0;">
+        <div class="field-group">
+          <label class="field-label" for="sel-sheet">Praktikumsblatt</label>
+          <select id="sel-sheet" class="field-select" onchange="setTrainerFilter('sheet', this.value)">
+            ${sheets.map((s) => `<option value="${s}" ${trainerFilterSheet === s ? `selected` : ``}>${s === `ALL` ? `Alle Blätter (${EXERCISES.length})` : s}</option>`).join(``)}
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sel-diff">Schwierigkeit</label>
+          <select id="sel-diff" class="field-select" onchange="setTrainerFilter('diff', this.value)">
+            <option value="ALL" ${trainerFilterDiff === `ALL` ? `selected` : ``}>Alle</option>
+            <option value="leicht" ${trainerFilterDiff === `leicht` ? `selected` : ``}>Leicht</option>
+            <option value="mittel" ${trainerFilterDiff === `mittel` ? `selected` : ``}>Mittel</option>
+            <option value="schwer" ${trainerFilterDiff === `schwer` ? `selected` : ``}>Schwer (Klausurniveau)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+        ${filtered.map((ex) => {
+          const solved = !!appState.solvedExercises[ex.id];
+          return `<div class="exercise-card ${solved ? `is-solved` : ``}">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <div style="display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:center;">
+                <span class="tag">${escapeHtml(ex.sheet)}</span>
+                <span class="tag tag-neutral">${escapeHtml(ex.diff)}</span>
+                ${solved ? `<span class="tag tag-ok">Gelöst</span>` : ``}
+              </div>
+              <button class="btn btn-sm ${solved ? `btn-ghost` : `btn-secondary`}" onclick="toggleExerciseSolved('${ex.id}')">
+                <i class="ti ti-check" aria-hidden="true"></i>
+                <span>${solved ? `Als offen markieren` : `Als gelöst markieren`}</span>
+              </button>
+            </div>
+            <h4 class="sub-head" style="margin:0;">${escapeHtml(ex.title)}</h4>
+            <p style="margin:0;">${escapeHtml(ex.prompt)}</p>
+
+            <div class="field-group">
+              <label class="field-label" for="ta_${ex.id}">Eigener SQL-Entwurf (zum Üben auf Papier/Tastatur)</label>
+              <textarea id="ta_${ex.id}" class="field-textarea" placeholder="SELECT ... FROM ... WHERE ...;"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm" onclick="toggleReveal('hint_${ex.id}')">Gestufte Hinweise (${ex.hints.length})</button>
+              <button class="btn btn-sm" onclick="toggleReveal('sol_${ex.id}')">Musterlösung &amp; Ergebnis anzeigen</button>
+            </div>
+
+            <div id="hint_${ex.id}" class="notice hidden">
+              <strong>Hinweise:</strong>
+              <ol style="margin:0;padding-left:1.25rem;">
+                ${ex.hints.map((h) => `<li>${escapeHtml(h)}</li>`).join(``)}
+              </ol>
+            </div>
+
+            <div id="sol_${ex.id}" class="hidden" style="display:flex;flex-direction:column;gap:var(--space-sm);">
+              ${renderSqlBlock(ex.sql, `MUSTERLÖSUNG`)}
+              <div class="notice notice-tip">
+                <strong>Zeilenweise Erklärung:</strong>
+                <ul style="margin:0;padding-left:1.25rem;">
+                  ${ex.explain.map((line) => `<li>${escapeHtml(line)}</li>`).join(``)}
+                </ul>
+              </div>
+              ${ex.altSql ? `<div><span class="label">Alternativer Lösungsweg</span>${renderSqlBlock(ex.altSql, `ALTERNATIVE`)}</div>` : ``}
+              <div>
+                <span class="label">Erwartete Ergebnistabelle</span>
+                ${renderDataTable(ex.resCols, ex.resRows)}
+              </div>
+            </div>
+          </div>`;
+        }).join(``)}
+      </div>
+    `;
+  } else if (currentTrainerMode === `predict`) {
+    wrap.innerHTML = `<div style="display:flex;flex-direction:column;gap:var(--space-md);margin-top:var(--space-md);">
+      ${PREDICT_ITEMS.map((item) => {
+        const chosen = appState.predictAnswers[item.id];
+        return `<div class="exercise-card">
+          <h4 class="sub-head" style="margin:0;">${escapeHtml(item.title)}</h4>
+          ${renderSqlBlock(item.sql, `WELCHES ERGEBNIS KOMMT HERAUS?`)}
+          <div style="display:flex;flex-direction:column;gap:var(--space-xs);">
+            ${item.options.map((opt, idx) => {
+              let cls = `btn btn-ghost`;
+              if (chosen !== undefined) {
+                if (opt.ok) cls = `btn`;
+                else if (chosen === idx && !opt.ok) cls = `btn btn-secondary`;
+              }
+              return `<button class="${cls}" style="justify-content:flex-start;" onclick="answerPredict('${item.id}', ${idx})">${escapeHtml(opt.label)}</button>`;
+            }).join(``)}
+          </div>
+          ${chosen !== undefined ? `
+            <div class="notice ${item.options[chosen] && item.options[chosen].ok ? `notice-tip` : `notice-warn`}">
+              <strong>${item.options[chosen] && item.options[chosen].ok ? `Richtig!` : `Nicht ganz — achte auf die Semantik:`}</strong>
+              <span>${escapeHtml(item.reason)}</span>
+            </div>` : ``}
+        </div>`;
+      }).join(``)}
+    </div>`;
+  } else if (currentTrainerMode === `debug`) {
+    wrap.innerHTML = `<div style="display:flex;flex-direction:column;gap:var(--space-md);margin-top:var(--space-md);">
+      ${DEBUG_ITEMS.map((d) => `
+        <div class="exercise-card">
+          <h4 class="sub-head" style="margin:0;">${escapeHtml(d.title)}</h4>
+          ${renderSqlBlock(d.badSql, `FEHLERHAFTE ABFRAGE`)}
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="toggleReveal('dbg_sol_${d.id}')">Fehler aufdecken &amp; Korrektur zeigen</button>
+          </div>
+          <div id="dbg_sol_${d.id}" class="hidden" style="display:flex;flex-direction:column;gap:var(--space-sm);">
+            <div class="notice notice-warn">
+              <strong>Fehlerdiagnose: ${escapeHtml(d.bugName)}</strong>
+              <span>${escapeHtml(d.why)}</span>
+            </div>
+            ${renderSqlBlock(d.fixSql, `KORRIGIERTE ABFRAGE`)}
+          </div>
+        </div>
+      `).join(``)}
+    </div>`;
+  } else {
+    wrap.innerHTML = `<div style="display:flex;flex-direction:column;gap:var(--space-md);margin-top:var(--space-md);">
+      ${PUZZLES.map((p) => {
+        const allOk = p.clauses.every((c, idx) => puzzleSelections[`${p.id}_${idx}`] === c.ans);
+        return `<div class="exercise-card">
+          <h4 class="sub-head" style="margin:0;">Anforderung in Klauseln zerlegen</h4>
+          <p style="margin:0;font-weight:500;">${escapeHtml(p.text)}</p>
+          ${p.clauses.map((c, idx) => {
+            const sel = puzzleSelections[`${p.id}_${idx}`];
+            return `<div class="layer">
+              <div style="font-weight:600;margin-bottom:var(--space-xs);">${escapeHtml(c.q)}</div>
+              <div class="btn-row">
+                ${c.opts.map((o, oi) => `<button class="btn btn-sm ${sel === oi ? (oi === c.ans ? `` : `btn-secondary`) : `btn-ghost`}" onclick="answerPuzzle('${p.id}', ${idx}, ${oi})">${escapeHtml(o)}</button>`).join(``)}
+              </div>
+              ${sel !== undefined ? `<div style="margin-top:var(--space-xs);font-size:0.8125rem;color:${sel === c.ans ? `var(--positive)` : `var(--error)`};">${sel === c.ans ? `Korrekt: ` : `Falsch: `}${escapeHtml(c.why)}</div>` : ``}
+            </div>`;
+          }).join(``)}
+          ${allOk ? `<div class="notice notice-tip"><strong>Alle Bausteine korrekt! Fertiges SQL:</strong>${renderSqlBlock(p.finalSql, `ZUSAMMENGESETZTES SQL`)}</div>` : ``}
+        </div>`;
+      }).join(``)}
+    </div>`;
+  }
+}
+
+function setTrainerFilter(kind, val) {
+  if (kind === `sheet`) trainerFilterSheet = val;
+  if (kind === `diff`) trainerFilterDiff = val;
+  renderTrainer();
+}
+
+function toggleExerciseSolved(id) {
+  appState.solvedExercises[id] = !appState.solvedExercises[id];
+  saveState();
+  renderTrainer();
+  renderDashboard();
+}
+
+function toggleReveal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle(`hidden`);
+}
+
+function answerPredict(id, idx) {
+  appState.predictAnswers[id] = idx;
+  saveState();
+  renderTrainer();
+}
+
+function answerPuzzle(pid, cidx, oidx) {
+  puzzleSelections[`${pid}_${cidx}`] = oidx;
+  renderTrainer();
+}
+
+// ==================== RENDER VIEW 4: FLASHCARDS & EXAM ====================
+function setExamTab(tab) {
+  currentExamTab = tab;
+  const tabs = [`flashcards`, `simulator`];
+  document.querySelectorAll(`#exam-mode-tabs .tab-btn`).forEach((b, i) => {
+    b.classList.toggle(`is-active`, tabs[i] === tab);
+  });
+  renderExam();
+}
+
+function renderExam() {
+  const wrap = document.getElementById(`exam-content`);
+  if (!wrap) return;
+
+  if (currentExamTab === `flashcards`) {
+    const card = FLASHCARDS[currentCardIdx] || FLASHCARDS[0];
+    const rating = appState.flashcardRatings[card.id] || `unbewertet`;
+    wrap.innerHTML = `
+      <div style="margin-top:var(--space-md);display:flex;flex-direction:column;gap:var(--space-md);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+          <span class="label">Karte ${currentCardIdx + 1} von ${FLASHCARDS.length} · Thema: ${escapeHtml(card.topic)}</span>
+          <span class="tag ${rating === `sicher` ? `tag-ok` : (rating === `nochmal` ? `tag-err` : `tag-neutral`)}">Status: ${escapeHtml(rating)}</span>
+        </div>
+
+        <div class="flashcard">
+          <div>
+            <span class="label">${cardFlipped ? `Antwort / Merksatz` : `Frage`}</span>
+            <h3 style="margin:var(--space-sm) 0 0 0;font-size:1.25rem;font-weight:600;">
+              ${escapeHtml(cardFlipped ? card.back : card.front)}
+            </h3>
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="flipCard()">${cardFlipped ? `Frage zeigen` : `Antwort aufdecken`}</button>
+            <button class="btn btn-ghost" onclick="stepCard(-1)">Zurück</button>
+            <button class="btn btn-ghost" onclick="stepCard(1)">Nächste</button>
+          </div>
+        </div>
+
+        <div class="layer">
+          <span class="label" style="display:block;margin-bottom:var(--space-sm);">Selbsteinschätzung speichern</span>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="rateCard('${card.id}', 'sicher')">Sicher</button>
+            <button class="btn btn-sm btn-secondary" onclick="rateCard('${card.id}', 'unsicher')">Unsicher</button>
+            <button class="btn btn-sm btn-ghost" onclick="rateCard('${card.id}', 'nochmal')">Nochmal wiederholen</button>
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    renderSimulator(wrap);
+  }
+}
+
+function flipCard() { cardFlipped = !cardFlipped; renderExam(); }
+function stepCard(delta) {
+  currentCardIdx = (currentCardIdx + delta + FLASHCARDS.length) % FLASHCARDS.length;
+  cardFlipped = false;
+  renderExam();
+}
+function rateCard(id, rating) {
+  appState.flashcardRatings[id] = rating;
+  saveState();
+  stepCard(1);
+  renderDashboard();
+}
+
+function renderSimulator(wrap) {
+  if (!simActive && !simSubmitted) {
+    wrap.innerHTML = `
+      <div class="layer" style="margin-top:var(--space-md);display:flex;flex-direction:column;gap:var(--space-md);">
+        <h3 class="sub-head" style="margin:0;">Probeklausur starten</h3>
+        <p style="margin:0;">${EXAM_QUESTIONS.length} gemischte Klausurfragen zu NULL-Semantik, Joins, Aggregation, DDL-Reihenfolge, Unterabfragen und Oracle-Dialekt. Am Ende erhältst du eine Themenauswertung mit gezielter Wiederholungsempfehlung.</p>
+        <div class="btn-row">
+          <button class="btn" onclick="startSim(15)">15-Minuten-Sprint starten</button>
+          <button class="btn btn-secondary" onclick="startSim(0)">Ohne Zeitlimit starten</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (simSubmitted) {
+    let correct = 0;
+    const byTopic = {};
+    EXAM_QUESTIONS.forEach((q) => {
+      if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, ok: 0 };
+      byTopic[q.topic].total++;
+      if (simAnswers[q.id] === q.answer) {
+        correct++;
+        byTopic[q.topic].ok++;
+      }
+    });
+    const pct = Math.round((correct / EXAM_QUESTIONS.length) * 100);
+    const weakTopics = Object.entries(byTopic).filter(([, v]) => v.ok < v.total).map(([k]) => k);
+
+    wrap.innerHTML = `
+      <div style="margin-top:var(--space-md);display:flex;flex-direction:column;gap:var(--space-md);">
+        <div class="kpi-grid">
+          <div class="kpi-tile is-key">
+            <span class="label">Ergebnis</span>
+            <div class="key-value">${correct} / ${EXAM_QUESTIONS.length} (${pct}%)</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="label">Empfehlung vor der Klausur</span>
+            <div style="font-size:0.9375rem;font-weight:600;">${weakTopics.length ? `Wiederhole: ${escapeHtml(weakTopics.join(`, `))}` : `Sehr stark — alle Themen sitzen!`}</div>
+          </div>
+        </div>
+
+        ${EXAM_QUESTIONS.map((q, idx) => {
+          const isOk = simAnswers[q.id] === q.answer;
+          return `<div class="exercise-card ${isOk ? `is-solved` : ``}">
+            <div style="display:flex;gap:var(--space-sm);align-items:center;">
+              <span class="tag">${escapeHtml(q.topic)}</span>
+              <span class="tag ${isOk ? `tag-ok` : `tag-err`}">${isOk ? `Richtig` : `Falsch`}</span>
+            </div>
+            <strong>${idx + 1}. ${escapeHtml(q.prompt)}</strong>
+            <div style="font-size:0.875rem;">Richtige Antwort: <strong>${escapeHtml(q.options[q.answer])}</strong></div>
+            <div style="font-size:0.8125rem;color:var(--on-surface-variant);">${escapeHtml(q.explain)}</div>
+          </div>`;
+        }).join(``)}
+
+        <div class="btn-row">
+          <button class="btn" onclick="resetSim()">Neue Probeklausur starten</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const mins = String(Math.floor(simSecondsLeft / 60)).padStart(2, `0`);
+  const secs = String(simSecondsLeft % 60).padStart(2, `0`);
+  wrap.innerHTML = `
+    <div style="margin-top:var(--space-md);display:flex;flex-direction:column;gap:var(--space-md);">
+      <div class="layer" style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="label">Probeklausur aktiv · ${Object.keys(simAnswers).length}/${EXAM_QUESTIONS.length} beantwortet</span>
+        <strong id="sim-timer" style="font-family:var(--font-label);font-size:1.125rem;">${simSecondsLeft > 0 ? `${mins}:${secs}` : `Kein Limit`}</strong>
+      </div>
+
+      ${EXAM_QUESTIONS.map((q, idx) => `
+        <div class="exercise-card">
+          <span class="tag">${escapeHtml(q.topic)}</span>
+          <strong>${idx + 1}. ${escapeHtml(q.prompt)}</strong>
+          <div style="display:flex;flex-direction:column;gap:var(--space-xs);">
+            ${q.options.map((opt, oi) => `
+              <button class="btn btn-sm ${simAnswers[q.id] === oi ? `` : `btn-ghost`}" style="justify-content:flex-start;" onclick="pickSimAnswer('${q.id}', ${oi})">
+                ${escapeHtml(opt)}
+              </button>
+            `).join(``)}
+          </div>
+        </div>
+      `).join(``)}
+
+      <div class="btn-row">
+        <button class="btn" onclick="submitSim()">Probeklausur auswerten</button>
+        <button class="btn btn-ghost" onclick="resetSim()">Abbrechen</button>
+      </div>
+    </div>
+  `;
+}
+
+function startSim(minutes) {
+  if (simTimerId) clearInterval(simTimerId);
+  simActive = true;
+  simSubmitted = false;
+  simAnswers = {};
+  simSecondsLeft = minutes * 60;
+  if (minutes > 0) {
+    simTimerId = setInterval(() => {
+      simSecondsLeft--;
+      const t = document.getElementById(`sim-timer`);
+      if (t) {
+        const m = String(Math.floor(Math.max(0, simSecondsLeft) / 60)).padStart(2, `0`);
+        const s = String(Math.max(0, simSecondsLeft) % 60).padStart(2, `0`);
+        t.textContent = `${m}:${s}`;
+      }
+      if (simSecondsLeft <= 0) submitSim();
+    }, 1000);
+  }
+  renderExam();
+}
+
+function pickSimAnswer(qid, oi) {
+  simAnswers[qid] = oi;
+  renderExam();
+}
+
+function submitSim() {
+  if (simTimerId) { clearInterval(simTimerId); simTimerId = null; }
+  simActive = false;
+  simSubmitted = true;
+  let correct = 0;
+  EXAM_QUESTIONS.forEach((q) => { if (simAnswers[q.id] === q.answer) correct++; });
+  const pct = Math.round((correct / EXAM_QUESTIONS.length) * 100);
+  appState.examHistory.push({ date: new Date().toISOString().slice(0, 10), pct });
+  saveState();
+  renderDashboard();
+  renderExam();
+}
+
+function resetSim() {
+  if (simTimerId) { clearInterval(simTimerId); simTimerId = null; }
+  simActive = false;
+  simSubmitted = false;
+  simAnswers = {};
+  renderExam();
+}
+
+function renderAll() {
+  applyTheme(appState.theme);
+  updateProgressIndicator();
+  renderDashboard();
+  renderModules();
+  renderTrainer();
+  renderExam();
+  switchView(appState.view || `dashboard`);
+}
+
+// ==================== INITIALIZATION ====================
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+      }
+    }
+  } catch (e) {}
+  renderAll();
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  } catch (e) {}
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+<script src="autosave.js"></script></body>
+</html>

@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>ReWe 20-Tage-Klausur-Coach – 1. Semester</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-1-fill: rgba(15, 98, 254, 0.08);
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared Semantic & Focus */
+      --positive: #198038;
+      --positive-bg: #defbe6;
+      --warning: #b28600;
+      --warning-bg: #fcf4d6;
+      --error-bg: #fff1f1;
+      --focus: #0f62fe;
+
+      /* Type scale (Dashboard/Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Typography helpers */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .mono { font-family: var(--font-label); font-variant-numeric: tabular-nums; }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.875rem;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .helper-text {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Header & KPI Strip */
+    .top-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .top-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .save-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--positive-bg);
+    }
+
+    /* Carbon layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      width: 100%;
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-extern { background: var(--data-1); }
+    .progress-fill.is-intern { background: var(--data-2); }
+    .progress-fill.is-positive { background: var(--positive); }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: 0;
+    }
+    .nav-tab {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+      background: var(--surface-container);
+    }
+    .tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .tab-panel { display: none; gap: var(--space-lg); }
+    .tab-panel.is-active { display: grid; }
+
+    /* Section Headers */
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      height: 40px;
+      min-height: 40px;
+      padding: 0 var(--space-lg) 0 var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: 0 var(--space-md);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      height: 36px;
+      min-height: 36px;
+      padding: 0 var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag.is-extern { background: var(--primary-container); color: var(--on-primary-container); }
+    .tag.is-intern { background: var(--surface-container-high); color: var(--on-surface); }
+    .tag.is-positive { background: var(--positive-bg); color: var(--positive); }
+    .tag.is-warning { background: var(--warning-bg); color: var(--on-surface); }
+    .tag.is-error { background: var(--error-bg); color: var(--error); }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .input, .select {
+      height: 40px;
+      width: 100%;
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      padding: 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .layer .input, .layer .select {
+      background: var(--background);
+    }
+    .select {
+      padding-right: var(--space-xl);
+    }
+    .input:focus, .select:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+
+    /* Notifications */
+    .callout {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout.is-success { border-left-color: var(--positive); background: var(--positive-bg); }
+    .callout.is-error { border-left-color: var(--error); background: var(--error-bg); }
+    .callout.is-warning { border-left-color: var(--warning); background: var(--warning-bg); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Phase & Day Plan */
+    .phase-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-chip {
+      height: 36px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .filter-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .day-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      border-left: 3px solid var(--outline-variant);
+    }
+    .day-card.is-done {
+      border-left-color: var(--positive);
+    }
+    .day-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .day-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 32px;
+    }
+    .day-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .day-goals {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 2px;
+    }
+    .day-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Buchungssatz Trainer */
+    .trainer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .case-list {
+      display: grid;
+      max-height: 620px;
+      overflow-y: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    .case-item {
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--rule);
+      border-left: 3px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+    }
+    .case-item:hover { background: var(--surface-container); }
+    .case-item.is-active {
+      background: var(--surface-container);
+      border-left-color: var(--primary);
+    }
+    .case-item.is-solved {
+      border-left-color: var(--positive);
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .booking-col {
+      background: var(--background);
+      padding: var(--space-md);
+      border-top: 2px solid var(--on-surface);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .booking-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(90px, 1fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Sub-tabs inside KLR & Theorie */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .sub-tab {
+      height: 36px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .sub-tab.is-active {
+      border-bottom-color: var(--primary);
+      color: var(--on-surface);
+      font-weight: 600;
+      background: var(--surface-container-high);
+    }
+    .calc-panel { display: none; gap: var(--space-lg); }
+    .calc-panel.is-active { display: grid; }
+    .calc-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calc-inputs {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .calc-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule);
+    }
+    .step-row.is-highlight {
+      background: var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      border-bottom: 2px solid var(--primary);
+    }
+    .step-row.is-special {
+      background: var(--warning-bg);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--warning);
+    }
+    .chart-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      min-height: 360px;
+      position: relative;
+    }
+
+    /* Flipcards & Abgrenzungs-Drill */
+    .drill-item {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      border-left: 3px solid var(--outline-variant);
+    }
+    .drill-item.is-correct { border-left-color: var(--positive); }
+    .drill-item.is-wrong { border-left-color: var(--error); }
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .option-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .option-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flip-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      border-top: 2px solid var(--on-surface);
+    }
+    .flip-answer {
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      display: none;
+      font-size: 0.9rem;
+    }
+    .flip-answer.is-open { display: block; }
+    .trap-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--error);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Exam Simulator */
+    .exam-bar {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--indicator);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .timer-display {
+      font-family: var(--font-label);
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+    .exam-question {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 900px) {
+      .top-header { grid-template-columns: 1fr; }
+      .top-header-meta { justify-content: flex-start; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trainer-layout { grid-template-columns: 1fr; }
+      .calc-split { grid-template-columns: 1fr; }
+      .booking-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .calc-grid-2 { grid-template-columns: 1fr; }
+      .booking-line { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="top-header">
+      <div>
+        <span class="label">Modul 5 CFR 26/96 · 1. Semester · 90-Minuten-Klausur</span>
+        <h1 class="headline" style="font-size: var(--display-size); margin-top: var(--space-xs);">
+          ReWe <strong>20-Tage-Klausur-Coach</strong>
+        </h1>
+        <p class="helper-text" style="margin-top: var(--space-xs); max-width: 65ch;">
+          Strukturierte Prüfungsvorbereitung auf Basis der Vorlesungen 1–10, Aufgabenblätter und Fallbeispiele („blue Bike“): 50 % Externes Rechnungswesen (IKR &amp; Buchungssätze) und 50 % Internes Rechnungswesen (KLR-Verfahren &amp; Formeln).
+        </p>
+      </div>
+      <div class="top-header-meta">
+        <span id="save-indicator" class="save-status">Bereit · Fortschritt wird gespeichert</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">Fortschritt zurücksetzen</button>
+      </div>
+    </header>
+
+    <!-- KPI OVERVIEW -->
+    <section aria-label="Lernstand-Übersicht" class="kpi-grid">
+      <div class="kpi-tile is-primary">
+        <span class="label">Gesamtfortschritt (20 Tage)</span>
+        <div class="key-value" id="kpi-total-days">0 / 20</div>
+        <div class="progress-track"><div class="progress-fill" id="bar-total" style="width: 0%;"></div></div>
+        <p class="helper-text" id="kpi-total-pct">0 % abgeschlossen</p>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Externes ReWe (50 % · VL 1–7)</span>
+        <div class="key-value" id="kpi-extern-pct">0 %</div>
+        <div class="progress-track"><div class="progress-fill is-extern" id="bar-extern" style="width: 0%;"></div></div>
+        <p class="helper-text" id="kpi-extern-sub">0 / 7 Lerntage · 0 / 32 Buchungen</p>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Internes ReWe (50 % · VL 8–10)</span>
+        <div class="key-value" id="kpi-intern-pct">0 %</div>
+        <div class="progress-track"><div class="progress-fill is-intern" id="bar-intern" style="width: 0%;"></div></div>
+        <p class="helper-text" id="kpi-intern-sub">0 / 6 Lerntage · Theorie &amp; Drill</p>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Klausur-Readiness (Probe)</span>
+        <div class="key-value" id="kpi-exam-score">—</div>
+        <div class="progress-track"><div class="progress-fill is-positive" id="bar-exam" style="width: 0%;"></div></div>
+        <p class="helper-text" id="kpi-exam-sub">Noch keine Probeklausur gewertet</p>
+      </div>
+    </section>
+
+    <!-- TAB NAVIGATION -->
+    <nav class="nav-tabs" aria-label="Hauptbereiche">
+      <button type="button" class="nav-tab is-active" data-tab="plan" onclick="switchTab('plan')"><span class="tab-num">01</span> 20-Tage-Lernplan</button>
+      <button type="button" class="nav-tab" data-tab="buchung" onclick="switchTab('buchung')"><span class="tab-num">02</span> Buchungssatz-Trainer</button>
+      <button type="button" class="nav-tab" data-tab="klr" onclick="switchTab('klr')"><span class="tab-num">03</span> KLR- &amp; Kalkulations-Rechner</button>
+      <button type="button" class="nav-tab" data-tab="theorie" onclick="switchTab('theorie')"><span class="tab-num">04</span> Theorie &amp; Klausurfallen</button>
+      <button type="button" class="nav-tab" data-tab="referenz" onclick="switchTab('referenz')"><span class="tab-num">05</span> IKR- &amp; Formel-Referenz</button>
+      <button type="button" class="nav-tab" data-tab="klausur" onclick="switchTab('klausur')"><span class="tab-num">06</span> 90-Min-Klausur-Simulator</button>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: 20-TAGE-LERNPLAN & FORTSCHRITTS-TRACKER        -->
+    <!-- ===================================================== -->
+    <section id="tab-plan" class="tab-panel is-active">
+      <div class="section-head">
+        <div>
+          <span class="label">Countdown &amp; Phasenplanung</span>
+          <h2 class="section-title">20-Tage-Lernplan (4 Phasen)</h2>
+        </div>
+        <div class="phase-filter-bar" role="group" aria-label="Phasenfilter">
+          <button type="button" class="filter-chip is-active" onclick="filterPhase('all', this)">Alle 20 Tage</button>
+          <button type="button" class="filter-chip" onclick="filterPhase('1', this)">Phase 1: Extern (Tage 1–7)</button>
+          <button type="button" class="filter-chip" onclick="filterPhase('2', this)">Phase 2: Intern (Tage 8–13)</button>
+          <button type="button" class="filter-chip" onclick="filterPhase('3', this)">Phase 3: Drill (Tage 14–17)</button>
+          <button type="button" class="filter-chip" onclick="filterPhase('4', this)">Phase 4: Probe (Tage 18–20)</button>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Klausurstrategie 50 / 50:</strong> Die 90-minütige Klausur prüft hälftig Externes ReWe (VL 1–7: sichere IKR-Buchungssätze inkl. USt/VSt, Jahresabschluss-Abgrenzung) und hälftig Internes ReWe (VL 8–10: Abgrenzung, AfA, IBL, Kalkulation mit „/(1 − p)“, Maschinenstundensatz und Break-Even). Hake jeden absolvierten Tag ab und springe direkt zur passenden Übung.
+      </div>
+
+      <div id="days-container" class="days-grid"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: INTERAKTIVER BUCHUNGSSATZ-TRAINER (VL 2-7)     -->
+    <!-- ===================================================== -->
+    <section id="tab-buchung" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <span class="label">Externes Rechnungswesen · IKR · 32 Klausurfälle</span>
+          <h2 class="section-title">Interaktiver Buchungssatz-Trainer (VL 2–7)</h2>
+        </div>
+        <div class="phase-filter-bar" id="vl-filter-bar">
+          <button type="button" class="filter-chip is-active" onclick="filterBuchungVL('all', this)">Alle (32)</button>
+          <button type="button" class="filter-chip" onclick="filterBuchungVL('VL 2', this)">VL 2</button>
+          <button type="button" class="filter-chip" onclick="filterBuchungVL('VL 3', this)">VL 3</button>
+          <button type="button" class="filter-chip" onclick="filterBuchungVL('VL 4', this)">VL 4</button>
+          <button type="button" class="filter-chip" onclick="filterBuchungVL('VL 5', this)">VL 5</button>
+          <button type="button" class="filter-chip" onclick="filterBuchungVL('VL 6', this)">VL 6</button>
+          <button type="button" class="filterBuchungVL('VL 7', this)">VL 7</button>
+        </div>
+      </div>
+
+      <div class="trainer-layout">
+        <!-- Case Sidebar -->
+        <div>
+          <span class="label" style="margin-bottom: var(--space-xs);">Geschäftsvorfälle (<span id="case-count-label">32</span>)</span>
+          <div class="case-list" id="buchung-case-list"></div>
+        </div>
+
+        <!-- Active Exercise -->
+        <div class="layer" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+            <div style="display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap;">
+              <span class="tag is-extern" id="active-case-vl">VL 2</span>
+              <span class="tag" id="active-case-topic">Bilanzveränderung</span>
+              <span class="mono helper-text" id="active-case-id">#01</span>
+            </div>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="prevBuchungCase()">← Vorheriger</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="nextBuchungCase()">Nächster →</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="subhead" id="active-case-title">Geschäftsvorfall</h3>
+            <p id="active-case-prompt" style="margin: var(--space-xs) 0 0 0; max-width: 70ch;"></p>
+          </div>
+
+          <div class="booking-grid">
+            <!-- SOLL -->
+            <div class="booking-col">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="label" style="color: var(--on-surface); font-weight: 600;">Soll-Konten (Mittelverwendung / Aufwand)</span>
+                <span class="mono helper-text" id="soll-sum-preview">0,00 €</span>
+              </div>
+              <div id="soll-lines-wrap" style="display: grid; gap: var(--space-sm);"></div>
+            </div>
+
+            <!-- HABEN -->
+            <div class="booking-col">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="label" style="color: var(--on-surface); font-weight: 600;">Haben-Konten (Mittelherkunft / Ertrag)</span>
+                <span class="mono helper-text" id="haben-sum-preview">0,00 €</span>
+              </div>
+              <div id="haben-lines-wrap" style="display: grid; gap: var(--space-sm);"></div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="btn btn-primary" onclick="checkBuchungAnswer()">Buchungssatz prüfen</button>
+            <button type="button" class="btn btn-secondary" onclick="showBuchungSolution()">Musterlösung &amp; Erklärung</button>
+            <button type="button" class="btn btn-ghost" onclick="clearBuchungInputs()">Eingaben leeren</button>
+            <span class="mono helper-text" id="balance-check-badge">Soll/Haben-Gleichheit: —</span>
+          </div>
+
+          <div id="buchung-feedback" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 3: INTERAKTIVE KLR- & KALKULATIONS-RECHNER        -->
+    <!-- ===================================================== -->
+    <section id="tab-klr" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <span class="label">Internes Rechnungswesen · VL 8–10 · Rechenweg-Simulatoren</span>
+          <h2 class="section-title">Interaktive KLR- &amp; Kalkulations-Rechner</h2>
+        </div>
+      </div>
+
+      <div class="sub-tabs" role="tablist">
+        <button type="button" class="sub-tab is-active" data-calc="afa" onclick="switchCalcTab('afa', this)">a) Abschreibungs-Rechner</button>
+        <button type="button" class="sub-tab" data-calc="kalk" onclick="switchCalcTab('kalk', this)">b) Vorwärts- &amp; Rückwärtskalkulation</button>
+        <button type="button" class="sub-tab" data-calc="mhs" onclick="switchCalcTab('mhs', this)">c) Maschinenstundensatz</button>
+        <button type="button" class="sub-tab" data-calc="bep" onclick="switchCalcTab('bep', this)">d) Break-Even, Zielgewinn &amp; Make-or-Buy</button>
+      </div>
+
+      <!-- 3a: Abschreibungs-Rechner -->
+      <div id="calc-afa" class="calc-panel is-active">
+        <div class="calc-split">
+          <div class="layer calc-inputs">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h3 class="subhead">Parameter (VL 6 &amp; VL 8)</h3>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="loadAfaPreset()">Preset: blue Bike CNC-Fräse</button>
+            </div>
+            <div class="calc-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="afa-i">Anschaffungswert I (€)</label>
+                <input type="number" id="afa-i" class="input" value="120000" min="0" step="500" oninput="calcAfa()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="afa-l">Restwert / Liquidationserlös L (€)</label>
+                <input type="number" id="afa-l" class="input" value="15000" min="0" step="500" oninput="calcAfa()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="afa-t">Nutzungsdauer T (Jahre)</label>
+                <input type="number" id="afa-t" class="input" value="5" min="1" max="15" step="1" oninput="calcAfa()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="afa-method">AfA-Verfahren</label>
+                <select id="afa-method" class="select" onchange="calcAfa()">
+                  <option value="linear">Linear: a = (I − L) / T</option>
+                  <option value="degressiv">Geometrisch-degressiv: p = 1 − ᵀ√(L / I)</option>
+                  <option value="leistung">Leistungs-AfA: nach Betriebsstunden / km</option>
+                </select>
+              </div>
+            </div>
+            <div id="afa-leistung-box" class="field-group" style="display: none;">
+              <label class="field-label" for="afa-hours">Leistungsabgabe je Jahr (kommagetrennt, z. B. 4000,3500,3000,2500,2000)</label>
+              <input type="text" id="afa-hours" class="input" value="4000, 3500, 3000, 2500, 2000" oninput="calcAfa()">
+            </div>
+            <div class="callout">
+              <span class="label">Formel &amp; Klausurhinweis</span>
+              <div id="afa-formula-note" class="helper-text"></div>
+            </div>
+          </div>
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+              <div class="kpi-tile"><span class="label">Abschreibungsvolumen</span><div class="key-value" style="font-size: 1.35rem;" id="afa-vol">105.000 €</div></div>
+              <div class="kpi-tile"><span class="label">Rate / Faktor Jahr 1</span><div class="key-value" style="font-size: 1.35rem;" id="afa-rate">21.000 €</div></div>
+              <div class="kpi-tile"><span class="label">Endbuchwert Jahr T</span><div class="key-value" style="font-size: 1.35rem;" id="afa-endbw">15.000 €</div></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Periode</th><th class="num">Buchwert Anfang</th><th class="num">Leistung / Satz</th><th class="num">AfA-Betrag</th><th class="num">Buchwert Ende</th></tr>
+                </thead>
+                <tbody id="afa-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3b: Vorwärts- & Rückwärtskalkulation -->
+      <div id="calc-kalk" class="calc-panel">
+        <div class="calc-split">
+          <div class="layer calc-inputs">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <h3 class="subhead">Zuschlagskalkulation (Industrie)</h3>
+              <select id="kalk-dir" class="select" style="width: auto;" onchange="calcKalk()">
+                <option value="forward">Vorwärtskalkulation (MEK → Brutto-LVP)</option>
+                <option value="backward">Rückwärtskalkulation (Brutto-LVP → MEK)</option>
+              </select>
+            </div>
+            <div class="calc-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="kalk-start" id="kalk-start-label">Materialeinzelkosten MEK (€)</label>
+                <input type="number" id="kalk-start" class="input" value="180" min="0" step="1" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-mgkz">Materialgemeinkosten MGK (%)</label>
+                <input type="number" id="kalk-mgkz" class="input" value="12" min="0" step="0.5" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-fek">Fertigungseinzelkosten FEK (€)</label>
+                <input type="number" id="kalk-fek" class="input" value="120" min="0" step="1" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-fgkz">Fertigungsgemeinkosten FGK (%)</label>
+                <input type="number" id="kalk-fgkz" class="input" value="150" min="0" step="1" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-sekf">Sondereinzelkosten Fertigung (€)</label>
+                <input type="number" id="kalk-sekf" class="input" value="15" min="0" step="1" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-vwgkz">Verwaltungsgemeinkosten (% auf HK)</label>
+                <input type="number" id="kalk-vwgkz" class="input" value="10" min="0" step="0.5" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-vtgkz">Vertriebsgemeinkosten (% auf HK)</label>
+                <input type="number" id="kalk-vtgkz" class="input" value="8" min="0" step="0.5" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-sekv">Sondereinzelkosten Vertrieb (€)</label>
+                <input type="number" id="kalk-sekv" class="input" value="12" min="0" step="1" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-gewinn">Gewinnzuschlag (% auf SK)</label>
+                <input type="number" id="kalk-gewinn" class="input" value="15" min="0" step="0.5" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-skonto">Kundenskonto (% i. H. / (1 − p))</label>
+                <input type="number" id="kalk-skonto" class="input" value="2" min="0" max="50" step="0.5" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-rabatt">Kundenrabatt (% i. H. / (1 − p))</label>
+                <input type="number" id="kalk-rabatt" class="input" value="10" min="0" max="80" step="0.5" oninput="calcKalk()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kalk-ust">Umsatzsteuer (%)</label>
+                <input type="number" id="kalk-ust" class="input" value="19" min="0" max="30" step="1" oninput="calcKalk()">
+              </div>
+            </div>
+            <div class="callout is-warning">
+              <strong>Klausur-Alarm „/(1 − p)“ (Im-Hundert-Rechnung):</strong> Bei der Vorwärtskalkulation werden Kundenskonto und Kundenrabatt auf den jeweils höheren Ziel- bzw. Listenpreis bezogen! Deshalb teilt man durch <code>(1 − p)</code> (z. B. <code>Ziel-VP = Bar-VP / (1 − 0,02)</code>), NICHT mal <code>(1 + p)</code>. Bei der Rückwärtskalkulation multipliziert man umgekehrt mit <code>(1 − p)</code>!
+            </div>
+          </div>
+          <div class="layer" style="background: var(--background); border: var(--rule);">
+            <span class="label" style="margin-bottom: var(--space-sm);">Schrittweiser Rechenweg (Industrie-Schema)</span>
+            <div id="kalk-steps" class="step-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3c: Maschinenstundensatz-Rechner -->
+      <div id="calc-mhs" class="calc-panel">
+        <div class="calc-split">
+          <div class="layer calc-inputs">
+            <h3 class="subhead">Maschinen- &amp; Kostendaten (VL 10)</h3>
+            <div class="calc-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="mhs-wbw">Wiederbeschaffungswert (€)</label>
+                <input type="number" id="mhs-wbw" class="input" value="240000" min="0" step="1000" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-rest">Restwert L (€)</label>
+                <input type="number" id="mhs-rest" class="input" value="0" min="0" step="1000" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-t">Nutzungsdauer T (Jahre)</label>
+                <input type="number" id="mhs-t" class="input" value="8" min="1" step="1" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-zins">Kalk. Zinssatz (% p. a.)</label>
+                <input type="number" id="mhs-zins" class="input" value="6" min="0" step="0.5" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-tl">Maschinenlaufzeit T_L (h / Jahr)</label>
+                <input type="number" id="mhs-tl" class="input" value="1800" min="1" step="50" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-qm">Flächenbedarf (m²)</label>
+                <input type="number" id="mhs-qm" class="input" value="40" min="0" step="5" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-miete">Raumkosten (€ / m² / Monat!)</label>
+                <input type="number" id="mhs-miete" class="input" value="12" min="0" step="0.5" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-kw">Anschlussleistung (kW) / Verbrauch</label>
+                <input type="number" id="mhs-kw" class="input" value="25" min="0" step="1" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-strom">Strompreis (€ / kWh)</label>
+                <input type="number" id="mhs-strom" class="input" value="0.28" min="0" step="0.01" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-inst">Instandhaltung (€ / Jahr)</label>
+                <input type="number" id="mhs-inst" class="input" value="7200" min="0" step="200" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-gesfgk">Gesamte FGK Kostenstelle (€ / Jahr)</label>
+                <input type="number" id="mhs-gesfgk" class="input" value="145000" min="0" step="1000" oninput="calcMhs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhs-fek">Gesamte FEK Kostenstelle (€ / Jahr)</label>
+                <input type="number" id="mhs-fek" class="input" value="80000" min="1" step="1000" oninput="calcMhs()">
+              </div>
+            </div>
+          </div>
+          <div class="layer" style="background: var(--background); border: var(--rule);">
+            <span class="label" style="margin-bottom: var(--space-sm);">Herleitung Maschinenstundensatz &amp; Rest-FGK</span>
+            <div id="mhs-steps" class="step-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3d: Break-Even, Zielgewinn & Make-or-Buy -->
+      <div id="calc-bep" class="calc-panel">
+        <div class="calc-split">
+          <div class="layer calc-inputs">
+            <h3 class="subhead">Deckungsbeitrags- &amp; Make-or-Buy-Parameter</h3>
+            <div class="calc-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="bep-p">Netto-Verkaufspreis p (€ / Stk.)</label>
+                <input type="number" id="bep-p" class="input" value="650" min="1" step="10" oninput="calcBep()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bep-kv">Variable Stückkosten k_v (€ / Stk.)</label>
+                <input type="number" id="bep-kv" class="input" value="400" min="0" step="10" oninput="calcBep()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bep-kf">Fixkosten K_f (€ / Periode)</label>
+                <input type="number" id="bep-kf" class="input" value="125000" min="0" step="5000" oninput="calcBep()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bep-zg">Zielgewinn ZG (€)</label>
+                <input type="number" id="bep-zg" class="input" value="50000" min="0" step="5000" oninput="calcBep()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bep-ros">Ziel-Umsatzrendite ROS (%)</label>
+                <input type="number" id="bep-ros" class="input" value="12" min="0" max="90" step="1" oninput="calcBep()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bep-mob">Fremdbezugspreis Make-or-Buy (€ / Stk.)</label>
+                <input type="number" id="bep-mob" class="input" value="525" min="1" step="5" oninput="calcBep()">
+              </div>
+            </div>
+            <div id="bep-steps" class="step-list" style="background: var(--background); padding: var(--space-md); border: var(--rule);"></div>
+          </div>
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+              <div class="kpi-tile is-primary"><span class="label">Stück-DB (d = p − k_v)</span><div class="key-value" style="font-size: 1.4rem;" id="bep-kpi-d">250 €</div></div>
+              <div class="kpi-tile"><span class="label">Break-Even-Menge x_b</span><div class="key-value" style="font-size: 1.4rem;" id="bep-kpi-xb">500 Stk.</div></div>
+              <div class="kpi-tile"><span class="label">Krit. Menge (Make/Buy)</span><div class="key-value" style="font-size: 1.4rem;" id="bep-kpi-xkrit">1.000 Stk.</div></div>
+            </div>
+            <div class="chart-box">
+              <span class="label" style="margin-bottom: var(--space-xs);">Deckungsbeitrags- vs. Fixkostengerade (Verlust- &amp; Gewinnzone)</span>
+              <div style="height: 320px; position: relative;">
+                <canvas id="bep-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 4: ABGRENZUNGS- & THEORIE-DRILL + KLAUSURFALLEN   -->
+    <!-- ===================================================== -->
+    <section id="tab-theorie" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <span class="label">Active Recall · Zuordnung · Klausur-Typologie</span>
+          <h2 class="section-title">Abgrenzungs- &amp; Theorie-Drill</h2>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab is-active" onclick="switchTheoryTab('ebenen', this)">1. Die 4 Rechengrößen-Ebenen</button>
+        <button type="button" class="sub-tab" onclick="switchTheoryTab('cards', this)">2. Theorie-Flipcards (HGB, IBL, KLR)</button>
+        <button type="button" class="sub-tab" onclick="switchTheoryTab('traps', this)">3. Top-15 Klausurfallen</button>
+      </div>
+
+      <!-- 4a: 4 Rechengrößen-Ebenen -->
+      <div id="theory-ebenen" class="calc-panel is-active">
+        <div class="callout">
+          <strong>Zuordnungs-Drill:</strong> Entscheide für jeden der 10 Vorfälle, welche Ebenen betroffen sind (Auszahlung, Ausgabe, Aufwand, Kosten bzw. Einzahlung, Einnahme, Ertrag, Leistung). Prüfe anschließend direkt deine Punktzahl.
+        </div>
+        <div id="ebenen-list" style="display: grid; gap: var(--space-md);"></div>
+        <div style="display: flex; gap: var(--space-md); align-items: center;">
+          <button type="button" class="btn btn-primary" onclick="checkEbenenDrill()">Alle 10 Zuordnungen auswerten</button>
+          <span class="mono" id="ebenen-score"></span>
+        </div>
+      </div>
+
+      <!-- 4b: Flip-Cards -->
+      <div id="theory-cards" class="calc-panel">
+        <div class="callout">
+          <strong>Active Recall:</strong> Überlege zuerst die Antwort laut oder schriftlich (HK nach § 255 HGB vs. KLR, IBL-Verfahren, Fertigungstyp → Kalkulation, GKV vs. UKV, GoB &amp; Drohverlustrückstellung) und decke danach die Musterantwort auf.
+        </div>
+        <div id="flipcards-grid" class="flip-grid"></div>
+      </div>
+
+      <!-- 4c: Top-15 Klausurfallen -->
+      <div id="theory-traps" class="calc-panel">
+        <div class="callout is-error">
+          <strong>Top-15 Klausurfallen:</strong> Diese Fehler kosten in Rechnungswesen-Klausuren erfahrungsgemäß die meisten Punkte. Lies jede Warnkarte aktiv durch.
+        </div>
+        <div id="traps-grid" class="flip-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 5: DURCHSUCHBARE SPICKZETTEL- & IKR-REFERENZ      -->
+    <!-- ===================================================== -->
+    <section id="tab-referenz" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <span class="label">Nachschlagewerk · Klassen 0–9 · HGB/UStG/EStG · KLR-Formeln</span>
+          <h2 class="section-title">Durchsuchbare IKR-, Paragrafen- &amp; Formel-Referenz</h2>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <div class="field-group" style="flex: 2; min-width: 240px;">
+          <label class="field-label" for="ref-search">Schnellsuche (Kontonummer, Begriff, Paragraf oder Formel)</label>
+          <input type="search" id="ref-search" class="input" placeholder="z. B. 2600, Disagio, § 255, Skonto, Maschinenstundensatz…" oninput="renderReference()">
+        </div>
+        <div class="field-group" style="flex: 1; min-width: 200px;">
+          <label class="field-label" for="ref-cat">Kategorie</label>
+          <select id="ref-cat" class="select" onchange="renderReference()">
+            <option value="all">Alle Einträge</option>
+            <option value="ikr">IKR-Konten (Klassen 0–9)</option>
+            <option value="law">Paragrafen (HGB / UStG / EStG)</option>
+            <option value="formula">KLR-Formeln (VL 8–10)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Typ / Code</th>
+              <th>Bezeichnung / Thema</th>
+              <th>Details / Formel / Kontenklasse</th>
+              <th>Quelle</th>
+            </tr>
+          </thead>
+          <tbody id="ref-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 6: 90-MINUTEN-KLAUSUR-SIMULATOR (50/50-MIX)       -->
+    <!-- ===================================================== -->
+    <section id="tab-klausur" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <span class="label">Generalprobe · 90 Punkte · 50 % Extern / 50 % Intern</span>
+          <h2 class="section-title">90-Minuten-Klausur-Simulator</h2>
+        </div>
+      </div>
+
+      <div class="exam-bar">
+        <div>
+          <span class="label">Verbleibende Klausurzeit</span>
+          <div class="timer-display" id="exam-timer">90:00</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn btn-primary" id="btn-exam-start" onclick="toggleExamTimer()">Timer starten</button>
+          <button type="button" class="btn btn-secondary" onclick="resetExamTimer()">90 Min. zurücksetzen</button>
+          <button type="button" class="btn btn-secondary" onclick="gradeExam()">Klausur jetzt abgeben &amp; auswerten</button>
+        </div>
+      </div>
+
+      <div id="exam-result-banner" style="display: none;"></div>
+      <div id="exam-questions-container" style="display: grid; gap: var(--space-md);"></div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (strictly grounded in sources VL 1-10 + blue Bike)
+    // =========================================================================
+
+    const LEARNING_DAYS = [
+      { day: 1, phase: 1, area: `extern`, vl: `VL 1–2`, title: `Bilanzaufbau & Grundtypen der Bilanzveränderung`, goals: [`Gliederung Aktiv-/Passivseite (§ 266 HGB: Flüssigkeit vs. Fälligkeit)`, `Aktivtausch, Passivtausch, Bilanzverlängerung, Bilanzverkürzung`, `Übungsfälle „blue Bike“ zu Bestandsveränderungen`], actionTab: `buchung`, actionParam: `VL 2` },
+      { day: 2, phase: 1, area: `extern`, vl: `VL 2`, title: `4 Rechengrößen-Ebenen & IKR-Buchungstechnik`, goals: [`Ein-/Auszahlung, Einnahme/Ausgabe, Ertrag/Aufwand, Leistung/Kosten`, `Industriekontenrahmen (IKR) Klassen 0–9 sicher unterscheiden`, `Zusammengesetzte Buchungssätze (Splittbuchung Soll = Haben)`], actionTab: `theorie`, actionParam: `ebenen` },
+      { day: 3, phase: 1, area: `extern`, vl: `VL 3`, title: `Finanzierung: Darlehen, Disagio & Fristigkeit`, goals: [`Darlehen zu 100 % (pari) vs. mit Disagio (7500 Zinsaufwand, § 253 Abs. 1 HGB)`, `Fristengerechte Umbuchung am 31.12. (4230 → 4210 nach § 268 Abs. 5 HGB)`, `Darlehenstilgung & Passivierung eines negativen Kontokorrent-Saldos`], actionTab: `buchung`, actionParam: `VL 3` },
+      { day: 4, phase: 1, area: `extern`, vl: `VL 4`, title: `Umsatzprozesse, USt/VSt, Skonto & Bestandsveränderung`, goals: [`Vorsteuer (2600) vs. Umsatzsteuer (4800) & USt-Abschluss`, `Bezugsnebenkosten (Endziffer 1) & Nachlässe/Skonto (Endziffer 2 inkl. VSt-Korrektur)`, `Anzahlungen (2300/4300) & Bestandsveränderungen (5210/5220)`], actionTab: `buchung`, actionParam: `VL 4` },
+      { day: 5, phase: 1, area: `extern`, vl: `VL 5`, title: `Personalbuchungen, Sachbezüge & Privatkonto`, goals: [`4-Schritte-Gehaltsbuchung (2640, 4830, 4840, 6300, 6400)`, `Firmenwagen 1-%-Regel (5430 + 4800 USt) sicher verbuchen`, `Privatentnahmen/-einlagen (3001) & Abschluss über 3000 Eigenkapital`], actionTab: `buchung`, actionParam: `VL 5` },
+      { day: 6, phase: 1, area: `extern`, vl: `VL 6`, title: `Investition (AK/HK), AfA & Desinvestition`, goals: [`Anschaffungs- & Herstellungskosten (§ 255 HGB) & aktivierte Eigenleistungen (0700 an 5300)`, `Zeitanteilige AfA pro rata temporis (6520)`, `Anlagenabgang mit Buchgewinn (5462) bzw. Buchverlust (6962)`], actionTab: `buchung`, actionParam: `VL 6` },
+      { day: 7, phase: 1, area: `extern`, vl: `VL 7`, title: `Rückstellungen, RAP & Jahresabschluss`, goals: [`Rückstellungsbildung & alle 3 Auflösungsfälle (exakt / 5480 / 6990)`, `Transitorische RAP (2900/4900) vs. antizipative Ford./Verb. (2690/4890)`, `GoB (§ 252 HGB), GKV vs. UKV (§ 275 HGB) & Drohverlustrückstellung`], actionTab: `buchung`, actionParam: `VL 7` },
+      { day: 8, phase: 2, area: `intern`, vl: `VL 8`, title: `Abgrenzungsrechnung, Kostenarten & AfA-Verfahren`, goals: [`Überleitung Gesamtergebnis → Betriebsergebnis (neutrale Aufw./Erträge)`, `Anderskosten vs. Zusatzkosten (kalk. AfA, kalk. Zinsen)`, `Lineare, geometrisch-degressive (p = 1 − ᵀ√(L/I)) & Leistungs-AfA`], actionTab: `klr`, actionParam: `afa` },
+      { day: 9, phase: 2, area: `intern`, vl: `VL 9`, title: `Kostenstellenrechnung, BAB & IBL-Verfahren`, goals: [`Primärkostenverrechnung im Betriebsabrechnungsbogen (BAB)`, `Sekundärkostenverrechnung: Anbau-, Stufenleiter- & Gleichungsverfahren`, `Iterations- & Verrechnungspreisverfahren im Vergleich`], actionTab: `theorie`, actionParam: `cards` },
+      { day: 10, phase: 2, area: `intern`, vl: `VL 10`, title: `Zuschlagskalkulation & Maschinenstundensatz`, goals: [`Vorwärts- & Rückwärtskalkulation inkl. Spezialfaktor „/(1 − p)“ bei Skonto/Rabatt`, `Maschinenstundensatz: T_L, AfA, Zinsen (× 0,5), Raum (× 12), Energie, Instandhaltung`, `Rest-FGK-Zuschlagssatz korrekt berechnen`], actionTab: `klr`, actionParam: `kalk` },
+      { day: 11, phase: 2, area: `intern`, vl: `VL 10`, title: `Divisions-, Äquivalenzziffern- & Kuppelkalkulation`, goals: [`Ein-, zwei- & mehrstufige Divisionskalkulation (Massenfertigung)`, `Äquivalenzziffernkalkulation mit Recheneinheiten (Sortenfertigung)`, `Kuppelkalkulation: Restwertmethode vs. Verteilungsrechnung`], actionTab: `theorie`, actionParam: `cards` },
+      { day: 12, phase: 2, area: `intern`, vl: `VL 10`, title: `Kostenträgerzeitrechnung (GKV vs. UKV)`, goals: [`Unterschied Gesamtkosten- vs. Umsatzkostenverfahren im Betriebsergebnis`, `Berücksichtigung von Bestandsveränderungen (HK der produzierten vs. abgesetzten Menge)`, `Abgleich zur GuV nach § 275 HGB`], actionTab: `referenz`, actionParam: `formula` },
+      { day: 13, phase: 2, area: `intern`, vl: `VL 10`, title: `Deckungsbeitrag, Break-Even & Make-or-Buy`, goals: [`Stück-DB (d = p − k_v), Break-Even-Menge x_b & Break-Even-Umsatz U_b`, `Zielgewinnmenge (ZG) & Ziel-Umsatzrendite (ROS)`, `Kritische Menge x_krit bei Make-or-Buy (Eigenfertigung vs. Fremdbezug)`], actionTab: `klr`, actionParam: `bep` },
+      { day: 14, phase: 3, area: `extern`, vl: `VL 2–4`, title: `Intensiv-Drill: Bilanz, Finanzierung & Umsatzprozesse`, goals: [`Alle 18 Buchungssätze aus VL 2–4 fehlerfrei lösen`, `Skonto- & Bonus-Buchungen mit Brutto-/Netto-/VSt-Split beherrschen`, `USt-Zahllast und Bestandsveränderungen sicher anwenden`], actionTab: `buchung`, actionParam: `VL 4` },
+      { day: 15, phase: 3, area: `extern`, vl: `VL 5–7`, title: `Intensiv-Drill: Personal, Anlagen & Abschluss`, goals: [`Gehalt, 1-%-Firmenwagen, AfA & Anlagenabgang trainieren`, `Alle 3 Rückstellungsauflösungen + RAP-Abgrenzung verfestigen`, `Typische IKR-Kontenverwechslungen ausschließen`], actionTab: `buchung`, actionParam: `VL 7` },
+      { day: 16, phase: 3, area: `intern`, vl: `VL 8–10`, title: `Intensiv-Drill: KLR-Rechenaufgaben & Spezialfaktoren`, goals: [`Vorwärts-/Rückwärtskalkulation im Tempo lösen`, `Maschinenstundensatz inkl. Zinsfaktor 0,5 & Raum × 12 durchrechnen`, `Break-Even + ROS + Make-or-Buy sicher beherrschen`], actionTab: `klr`, actionParam: `mhs` },
+      { day: 17, phase: 3, area: `intern`, vl: `VL 1–10`, title: `Intensiv-Drill: Theorie & Top-15 Klausurfallen`, goals: [`Alle 15 Klausurfallen auswendig erkennen`, `4 Rechengrößen-Ebenen mit 100 % Quote zuordnen`, `HGB-Wahlrechte & Drohverlustrückstellung (§ 249 HGB vs. § 5 Abs. 4a EStG)`], actionTab: `theorie`, actionParam: `traps` },
+      { day: 18, phase: 4, area: `extern`, vl: `Probe 1`, title: `Generalprobe: 90-Minuten-Probeklausur (50/50)`, goals: [`Komplette Probeklausur unter Echtzeit (90 Min.) schreiben`, `Zeitmanagement: 45 Min. Extern / 45 Min. Intern einhalten`, `Auswertung prüfen und Punktverluste dokumentieren`], actionTab: `klausur`, actionParam: `all` },
+      { day: 19, phase: 4, area: `intern`, vl: `Analyse`, title: `Fehleranalyse & gezielte Schwachstellen-Kur`, goals: [`Falsch gelöste Buchungssätze & KLR-Rechenschritte wiederholen`, `Unsichere IKR-Kontonummern in der Referenz nachschlagen`, `Formel-Checks für AfA, Kalkulation & Break-Even wiederholen`], actionTab: `referenz`, actionParam: `all` },
+      { day: 20, phase: 4, area: `intern`, vl: `Finale`, title: `Active-Recall-Check & mentale Klausurroutine`, goals: [`Flipcards & Top-15 Klausurfallen ein letztes Mal durchgehen`, `Kontroll-Check: Soll = Haben, Einheiten (€/h, Monate vs. Jahr), /(1 − p)`, `Entspannt & vorbereitet in die 90-Minuten-Klausur gehen`], actionTab: `theorie`, actionParam: `cards` }
+    ];
+
+    const IKR_ACCOUNTS = [
+      { code: `0700`, name: `0700 Technische Anlagen und Maschinen` },
+      { code: `0800`, name: `0800 Betriebs- und Geschäftsausstattung (BGA)` },
+      { code: `2000`, name: `2000 Rohstoffe` },
+      { code: `2001`, name: `2001 Bezugsnebenkosten Rohstoffe` },
+      { code: `2002`, name: `2002 Nachlässe Rohstoffe` },
+      { code: `2010`, name: `2010 Vorprodukte / Fremdbauteile` },
+      { code: `2100`, name: `2100 Unfertige Erzeugnisse` },
+      { code: `2200`, name: `2200 Fertige Erzeugnisse` },
+      { code: `2300`, name: `2300 Geleistete Anzahlungen auf Vorräte` },
+      { code: `2400`, name: `2400 Forderungen aus Lieferungen und Leistungen (aLL)` },
+      { code: `2600`, name: `2600 Vorsteuer (VSt)` },
+      { code: `2640`, name: `2640 Forderungen an Mitarbeiter (Vorschüsse)` },
+      { code: `2690`, name: `2690 Sonstige Forderungen` },
+      { code: `2800`, name: `2800 Bank` },
+      { code: `2880`, name: `2880 Kasse` },
+      { code: `2900`, name: `2900 Aktive Rechnungsabgrenzung (aRAP)` },
+      { code: `3000`, name: `3000 Eigenkapital` },
+      { code: `3001`, name: `3001 Privatkonto` },
+      { code: `3900`, name: `3900 Sonstige Rückstellungen` },
+      { code: `4210`, name: `4210 Verbindlichkeiten ggü. Kreditinstituten (bis 1 J.)` },
+      { code: `4230`, name: `4230 Verbindlichkeiten ggü. Kreditinstituten (1–5 J.)` },
+      { code: `4300`, name: `4300 Erhaltene Anzahlungen auf Bestellungen` },
+      { code: `4400`, name: `4400 Verbindlichkeiten aus Lieferungen und Leistungen (aLL)` },
+      { code: `4800`, name: `4800 Umsatzsteuer (USt)` },
+      { code: `4830`, name: `4830 Verbindlichkeiten aus Lohn- und Kirchensteuer` },
+      { code: `4840`, name: `4840 Verbindlichkeiten im Rahmen der sozialen Sicherheit` },
+      { code: `4890`, name: `4890 Sonstige Verbindlichkeiten` },
+      { code: `4900`, name: `4900 Passive Rechnungsabgrenzung (pRAP)` },
+      { code: `5000`, name: `5000 Umsatzerlöse für eigene Erzeugnisse` },
+      { code: `5001`, name: `5001 Erlösberichtigungen eigene Erzeugnisse` },
+      { code: `5210`, name: `5210 Bestandsminderungen (Aufwand/Ertragskorr.)` },
+      { code: `5220`, name: `5220 Bestandserhöhungen` },
+      { code: `5300`, name: `5300 Aktivierte Eigenleistungen` },
+      { code: `5400`, name: `5400 Mieterträge / Sonstige betriebliche Erträge` },
+      { code: `5430`, name: `5430 Andere sonst. betr. Erträge (z. B. Sachbezug Pkw)` },
+      { code: `5462`, name: `5462 Erträge aus dem Abgang von Sachanlagen` },
+      { code: `5480`, name: `5480 Erträge aus der Auflösung von Rückstellungen` },
+      { code: `6000`, name: `6000 Aufwendungen für Rohstoffe` },
+      { code: `6300`, name: `6300 Gehälter` },
+      { code: `6400`, name: `6400 Soziale Abgaben (AG-Anteil SV)` },
+      { code: `6520`, name: `6520 Abschreibungen auf Sachanlagen` },
+      { code: `6710`, name: `6710 Mieten, Pachten (Aufwand)` },
+      { code: `6770`, name: `6770 Rechts- und Beratungskosten / Prozessaufwand` },
+      { code: `6962`, name: `6962 Verluste aus dem Abgang von Sachanlagen` },
+      { code: `6990`, name: `6990 Periodenfremde Aufwendungen` },
+      { code: `7500`, name: `7500 Zinsen und ähnliche Aufwendungen` }
+    ];
+
+    const BUCHUNG_CASES = [
+      { id: `B01`, vl: `VL 2`, topic: `Aktivtausch`, title: `Barkauf von Rohstoffen (blue Bike)`, prompt: `blue Bike kauft Rohstoffe (Aluminiumrohre) im Wert von 1.500 € netto (ohne USt-Betrachtung in VL 2) gegen Barzahlung ein.`, soll: [{ code: `2000`, amt: 1500 }], haben: [{ code: `2880`, amt: 1500 }], why: `Rohstoffe (2000, Aktivkonto) mehren sich im Soll; Kasse (2880, Aktivkonto) mindert sich im Haben. Die Bilanzsumme bleibt unverändert (Aktivtausch).`, trap: `Aktivkonten nehmen immer im SOLL zu und im HABEN ab!` },
+      { id: `B02`, vl: `VL 2`, topic: `Aktivtausch (Split)`, title: `Teilzahlung bar & per Bank (Splittbuchung)`, prompt: `Kauf von Vorprodukten/Fremdbauteilen (Fahrradsättel) für 2.400 € (ohne USt-Betrachtung in VL 2): 400 € werden bar gezahlt, 2.000 € per Bank überwiesen.`, soll: [{ code: `2010`, amt: 2400 }], haben: [{ code: `2880`, amt: 400 }, { code: `2800`, amt: 2000 }], why: `Zusammengesetzter Buchungssatz: Das Bestandskonto 2010 steigt im Soll um 2.400 €. Kasse (400 €) und Bank (2.000 €) sinken im Haben. Summe Soll = Summe Haben.`, trap: `In der Klausur niemals die Summe der Haben-Teilbeträge vergessen zu prüfen (400 + 2.000 = 2.400).` },
+      { id: `B03`, vl: `VL 2`, topic: `Passivtausch`, title: `Umwandlung Lieferverbindlichkeit in Darlehen`, prompt: `blue Bike wandelt eine bestehende Lieferantenverbindlichkeit über 12.000 € in ein mittelfristiges Bankdarlehen (1–5 Jahre) um.`, soll: [{ code: `4400`, amt: 12000 }], haben: [{ code: `4230`, amt: 12000 }], why: `Passivtausch: Verbindlichkeiten aLL (4400, Passivkonto) nehmen im Soll ab; Verbindlichkeiten ggü. Kreditinstituten (4230, Passivkonto) nehmen im Haben zu.`, trap: `Passivkonten mindern sich im SOLL und mehren sich im HABEN — genau umgekehrt zum Aktivkonto.` },
+      { id: `B04`, vl: `VL 2`, topic: `Bilanzverlängerung`, title: `Kauf BGA auf Ziel (blue Bike)`, prompt: `blue Bike erwirbt Büroausstattung (BGA) im Wert von 6.000 € (ohne USt-Betrachtung in VL 2) auf Ziel (Rechnung wird später gezahlt).`, soll: [{ code: `0800`, amt: 6000 }], haben: [{ code: `4400`, amt: 6000 }], why: `Aktiv-Passiv-Mehrung (Bilanzverlängerung): 0800 BGA steigt im Soll, 4400 Verbindlichkeiten aLL steigt im Haben. Bilanzsumme steigt um 6.000 €.` , trap: `„Auf Ziel“ bedeutet immer Forderung (bei Verkauf) bzw. Verbindlichkeit aLL (bei Einkauf), niemals Bank!` },
+      { id: `B05`, vl: `VL 2`, topic: `Bilanzverkürzung`, title: `Begleichung einer Lieferantenrechnung per Bank`, prompt: `blue Bike überweist eine offene Lieferantenverbindlichkeit über 4.500 € per Banküberweisung.`, soll: [{ code: `4400`, amt: 4500 }], haben: [{ code: `2800`, amt: 4500 }], why: `Aktiv-Passiv-Minderung (Bilanzverkürzung): Verbindlichkeiten (4400) sinken im Soll, Bankguthaben (2800) sinkt im Haben. Rein erfolgsneutral.`, trap: `Keine Erfolgskonten berührt — das Bezahlen einer bereits eingebuchten Rechnung ist erfolgsneutral.` },
+      { id: `B06`, vl: `VL 3`, topic: `Darlehen pari`, title: `Darlehensaufnahme zu 100 % (pari)`, prompt: `blue Bike nimmt ein Bankdarlehen (Laufzeit 3 Jahre) über nominal 50.000 € zu 100 % Auszahlung auf dem Girokonto auf.`, soll: [{ code: `2800`, amt: 50000 }], haben: [{ code: `4230`, amt: 50000 }], why: `Nominalbetrag = Auszahlungsbetrag: 2800 Bank mehrt sich im Soll, 4230 Verbindlichkeiten ggü. Kreditinstituten (1–5 J.) mehrt sich im Haben.`, trap: `Auf die richtige Fristigkeit achten: 1–5 Jahre = 4230, bis 1 Jahr = 4210.` },
+      { id: `B07`, vl: `VL 3`, topic: `Darlehen mit Disagio`, title: `Darlehensaufnahme mit Disagio (§ 253 Abs. 1 HGB)`, prompt: `blue Bike nimmt ein 3-jähriges Darlehen über 100.000 € Nennbetrag auf. Die Bank behält 4 % Disagio (Damnum) ein und schreibt 96.000 € auf dem Girokonto gut.`, soll: [{ code: `2800`, amt: 96000 }, { code: `7500`, amt: 4000 }], haben: [{ code: `4230`, amt: 100000 }], why: `Nach § 253 Abs. 1 HGB muss die Verbindlichkeit stets mit dem vollen Rückzahlungsbetrag (100.000 €) passiviert werden. Das Disagio (4.000 €) wird in der Vorlesung sofort über 7500 Zinsaufwendungen erfasst.`, trap: `Niemals nur 96.000 € als Darlehensverbindlichkeit passivieren!` },
+      { id: `B08`, vl: `VL 3`, topic: `Zinszahlung`, title: `Laufende Darlehenszinsen`, prompt: `Die Bank belastet das Girokonto von blue Bike mit den fälligen Kreditzinsen in Höhe von 1.250 €.`, soll: [{ code: `7500`, amt: 1250 }], haben: [{ code: `2800`, amt: 1250 }], why: `Zinsen sind Finanzierungsaufwand in Kontenklasse 7 (7500 im Soll) und mindern das Bankguthaben (2800 im Haben). Die Darlehensschuld bleibt unverändert.`, trap: `Zinszahlung ≠ Tilgung! Zinsen sind erfolgswirksam (7500), Tilgung ist erfolgsneutral (4210/4230).` },
+      { id: `B09`, vl: `VL 3`, topic: `Fristigkeitsumbuchung`, title: `Fristengerechte Umbuchung am 31.12. (§ 268 Abs. 5 HGB)`, prompt: `Am Bilanzstichtag 31.12. beträgt die Restlaufzeit eines bisher mittelfristigen Darlehens (4230) über 20.000 € nur noch 8 Monate. Buche die Umgliederung.`, soll: [{ code: `4230`, amt: 20000 }], haben: [{ code: `4210`, amt: 20000 }], why: `Nach § 268 Abs. 5 HGB ist der Vermerk/Ausweis der Restlaufzeit bis 1 Jahr verpflichtend. Passivtausch: 4230 (1–5 J.) im Soll ausbuchen, 4210 (bis 1 J.) im Haben einbuchen.`, trap: `Wird am Jahresende oft übersehen — reiner Passivtausch!` },
+      { id: `B10`, vl: `VL 3`, topic: `Tilgung`, title: `Rückzahlung fälliger Darlehensrate`, prompt: `blue Bike tilgt eine kurzfristig fällige Darlehensrate von 10.000 € per Banküberweisung.`, soll: [{ code: `4210`, amt: 10000 }], haben: [{ code: `2800`, amt: 10000 }], why: `Erfolgsneutrale Bilanzverkürzung: Die kurzfristige Bankverbindlichkeit (4210) nimmt im Soll ab, das Bankkonto (2800) im Haben.`, trap: `Tilgung niemals auf 7500 buchen.` },
+      { id: `B11`, vl: `VL 3`, topic: `Kontoüberziehung`, title: `Passivierung negativer Kontokorrent-Saldo am 31.12.`, prompt: `Das Bankkonto 2800 weist am Bilanzstichtag einen Überziehungssaldo (Minus) von 3.400 € auf. Buche die korrekte Bilanzierung zum 31.12.`, soll: [{ code: `2800`, amt: 3400 }], haben: [{ code: `4210`, amt: 3400 }], why: `Ein aktives Bankkonto darf in der Bilanz keinen negativen Schlussbestand ausweisen. Durch Buchung 2800 an 4210 wird das Konto auf 0 ausgeglichen und die Überziehung als kurzfristige Bankverbindlichkeit passiviert.`, trap: `2800 im SOLL, um den Haben-Überhang auszugleichen!` },
+      { id: `B12`, vl: `VL 4`, topic: `Einkauf + VSt`, title: `Rohstoffeinkauf auf Ziel mit Vorsteuer`, prompt: `blue Bike kauft Rohstoffe für 5.000 € netto zzgl. 19 % USt (950 €) auf Ziel (Rechnung = 5.950 € brutto). Bestandsorientierte Buchung!`, soll: [{ code: `2000`, amt: 5000 }, { code: `2600`, amt: 950 }], haben: [{ code: `4400`, amt: 5950 }], why: `Rohstoffe werden netto aktiviert (2000 im Soll), die abziehbare Vorsteuer (2600) steht ebenfalls im Soll, und die Bruttoschuld (4400) im Haben.`, trap: `2600 Vorsteuer ist ein Forderungskonto an das Finanzamt → im Einkauf immer im Soll!` },
+      { id: `B13`, vl: `VL 4`, topic: `Bezugsnebenkosten`, title: `Rohstoffeinkauf inkl. Frachtkosten (Endziffer 1)`, prompt: `Eingangsrechnung über Rohstoffe 3.000 € netto + Transport/Bezugskosten 200 € netto + 19 % VSt (608 €) = 3.808 € brutto auf Ziel (bestandsorientiert).`, soll: [{ code: `2000`, amt: 3000 }, { code: `2001`, amt: 200 }, { code: `2600`, amt: 608 }], haben: [{ code: `4400`, amt: 3808 }], why: `Bezugsnebenkosten sind aktivierungspflichtige Anschaffungsnebenkosten (§ 255 Abs. 1 HGB) und werden auf dem Unterkonto mit Endziffer 1 (2001) gesammelt. VSt fällt auf Gesamtnetto (3.200 × 19 % = 608 €) an.`, trap: `Endziffer 1 = Bezugskosten, Endziffer 2 = Nachlässe!` },
+      { id: `B14`, vl: `VL 4`, topic: `Abschluss Unterkonto`, title: `Abschluss Bezugsnebenkosten auf Hauptkonto`, prompt: `Zum Periodenende weist das Unterkonto 2001 Bezugsnebenkosten Rohstoffe einen Saldo von 850 € auf. Schließe es über das Hauptkonto 2000 ab.`, soll: [{ code: `2000`, amt: 850 }], haben: [{ code: `2001`, amt: 850 }], why: `Bezugskosten erhöhen die Anschaffungskosten des Hauptbestandskontos: 2000 Rohstoffe im Soll an 2001 Bezugsnebenkosten im Haben.`, trap: `Keine USt/VSt beim Abschluss von Unterkonten buchen — die Steuer wurde schon bei Rechnungseingang erfasst!` },
+      { id: `B15`, vl: `VL 4`, topic: `Nachlass Einkauf`, title: `Nachträglicher Mängelnachlass (Endziffer 2)`, prompt: `Lieferant gewährt wegen Mängeln nachträglich einen Preisnachlass von 500 € netto zzgl. 19 % USt (95 €) = 595 € brutto (Eingangsrechnung noch offen).`, soll: [{ code: `4400`, amt: 595 }], haben: [{ code: `2002`, amt: 500 }, { code: `2600`, amt: 95 }], why: `Die Verbindlichkeit (4400) sinkt im Soll brutto (595 €). Netto-Nachlass auf Unterkonto 2002 im Haben (500 €) und anteilige Korrektur der Vorsteuer 2600 im Haben (95 €).`, trap: `Vergiss niemals die anteilige Vorsteuer-Korrektur im Haben!` },
+      { id: `B16`, vl: `VL 4`, topic: `Skontoabzug Einkauf`, title: `Rechnungszahlung mit 2 % Skonto vom Brutto`, prompt: `blue Bike zahlt eine offene Eingangsrechnung über 11.900 € brutto (10.000 € netto Rohstoffe + 1.900 € VSt) per Bank unter Abzug von 2 % Skonto. (Bruttoskonto = 238 €, davon 200 € netto + 38 € VSt; Überweisung = 11.662 €).`, soll: [{ code: `4400`, amt: 11900 }], haben: [{ code: `2002`, amt: 200 }, { code: `2600`, amt: 38 }, { code: `2800`, amt: 11662 }], why: `Die Verbindlichkeit 4400 muss in voller Bruttohöhe (11.900 €) ausgeglichen werden. Bank zahlt 98 % = 11.662 €. Der Skontobetrag von 238 € brutto wird aufgeteilt in 200 € netto (2002 Nachlässe) und 38 € VSt-Korrektur (2600).`, trap: `Klassischer Klausurfehler: 2 % von 10.000 € rechnen und 4400 nicht voll ausbuchen, oder die 38 € Vorsteuerberichtigung vergessen.` },
+      { id: `B17`, vl: `VL 4`, topic: `Warenverkauf`, title: `Fahrradverkauf auf Ziel (blue Bike)`, prompt: `blue Bike verkauft selbst hergestellte Fahrräder für 8.000 € netto zzgl. 19 % USt (1.520 €) auf Ziel an einen Händler.`, soll: [{ code: `2400`, amt: 9520 }], haben: [{ code: `5000`, amt: 8000 }, { code: `4800`, amt: 1520 }], why: `Kundenforderung (2400) steigt brutto im Soll (9.520 €). Umsatzerlöse (5000) steigen netto im Haben (8.000 €) und geschuldete Umsatzsteuer (4800) im Haben (1.520 €).`, trap: `Erlöse immer netto auf 5000, Forderung immer brutto auf 2400!` },
+      { id: `B18`, vl: `VL 4`, topic: `Erlösschmälerung`, title: `Nachträglicher Umsatzbonus an Kunden`, prompt: `blue Bike gewährt einem Großkunden nachträglich einen Jahresbonus von 1.000 € netto zzgl. 19 % USt (190 €) auf seine offene Forderung.`, soll: [{ code: `5001`, amt: 1000 }, { code: `4800`, amt: 190 }], haben: [{ code: `2400`, amt: 1190 }], why: `Erlösberichtigungen (5001) mindern den Ertrag im Soll (1.000 €), die geschuldete USt (4800) wird im Soll um 190 € korrigiert. Die Kundenforderung (2400) sinkt brutto um 1.190 € im Haben.`, trap: `Auf der Verkaufsseite heißt das Korrekturkonto 5001 (nicht 2002!) und die Steuer 4800 USt (nicht 2600!).` },
+      { id: `B19`, vl: `VL 4`, topic: `Bestandsveränderung`, title: `Bestandserhöhung fertiger Erzeugnisse`, prompt: `Am Jahresende ist der Bestand an fertigen Fahrrädern bei blue Bike von 25.000 € (AB) auf 32.000 € (SB) gestiegen (+7.000 €). Buche die Bestandsmehrung.`, soll: [{ code: `2200`, amt: 7000 }], haben: [{ code: `5220`, amt: 7000 }], why: `Ein höherer Lagerbestand an fertigen Erzeugnissen (2200 im Soll) bedeutet eine Mehrung der Gesamtleistung in der GuV (Ertragskonto 5220 Bestandserhöhungen im Haben). Bei Bestandsminderung umgekehrt: 5210 an 2100/2200.`, trap: `Bestandserhöhung = Ertrag (Haben 5220); Bestandsminderung = Aufwand/Ertragsminderung (Soll 5210).` },
+      { id: `B20`, vl: `VL 4`, topic: `Anzahlungen`, title: `Geleistete Anzahlung auf Vorräte (mit VSt)`, prompt: `blue Bike leistet per Bank eine vereinbarte Anzahlung auf eine Rohstofflieferung in Höhe von 2.380 € brutto (2.000 € netto + 380 € VSt).`, soll: [{ code: `2300`, amt: 2000 }, { code: `2600`, amt: 380 }], haben: [{ code: `2800`, amt: 2380 }], why: `Bei geleisteten Anzahlungen wird bereits mit Zahlung die Vorsteuer (2600: 380 €) fällig. Der Nettobetrag geht auf das Aktivkonto 2300 Geleistete Anzahlungen.`, trap: `Geleistete Anzahlung = Aktivkonto 2300 (Soll); Erhaltene Anzahlung = Passivkonto 4300 (Haben)!` },
+      { id: `B21`, vl: `VL 4`, topic: `USt-Abschluss`, title: `Umsatzsteuer-Abschluss & Zahllast-Umbuchung`, prompt: `Zum Monatsende stehen auf 4800 Umsatzsteuer 19.000 € (Haben) und auf 2600 Vorsteuer 11.400 € (Soll). Schließe das kleinere Vorsteuerkonto über 4800 ab.`, soll: [{ code: `4800`, amt: 11400 }], haben: [{ code: `2600`, amt: 11400 }], why: `Das betragsmäßig kleinere Konto (hier 2600 Vorsteuer mit 11.400 €) wird auf das größere (4800 USt) umgebucht: 4800 an 2600. Auf 4800 verbleibt eine USt-Zahllast von 7.600 € (später: 4800 an 2800).`, trap: `Immer das betragsmäßig kleinere Steuerkonto abschließen: Bei Zahllast (USt > VSt) 4800 an 2600 (Rest auf 4800 = Verbindlichkeit); bei Vorsteuerüberhang (VSt > USt) ebenfalls 4800 an 2600 (Rest auf 2600 = Forderung an das Finanzamt).` },
+      { id: `B22`, vl: `VL 5`, topic: `Personal (Schritt 2)`, title: `Gehaltsabrechnung (Brutto, Vorschuss, Abzüge)`, prompt: `Monatliche Gehaltsbuchung: Bruttogehalt 4.000 €. Einbehaltene Lohn-/Kirchensteuer 700 €, AN-Anteil Sozialversicherung 800 €, Verrechnung eines früheren Vorschusses (2640) von 300 €. Nettoauszahlung per Bank = 2.200 €.`, soll: [{ code: `6300`, amt: 4000 }], haben: [{ code: `2640`, amt: 300 }, { code: `4830`, amt: 700 }, { code: `4840`, amt: 800 }, { code: `2800`, amt: 2200 }], why: `Im 2. Schritt der 4-Schritte-Gehaltsbuchung wird das gesamte Bruttogehalt auf 6300 im Soll gebucht. Im Haben stehen: Ausgleich des Vorschusses (2640), LSt-Verbindlichkeit (4830), SV-Verbindlichkeit (4840) und die Nettoüberweisung (2800).`, trap: `Der Arbeitgeberanteil zur SV kommt NICHT hierhin, sondern erst in Schritt 3 auf 6400 an 4840!` },
+      { id: `B23`, vl: `VL 5`, topic: `Personal (Schritt 3)`, title: `Arbeitgeberanteil zur Sozialversicherung`, prompt: `Buche den Arbeitgeberanteil zur Sozialversicherung (Schritt 3) passend zum Bruttogehalt von 4.000 € in Höhe von 800 €.`, soll: [{ code: `6400`, amt: 800 }], haben: [{ code: `4840`, amt: 800 }], why: `Der AG-Anteil zur Sozialversicherung ist zusätzlicher Personalaufwand auf 6400 Soziale Abgaben (Soll) und erhöht die SV-Verbindlichkeit auf 4840 (Haben). (Schritt 4 später: 4830 + 4840 an 2800).`, trap: `Auf 6400 steht nur der Arbeitgeberanteil — der Arbeitnehmeranteil steckt schon in 6300!` },
+      { id: `B24`, vl: `VL 5`, topic: `Firmenwagen 1-%-Regel`, title: `Geldwerter Vorteil Firmenwagen (1-%-Regel, Einzelunternehmer)`, prompt: `Der Inhaber von blue Bike (Einzelunternehmen) nutzt einen Firmenwagen (Bruttolistenpreis 40.000 €) privat. Buche den monatlichen Sachbezug nach der 1-%-Regel (400 € netto + 19 % USt = 476 € über das Privatkonto).`, soll: [{ code: `3001`, amt: 476 }], haben: [{ code: `5430`, amt: 400 }, { code: `4800`, amt: 76 }], why: `Die private Kfz-Nutzung stellt beim Einzelunternehmer eine Privatentnahme (3001 im Soll) dar und führt zu sonstigen betrieblichen Erträgen (5430 im Haben) zzgl. 19 % Umsatzsteuer (4800 im Haben).`, trap: `Bei Arbeitnehmern erfolgt die Buchung als Sachbezug über das Gehalt (6300 an 5430 + 4800 / Verrechnung über Nettoabzug), beim Unternehmer über 3001 Privat!` },
+      { id: `B25`, vl: `VL 5`, topic: `Privatkonto`, title: `Abschluss Privatkonto am Jahresende`, prompt: `Am Jahresende weist das Privatkonto 3001 (nur Privatentnahmen, keine Einlagen) einen Sollsaldo von 18.000 € auf. Schließe 3001 über das Eigenkapitalkonto ab.`, soll: [{ code: `3000`, amt: 18000 }], haben: [{ code: `3001`, amt: 18000 }], why: `Privatentnahmen mindern das Eigenkapital: 3000 Eigenkapital (Soll) an 3001 Privatkonto (Haben). Privatentnahmen berühren niemals die GuV!`, trap: `Privatentnahmen sind keine Betriebsausgaben — sie mindern direkt 3000 Eigenkapital.` },
+      { id: `B26`, vl: `VL 6`, topic: `Eigenleistung`, title: `Aktivierte Eigenleistung (blue Bike)`, prompt: `blue Bike baut mit eigenen Mitarbeitern und Material eine spezielle Montagestraße (Herstellungskosten 24.000 €) für die eigene Produktion und aktiviert diese zum Jahresende.`, soll: [{ code: `0700`, amt: 24000 }], haben: [{ code: `5300`, amt: 24000 }], why: `Die selbst erstellte Maschine wird als Anlagevermögen (0700 im Soll) aktiviert. Da Löhne und Material bereits als Aufwand verbucht wurden, erfolgt ein neutralisierender Ertrag auf 5300 Aktivierte Eigenleistungen (im Haben).`, trap: `Keine USt/VSt bei innerbetrieblichen Eigenleistungen!` },
+      { id: `B27`, vl: `VL 6`, topic: `Zeitanteilige AfA`, title: `Zeitanteilige Abschreibung (pro rata temporis)`, prompt: `blue Bike kauft am 15. September eine Maschine für 24.000 € netto (Nutzungsdauer 4 Jahre, lineare AfA). Buche die zeitanteilige AfA für das laufende Geschäftsjahr (4 Monate: Sept–Dez).`, soll: [{ code: `6520`, amt: 2000 }], haben: [{ code: `0700`, amt: 2000 }], why: `Jahres-AfA = 24.000 / 4 = 6.000 €. Für September bis Dezember (4/12 Monate, Kaufmonat zählt voll mit!): 6.000 × 4/12 = 2.000 €. Buchung: 6520 AfA auf Sachanlagen an 0700 Techn. Anlagen.`, trap: `Der Monat der Anschaffung wird stets voll mitgezählt! Sept–Dez = 4 Monate (nicht 3).` },
+      { id: `B28`, vl: `VL 6`, topic: `Anlagenabgang Gewinn`, title: `Verkauf einer Maschine über Buchwert (Buchgewinn)`, prompt: `blue Bike verkauft eine gebrauchte Maschine (aktueller Buchwert auf 0700: 8.000 €) für 10.000 € netto zzgl. 19 % USt (1.900 €) per Banküberweisung.`, soll: [{ code: `2800`, amt: 11900 }], haben: [{ code: `0700`, amt: 8000 }, { code: `5462`, amt: 2000 }, { code: `4800`, amt: 1900 }], why: `Zahlungseingang brutto 11.900 € auf 2800 Bank (Soll). Im Haben wird der Restbuchwert von 8.000 € auf 0700 ausgebucht, die USt auf 4800 (1.900 €) und der Buchgewinn von 2.000 € auf 5462 Erträge aus Anlagenabgang.`, trap: `Umsatzsteuer (4800) bemisst sich immer vom Verkaufspreis (10.000 € → 1.900 €), niemals vom Buchwert!` },
+      { id: `B29`, vl: `VL 6`, topic: `Anlagenabgang Verlust`, title: `Verkauf einer Maschine unter Buchwert (Buchverlust)`, prompt: `blue Bike verkauft ein Betriebsfahrzeug/BGA (Buchwert auf 0800: 9.000 €) für 6.000 € netto zzgl. 19 % USt (1.140 €) per Banküberweisung.`, soll: [{ code: `2800`, amt: 7140 }, { code: `6962`, amt: 3000 }], haben: [{ code: `0800`, amt: 9000 }, { code: `4800`, amt: 1140 }], why: `Bank erhält brutto 7.140 €. Der Buchverlust (9.000 − 6.000 = 3.000 €) ist Aufwand im Soll auf 6962 Verluste aus dem Abgang von Sachanlagen. 0800 scheidet mit 9.000 € im Haben aus, 4800 USt mit 1.140 €.`, trap: `Nicht 5462 und 6962 verwechseln: Klasse 5 = Ertrag (Gewinn), Klasse 6 = Aufwand (Verlust)!` },
+      { id: `B30`, vl: `VL 7`, topic: `Rückstellungsbildung`, title: `Bildung einer Prozessrückstellung am 31.12.`, prompt: `Am 31.12. droht blue Bike wegen eines Rechtsstreits voraussichtlich eine Prozesskostenzahlung von 12.000 € im Folgejahr. Bilde eine ungewisse Verbindlichkeitsrückstellung (§ 249 HGB).`, soll: [{ code: `6770`, amt: 12000 }], haben: [{ code: `3900`, amt: 12000 }], why: `Rückstellungen erfassen wirtschaftlich im alten Jahr verursachte Aufwendungen (6770 im Soll) und bilden Fremdkapital auf 3900 Sonstige Rückstellungen (Haben). Keine VSt, da noch keine Rechnung vorliegt!`, trap: `Bei Rückstellungsbildung wird NIEMALS Vorsteuer gebucht.` },
+      { id: `B31`, vl: `VL 7`, topic: `Rückstellungsauflösung`, title: `Auflösung Rückstellung: Fall A (zu hoch) & Fall B (zu niedrig)`, prompt: `Für obigen Prozess wurden 12.000 € auf 3900 zurückgestellt. Nun geht die endgültige Rechnung (ohne VSt-Betrachtung, z. B. Gerichtskosten) über nur 9.500 € ein und wird per Bank gezahlt. Buche die Auflösung!`, soll: [{ code: `3900`, amt: 12000 }], haben: [{ code: `2800`, amt: 9500 }, { code: `5480`, amt: 2500 }], why: `Alle 3 Auflösungsfälle im Überblick: 1) Exakt passend (12.000 €): 3900 an 2800. 2) Zu hoch (hier 9.500 € < 12.000 €): Differenz ist Ertrag auf 5480 Erträge aus Auflösung von Rückstellungen (Haben). 3) Zu niedrig (z. B. 14.000 € > 12.000 €): Differenz (2.000 €) ist Aufwand auf 6990 Periodenfremde Aufwendungen im Soll!`, trap: `Die Rückstellung 3900 muss immer vollständig (12.000 €) im Soll ausgebucht werden!` },
+      { id: `B32`, vl: `VL 7`, topic: `RAP vs. Antizipativ`, title: `Aktive Rechnungsabgrenzung (aRAP) vs. Sonstige Verbindlichkeit`, prompt: `blue Bike zahlt am 01.12. die Miete für die Monate Dezember, Januar und Februar im Voraus per Bank: insgesamt 6.000 € (ohne USt). Buche die Abgrenzung am 31.12. auf das aRAP-Konto (Mietaufwand wurde bereits voll auf 6710 gebucht).`, soll: [{ code: `2900`, amt: 4000 }], haben: [{ code: `6710`, amt: 4000 }], why: `Transitorischer Fall (Zahlung heute, Aufwand später — Jan & Feb = 2 Monate = 4.000 €): 2900 aRAP im Soll korrigiert 6710 Mietaufwand im Haben. (Umgekehrt bei pRAP: 5400 an 4900. Antizipativ = Leistung heute, Zahlung später → 2690 Sonst. Forderungen bzw. 4890 Sonst. Verbindlichkeiten!).`, trap: `aRAP (2900) und pRAP (4900) nur bei transitorischen Fällen (Zahlung vor dem Stichtag)! Nachschüssige Zahlung = 2690 / 4890.` }
+    ];
+
+    const EBENEN_CASES = [
+      { id: `E1`, text: `Barverkauf von Fahrrädern aus der laufenden Produktion für 2.000 €.`, options: [`Einzahlung + Einnahme + Ertrag + Leistung`, `Nur Einzahlung + Einnahme`, `Einzahlung + Ertrag (kein Geldvermögen)`, `Nur Leistung`], correct: 0, exp: `Bargeld fließt zu (Einzahlung), Geldvermögen steigt (Einnahme), betrieblicher Ertrag & Leistung entstehen gleichzeitig.` },
+      { id: `E2`, text: `Kunde begleicht eine bereits im Vormonat verbuchte Forderung per Banküberweisung (1.500 €).`, options: [`Einzahlung + Einnahme`, `Nur Einzahlung (keine Einnahme)`, `Einzahlung + Ertrag`, `Einnahme + Leistung`], correct: 1, exp: `Liquide Mittel (Bank) steigen = Einzahlung. Das Geldvermögen (Bank + Forderung) ändert sich nicht, da Forderung sinkt → keine Einnahme!` },
+      { id: `E3`, text: `Aufnahme eines Bankdarlehens über 50.000 € auf dem Girokonto.`, options: [`Einzahlung + Einnahme`, `Nur Einzahlung (keine Einnahme)`, `Einzahlung + Ertrag`, `Nur Einnahme`], correct: 1, exp: `Bankguthaben steigt (+50.000 € Einzahlung), gleichzeitig steigen die Verbindlichkeiten (+50.000 €). Netto-Geldvermögen bleibt unverändert → keine Einnahme, kein Ertrag.` },
+      { id: `E4`, text: `Einkauf von Rohstoffen auf Ziel (Rechnung erst im nächsten Monat fällig) für 3.000 €; Einlagerung zunächst im Lager.`, options: [`Auszahlung + Ausgabe`, `Nur Ausgabe (keine Auszahlung, noch kein Aufwand)`, `Aufwand + Kosten`, `Auszahlung + Kosten`], correct: 1, exp: `Verbindlichkeit entsteht → Geldvermögen sinkt = Ausgabe. Kein Geldfluss (keine Auszahlung) und noch kein Verbrauch (noch kein Aufwand/Kosten).` },
+      { id: `E5`, text: `Verbrauch der im Vormonat gekauften und bezahlten Rohstoffe in der Fahrradmontage (2.200 €).`, options: [`Ausgabe + Aufwand + Kosten`, `Aufwand + Kosten (keine Auszahlung/Ausgabe)`, `Nur Kosten`, `Auszahlung + Kosten`], correct: 1, exp: `Der Werteverzehr erfolgt jetzt im Betrieb: Zweckaufwand = Grundkosten. Zahlung und Ausgabe fanden schon im Vormonat statt.` },
+      { id: `E6`, text: `Spende von blue Bike an einen lokalen Sportverein in bar (500 €).`, options: [`Auszahlung + Ausgabe + neutraler Aufwand (keine Kosten)`, `Auszahlung + Aufwand + Kosten`, `Nur Kosten`, `Nur Ausgabe`], correct: 0, exp: `Geldabfluss = Auszahlung & Ausgabe. Betriebsfremder Aufwand (neutraler Aufwand), daher KEINE Kosten.` },
+      { id: `E7`, text: `Verrechnung kalkulatorischer Eigenkapitalzinsen (kalk. Zusatzkosten) von 4.000 € in der KLR.`, options: [`Aufwand + Kosten`, `Nur Zusatzkosten (keine Auszahlung, Ausgabe, Aufwand)`, `Neutraler Aufwand`, `Ausgabe + Kosten`], correct: 1, exp: `Kalkulatorische Eigenkapitalzinsen sind in der FiBu (HGB) verboten → kein Aufwand, aber in der KLR als Zusatzkosten angesetzt.` },
+      { id: `E8`, text: `Verkauf eines gebrauchten Firmen-Pkw 2.000 € über Buchwert (Anlagenabgang mit Gewinn).`, options: [`Einzahlung + Einnahme + neutraler Ertrag (keine Leistung)`, `Leistung + Ertrag`, `Nur Leistung`, `Nur Einzahlung`], correct: 0, exp: `Geldzufluss & Vermögensmehrung (+2.000 € Buchgewinn), aber betriebsfremd/außerordentlich → neutraler Ertrag, keine Betriebsleistung.` },
+      { id: `E9`, text: `Verrechnung höherer kalkulatorischer Abschreibungen (12.000 €) gegenüber geringerer bilanzieller AfA (8.000 €).`, options: [`Anderskosten (12.000 € Kosten vs. 8.000 € Aufwand)`, `Nur neutraler Aufwand`, `Zusatzleistung`, `Nur Auszahlung`], correct: 0, exp: `Anderskosten: Der Aufwand existiert in der FiBu (8.000 €), wird aber in der KLR wertmäßig anders angesetzt (12.000 € vom Wiederbeschaffungswert).` },
+      { id: `E10`, text: `Produktion von 10 E-Bikes auf Lager (noch nicht verkauft, Herstellkosten 9.000 €).`, options: [`Betriebsleistung + Ertrag (Bestandserhöhung), noch keine Einzahlung/Einnahme`, `Einzahlung + Einnahme + Leistung`, `Nur Einzahlung`, `Neutraler Ertrag`], correct: 0, exp: `Lagerproduktion mehrt die fertigen Erzeugnisse → Betriebsleistung und Ertrag (5220 Bestandserhöhung), aber noch kein Verkauf (keine Einzahlung/Einnahme).` }
+    ];
+
+    const THEORY_CARDS = [
+      { tag: `VL 6 & VL 8 · § 255 HGB`, q: `Herstellungskosten (§ 255 Abs. 2 HGB): Was ist Pflicht, Wahlrecht und Verbot?`, a: `<strong>Pflicht:</strong> MEK, FEK, Sondereinzelkosten der Fertigung (SEKF) sowie angemessene Teile der MGK, FGK und des Werteverzehrs des AV.<br><strong>Wahlrecht:</strong> Allgemeine Verwaltungskosten, Aufwendungen für soziale Einrichtungen, freiwillige soziale Leistungen, betriebliche Altersversorgung.<br><strong>Verbot:</strong> Forschungskosten und Vertriebskosten (inkl. SEKV) — gehören in die Selbstkosten (KLR), NIEMALS in die HGB-Herstellungskosten!` },
+      { tag: `VL 9 · IBL-Verfahren`, q: `Die 5 IBL-Verfahren im Vergleich: Welches ist exakt, welches einseitig?`, a: `<strong>1. Anbauverfahren:</strong> Ignoriert Leistungsverflechtungen zwischen Vorkostenstellen komplett.<br><strong>2. Stufenleiterverfahren (Treppen):</strong> Berücksichtigt Leistungsabgabe nur in eine Richtung (Reihenfolge wichtig: größte Vorleistung zuerst).<br><strong>3. Gleichungsverfahren (Simultan):</strong> Lineares Gleichungssystem — mathematisch exakt bei gegenseitigem Austausch!<br><strong>4. Iterationsverfahren:</strong> Schrittweise Näherung an die exakte Lösung.<br><strong>5. Verrechnungspreisverfahren:</strong> Arbeitet mit geplanten/festen innerbetrieblichen Preisen.` },
+      { tag: `VL 10 · Fertigungstypen`, q: `Welcher Fertigungstyp erfordert welches Kalkulationsverfahren?`, a: `• <strong>Massenfertigung (einheitliches Produkt):</strong> Divisionskalkulation (ein-, zwei-, mehrstufig).<br>• <strong>Sortenfertigung (ähnliche Produkte):</strong> Äquivalenzziffernkalkulation.<br>• <strong>Einzel- &amp; Serienfertigung:</strong> Zuschlagskalkulation (summarisch oder differenzierend).<br>• <strong>Anlagenintensive Fertigung:</strong> Maschinenstundensatzrechnung.<br>• <strong>Kuppelproduktion (zwangsläufige Nebenprodukte):</strong> Kuppelkalkulation (Restwert- oder Verteilungsrechnung).` },
+      { tag: `VL 7 & VL 10 · § 275 HGB`, q: `Gesamtkostenverfahren (GKV) vs. Umsatzkostenverfahren (UKV)`, a: `Beide Verfahren führen zum <strong>exakt gleichen Betriebsergebnis</strong>:<br>• <strong>GKV:</strong> Gliederung nach <em>Aufwandsarten</em> (Material, Personal, AfA) + Korrektur um Bestandsveränderungen &amp; aktivierte Eigenleistungen.<br>• <strong>UKV:</strong> Gliederung nach <em>Funktionsbereichen</em> (Herstellungskosten der zur Erzielung der Umsatzerlöse erbrachten Leistungen, Vertriebs- und allg. Verwaltungskosten). Keine Bestandsveränderung in der GuV sichtbar.` },
+      { tag: `VL 7 · § 252 HGB & EStG`, q: `Wichtige GoB (§ 252 HGB) & Drohverlustrückstellung (HGB vs. Steuerbilanz)`, a: `• <strong>Vorsichtsprinzip (§ 252 Abs. 1 Nr. 4 HGB):</strong> Imparitätsprinzip (Verluste sofort ausweisen, auch wenn noch nicht realisiert) &amp; Realisationsprinzip (Gewinne erst bei Realisation).<br>• <strong>Drohverlustrückstellung (§ 249 Abs. 1 HGB):</strong> In der <strong>Handelsbilanz PFLICHT</strong>, in der <strong>Steuerbilanz VERBOT (§ 5 Abs. 4a EStG)</strong>!` },
+      { tag: `VL 8 · KLR-Abgrenzung`, q: `Unterschied zwischen Anderskosten und Zusatzkosten?`, a: `• <strong>Anderskosten (aufwandsungleiche Kosten):</strong> Ein Aufwand steht in der FiBu, wird in der KLR aber anders bewertet (z. B. kalkulatorische AfA vom Wiederbeschaffungswert statt historischer AK).<br>• <strong>Zusatzkosten (aufwandslose Kosten):</strong> In der FiBu existiert kein Aufwand, in der KLR werden Opportunitätskosten angesetzt (z. B. kalkulatorischer Unternehmerlohn bei Einzelunternehmen/Personengesellschaften, kalkulatorische Eigenkapitalzinsen, kalk. Miete für eigene Räume).` }
+    ];
+
+    const TOP_TRAPS = [
+      { nr: `Falle 01`, title: `Skonto & Rabatt: /(1 − p) statt × (1 + p)`, text: `In der Vorwärtskalkulation beziehen sich Kundenskonto und Rabatt auf den Ziel- bzw. Listenverkaufspreis (Im-Hundert). Immer durch (1 − p) teilen! Rückwärts mit (1 − p) multiplizieren.` },
+      { nr: `Falle 02`, title: `Kalkulatorische Zinsen: Faktor 0,5 vergessen`, text: `Im Maschinenstundensatz gilt bei abnutzbarem Anlagevermögen die Durchschnittswertmethode: gebundenes Kapital = (WBW + Restwert) / 2 × Zinssatz!` },
+      { nr: `Falle 03`, title: `Raumkosten: Monat vs. Jahr (× 12)`, text: `Mietpreise stehen in Aufgaben oft in „€/m² pro Monat“. Für den jährlichen Maschinenstundensatz zwingend mit 12 Monaten multiplizieren!` },
+      { nr: `Falle 04`, title: `Skonto-Buchung: VSt-/USt-Korrektur vergessen`, text: `Skonto wird immer vom Bruttobetrag gezogen, muss aber in Netto-Nachlass (2002 / 5001) UND Steuerkorrektur (2600 VSt / 4800 USt) gesplittet werden.` },
+      { nr: `Falle 05`, title: `Disagio: Nur Auszahlung statt Rückzahlung passiviert`, text: `Nach § 253 Abs. 1 HGB ist die Darlehensverbindlichkeit (4230) immer mit dem vollen Rückzahlungsbetrag (100 %) anzusetzen; das Disagio geht auf 7500.` },
+      { nr: `Falle 06`, title: `Fristigkeitsumbuchung am 31.12. (§ 268 Abs. 5 HGB)`, text: `Sinkt die Restlaufzeit eines Darlehens auf unter 1 Jahr, muss am Bilanzstichtag von 4230 auf 4210 umgebucht werden.` },
+      { nr: `Falle 07`, title: `Zeitanteilige AfA: Anschaffungsmonat mitzählen`, text: `Bei Kauf im September zählt der September voll mit: Sept, Okt, Nov, Dez = 4/12 (nicht 3/12!).` },
+      { nr: `Falle 08`, title: `Anlagenabgang: USt auf Verkaufspreis, nicht Buchwert`, text: `Die Umsatzsteuer (4800) wird immer auf den Netto-Verkaufserlös berechnet, nicht auf den Buchgewinn/-verlust oder den Restbuchwert.` },
+      { nr: `Falle 09`, title: `Drohverlustrückstellung: HGB Pflicht vs. EStG Verbot`, text: `Nach § 249 Abs. 1 HGB passivierungspflichtig (Imparitätsprinzip), steuerlich nach § 5 Abs. 4a EStG jedoch ausdrücklich verboten!` },
+      { nr: `Falle 10`, title: `Transitorische (RAP) vs. antizipative Abgrenzung`, text: `Zahlung vor dem 31.12. für Leistung danach = 2900 aRAP / 4900 pRAP. Leistung vor dem 31.12., Zahlung danach = 2690 Sonst. Ford. / 4890 Sonst. Verb.!` },
+      { nr: `Falle 11`, title: `Herstellungskosten (§ 255 HGB): Vertriebskosten verboten`, text: `Vertriebs- und Forschungskosten dürfen niemals in die HGB-Herstellungskosten einbezogen werden — erst in die Selbstkosten der KLR!` },
+      { nr: `Falle 12`, title: `Rückstellungsauflösung: Zu hoch vs. zu niedrig`, text: `Rückstellung (3900) immer voll im Soll ausbuchen. Ist Rechnung kleiner → Differenz Haben 5480. Ist Rechnung größer → Differenz Soll 6990.` },
+      { nr: `Falle 13`, title: `4-Schritte-Gehaltsbuchung: AG-Anteil trennen`, text: `Der AG-Anteil SV (6400 an 4840) gehört nicht in Schritt 2 (6300), sondern separat in Schritt 3.` },
+      { nr: `Falle 14`, title: `Geleistete (2300) vs. erhaltene Anzahlung (4300)`, text: `Bei Anzahlungen entsteht sofort VSt (2600) bzw. USt (4800) zum Zeitpunkt des Geldflusses.` },
+      { nr: `Falle 15`, title: `Break-Even Umsatzrendite (ROS)`, text: `Bei Ziel-Umsatzrendite ROS darf man nicht einfach K_f + ZG rechnen, da ZG selbst von x abhängt: x_ROS = K_f / (p · (1 − ROS) − k_v)!` }
+    ];
+
+    const REFERENCE_DATA = [
+      { cat: `ikr`, code: `0700`, name: `Technische Anlagen und Maschinen`, detail: `Aktivkonto (Klasse 0 AV) · Aktivierung inkl. Anschaffungsnebenkosten (§ 255 HGB) & aktivierter Eigenleistungen.`, src: `VL 6` },
+      { cat: `ikr`, code: `0800`, name: `Betriebs- und Geschäftsausstattung (BGA)`, detail: `Aktivkonto (Klasse 0 AV) · Büroausstattung, Pkw, Regale.`, src: `VL 2, 6` },
+      { cat: `ikr`, code: `2000 / 2001 / 2002`, name: `Rohstoffe / Bezugskosten / Nachlässe`, detail: `Aktivkonto (Klasse 2 UV) · Endziffer 1 = Bezugsnebenkosten (Soll), Endziffer 2 = Nachlässe/Skonto (Haben).`, src: `VL 4` },
+      { cat: `ikr`, code: `2100 / 2200`, name: `Unfertige / Fertige Erzeugnisse`, detail: `Aktivkonto (Klasse 2 UV) · Bestandsveränderung am Jahresende über 5210 / 5220.`, src: `VL 4, 7` },
+      { cat: `ikr`, code: `2300 / 4300`, name: `Geleistete (2300) / Erhaltene (4300) Anzahlungen`, detail: `2300 = Aktivkonto (Soll + 2600 VSt), 4300 = Passivkonto (Haben + 4800 USt).`, src: `VL 4` },
+      { cat: `ikr`, code: `2400 / 4400`, name: `Forderungen aLL (2400) / Verbindlichkeiten aLL (4400)`, detail: `2400 Aktivkonto (Verkauf auf Ziel, brutto) · 4400 Passivkonto (Einkauf auf Ziel, brutto).`, src: `VL 2, 4` },
+      { cat: `ikr`, code: `2600 / 4800`, name: `Vorsteuer (2600) / Umsatzsteuer (4800)`, detail: `2600 Aktivkonto (Einkauf) · 4800 Passivkonto (Verkauf). Abschluss: 4800 an 2600.`, src: `VL 4` },
+      { cat: `ikr`, code: `2640`, name: `Forderungen an Mitarbeiter (Vorschüsse)`, detail: `Aktivkonto · Schritt 1 der Gehaltsbuchung (2640 an 2800), Verrechnung in Schritt 2.`, src: `VL 5` },
+      { cat: `ikr`, code: `2690 / 4890`, name: `Sonstige Forderungen / Sonstige Verbindlichkeiten`, detail: `Antizipative Abgrenzung (Leistung im alten Jahr, Zahlung erst im neuen Jahr).`, src: `VL 7` },
+      { cat: `ikr`, code: `2800 / 2880`, name: `Bank / Kasse`, detail: `Aktivkonten (Zahlungsmittelbestand). Negativer Banksaldo am 31.12. → 2800 an 4210.`, src: `VL 2, 3` },
+      { cat: `ikr`, code: `2900 / 4900`, name: `aRAP (2900) / pRAP (4900)`, detail: `Transitorische Abgrenzung (Zahlung im alten Jahr für Aufwand/Ertrag im neuen Jahr).`, src: `VL 7` },
+      { cat: `ikr`, code: `3000 / 3001`, name: `Eigenkapital / Privatkonto`, detail: `3000 Passivkonto · 3001 Unterkonto für Entnahmen/Einlagen; am 31.12. über 3000 abschließen.`, src: `VL 5` },
+      { cat: `ikr`, code: `3900`, name: `Sonstige Rückstellungen`, detail: `Passivkonto (Fremdkapital, § 249 HGB) · Ungewisse Verbindlichkeiten / drohende Verluste.`, src: `VL 7` },
+      { cat: `ikr`, code: `4210 / 4230`, name: `Verbindl. ggü. Kreditinstituten (bis 1 J. / 1–5 J.)`, detail: `Passivkonten · Fristigkeitsumbuchung am 31.12.: 4230 an 4210 (§ 268 Abs. 5 HGB).`, src: `VL 3` },
+      { cat: `ikr`, code: `4830 / 4840`, name: `Verbindl. LSt / Soziale Sicherheit`, detail: `Passivkonten · Schritt 2 & 3 Gehaltsbuchung; Schritt 4 Tilgung an Finanzamt/Krankenkasse.`, src: `VL 5` },
+      { cat: `ikr`, code: `5000 / 5001`, name: `Umsatzerlöse eE / Erlösberichtigungen eE`, detail: `Ertragskonto (5000 Haben) & Unterkonto (5001 Soll für Kunden-Skonto/-Bonus).`, src: `VL 4` },
+      { cat: `ikr`, code: `5210 / 5220`, name: `Bestandsminderungen / Bestandserhöhungen`, detail: `5210 Soll (Lagerabbau), 5220 Haben (Lageraufbau unfertige/fertige Erzeugnisse).`, src: `VL 4, 7` },
+      { cat: `ikr`, code: `5300`, name: `Aktivierte Eigenleistungen`, detail: `Ertragskonto (Haben) bei selbst erstellten Anlagen (0700 an 5300).`, src: `VL 6` },
+      { cat: `ikr`, code: `5430`, name: `Andere sonst. betriebl. Erträge`, detail: `Ertragskonto für Sachbezüge / 1-%-Firmenwagen (+ 4800 USt).`, src: `VL 5` },
+      { cat: `ikr`, code: `5462 / 6962`, name: `Erträge (5462) / Verluste (6962) aus Anlagenabgang`, detail: `5462 Haben bei Verkauf > Buchwert · 6962 Soll bei Verkauf < Buchwert.`, src: `VL 6` },
+      { cat: `ikr`, code: `5480 / 6990`, name: `Auflösung Rückstellungen (Ertrag) / Periodenfremder Aufwand`, detail: `5480 Haben (Rückstellung war zu hoch) · 6990 Soll (Rückstellung war zu niedrig).`, src: `VL 7` },
+      { cat: `ikr`, code: `6300 / 6400`, name: `Gehälter / Soziale Abgaben (AG-Anteil)`, detail: `Aufwandskonten (Klasse 6). 6300 = Bruttogehalt, 6400 = AG-Anteil SV.`, src: `VL 5` },
+      { cat: `ikr`, code: `6520`, name: `Abschreibungen auf Sachanlagen`, detail: `Aufwandskonto (Soll) an 0700/0800 bei planmäßiger zeitanteiliger AfA.`, src: `VL 6` },
+      { cat: `ikr`, code: `7500`, name: `Zinsen und ähnliche Aufwendungen`, detail: `Finanzierungsaufwand (Klasse 7) · laufende Kreditzinsen und Disagio bei Darlehen.`, src: `VL 3` },
+      { cat: `law`, code: `§ 238 / § 242 HGB`, name: `Buchführungspflicht & Jahresabschluss`, detail: `Jeder Kaufmann ist zur Buchführung verpflichtet (§ 238) und hat Bilanz + GuV aufzustellen (§ 242).`, src: `VL 1` },
+      { cat: `law`, code: `§ 249 HGB vs. § 5 Abs. 4a EStG`, name: `Rückstellungen & Drohverlustrückstellung`, detail: `Pflicht für ungewisse Verbindlichkeiten & drohende Verluste im HGB; Drohverlustrückstellung steuerlich verboten!`, src: `VL 7` },
+      { cat: `law`, code: `§ 252 HGB`, name: `Grundsätze ordnungsmäßiger Buchführung (GoB)`, detail: `Bilanzidentität, Going Concern, Einzelbewertung, Vorsichts-/Imparitäts-/Realisationsprinzip, Stichtagsprinzip.`, src: `VL 7` },
+      { cat: `law`, code: `§ 253 Abs. 1 HGB`, name: `Bewertung von Verbindlichkeiten`, detail: `Verbindlichkeiten sind mit ihrem vollen Erfüllungs-/Rückzahlungsbetrag zu passivieren (wichtig bei Disagio!).`, src: `VL 3` },
+      { cat: `law`, code: `§ 255 Abs. 1 & 2 HGB`, name: `Anschaffungs- & Herstellungskosten`, detail: `AK inkl. Nebenkosten abzgl. Preisminderungen. HK: Pflicht (MEK, FEK, SEKF, MGK, FGK, AfA), Wahlrecht (VwGK, Sozial), Verbot (Forschung, Vertrieb).`, src: `VL 4, 6` },
+      { cat: `law`, code: `§ 266 / § 268 Abs. 5 HGB`, name: `Bilanzgliederung & Fristigkeitsvermerk`, detail: `Aktiv (Flüssigkeit) = Passiv (Fälligkeit). Verbindlichkeiten mit Restlaufzeit bis 1 Jahr separat ausweisen (§ 268 Abs. 5).`, src: `VL 2, 3` },
+      { cat: `law`, code: `§ 275 HGB`, name: `Gliederung der GuV (GKV & UKV)`, detail: `Absatz 2 = Gesamtkostenverfahren (inkl. Bestandsveränderung & akt. Eigenleistung); Absatz 3 = Umsatzkostenverfahren.`, src: `VL 7, 10` },
+      { cat: `formula`, code: `AfA Linear`, name: `Lineare Abschreibung`, detail: `a = (I − L) / T · konstanter jährlicher Abschreibungsbetrag.`, src: `VL 8` },
+      { cat: `formula`, code: `AfA Degressiv`, name: `Geometrisch-degressive AfA`, detail: `p = 1 − (L / I)^(1/T) · a_t = Buchwert_(t−1) × p.`, src: `VL 8` },
+      { cat: `formula`, code: `AfA Leistung`, name: `Leistungsabschreibung`, detail: `a_t = (I − L) × (l_t / L_ges) · abhängig von genutzten Stunden/km.`, src: `VL 8` },
+      { cat: `formula`, code: `Kalkulation`, name: `Industrie-Zuschlagskalkulation & Im-Hundert`, detail: `HK = MK + FK + SEKF · SK = HK + VwGK + VtGK + SEKV · Ziel-VP = Bar-VP / (1 − p_Skonto) · Netto-LVP = Ziel-VP / (1 − p_Rabatt).`, src: `VL 10` },
+      { cat: `formula`, code: `MHS`, name: `Maschinenstundensatz`, detail: `MHS = (kalk. AfA + kalk. Zinsen [0,5 × (WBW+L) × i] + Raum [m² × Miete × 12] + Energie + Instandhaltung) / T_L.`, src: `VL 10` },
+      { cat: `formula`, code: `Rest-FGK`, name: `Rest-Fertigungsgemeinkostenzuschlag`, detail: `Rest-FGK-% = (Gesamte FGK − maschinenabhängige FGK) / FEK × 100.`, src: `VL 10` },
+      { cat: `formula`, code: `BEP & DB`, name: `Deckungsbeitrag & Break-Even`, detail: `d = p − k_v · x_b = K_f / d · U_b = x_b × p · x_ZG = (K_f + ZG) / d · x_ROS = K_f / (p · (1 − ROS) − k_v).`, src: `VL 10` },
+      { cat: `formula`, code: `Make-or-Buy`, name: `Kritische Menge (Eigen vs. Fremd)`, detail: `x_krit = K_f / (p_fremd − k_v) (bei konstanten Fixkosten) bzw. ΔK_f / Δk_v.`, src: `VL 10` }
+    ];
+
+    const EXAM_QUESTIONS = [
+      // EXTERN (45 Punkte = 50%)
+      { id: `Q1`, part: `extern`, pts: 9, type: `buchung`, title: `Aufgabe 1 (Extern · 9 P.): Darlehen mit Disagio`, prompt: `blue Bike nimmt ein Darlehen über 80.000 € Nennbetrag (Laufzeit 4 Jahre) mit 5 % Disagio auf. Bankgutschrift = 76.000 €. Gib den korrekten IKR-Buchungssatz ein:`, soll: [{ code: `2800`, amt: 76000 }, { code: `7500`, amt: 4000 }], haben: [{ code: `4230`, amt: 80000 }], explain: `2800 Bank 76.000 € + 7500 Zinsaufwand 4.000 € an 4230 Verbindl. Kreditinst. 80.000 € (§ 253 Abs. 1 HGB).` },
+      { id: `Q2`, part: `extern`, pts: 9, type: `buchung`, title: `Aufgabe 2 (Extern · 9 P.): Skontoabzug bei Einkauf`, prompt: `Begleichung einer offenen Lieferantenverbindlichkeit über 5.950 € brutto (5.000 € netto + 950 € VSt) per Bank unter Abzug von 2 % Skonto (119 € brutto = 100 € netto + 19 € VSt; Zahlung 5.831 €).`, soll: [{ code: `4400`, amt: 5950 }], haben: [{ code: `2002`, amt: 100 }, { code: `2600`, amt: 19 }, { code: `2800`, amt: 5831 }], explain: `4400 Verbindlichkeiten aLL (5.950 €) an 2002 Nachlässe (100 €) an 2600 Vorsteuer (19 €) an 2800 Bank (5.831 €).` },
+      { id: `Q3`, part: `extern`, pts: 9, type: `buchung`, title: `Aufgabe 3 (Extern · 9 P.): Anlagenabgang unter Buchwert`, prompt: `Verkauf einer alten Maschine (Buchwert auf 0700: 14.000 €) für 10.000 € netto zzgl. 19 % USt (1.900 €) per Bank.`, soll: [{ code: `2800`, amt: 11900 }, { code: `6962`, amt: 4000 }], haben: [{ code: `0700`, amt: 14000 }, { code: `4800`, amt: 1900 }], explain: `2800 Bank (11.900 €) + 6962 Verluste Anlagenabgang (4.000 €) an 0700 Techn. Anlagen (14.000 €) + 4800 USt (1.900 €).` },
+      { id: `Q4`, part: `extern`, pts: 9, type: `buchung`, title: `Aufgabe 4 (Extern · 9 P.): Rückstellungsauflösung (zu niedrig)`, prompt: `Für eine Prozessrückstellung wurden 5.000 € auf 3900 gebildet. Die endgültige Gerichtsrechnung (ohne VSt) beträgt 6.200 € und wird per Bank bezahlt.`, soll: [{ code: `3900`, amt: 5000 }, { code: `6990`, amt: 1200 }], haben: [{ code: `2800`, amt: 6200 }], explain: `3900 Sonstige Rückstellungen (5.000 €) + 6990 Periodenfremde Aufwendungen (1.200 €) an 2800 Bank (6.200 €).` },
+      { id: `Q5`, part: `extern`, pts: 9, type: `mc`, title: `Aufgabe 5 (Extern · 9 P.): HGB-Bilanzierung & Abgrenzung`, prompt: `Welche der folgenden Aussagen zu § 249 HGB, § 255 HGB und RAP trifft exakt zu?`, choices: [`Drohverlustrückstellungen sind nach HGB Pflicht, nach § 5 Abs. 4a EStG jedoch verboten; Vertriebskosten dürfen nicht in HGB-Herstellungskosten aktiviert werden.`, `Drohverlustrückstellungen sind nach HGB verboten; eine am 01.12. im Voraus bezahlte Jahresmiete wird am 31.12. auf 2690 Sonstige Forderungen gebucht.`, `Das Disagio wird auf 4230 vom Rückzahlungsbetrag abgezogen und erst bei Tilgung erfolgswirksam.`, `Bei der 1-%-Regel für den Unternehmer wird 6400 Soziale Abgaben im Haben gebucht.`], correctIdx: 0, explain: `Nach § 249 HGB Pflicht, steuerlich (§ 5 Abs. 4a EStG) Verbot; Vertriebskosten sind nach § 255 Abs. 2 HGB Verbot; im Voraus bezahlte Miete ist transitorisch (2900 aRAP).` },
+      // INTERN (45 Punkte = 50%)
+      { id: `Q6`, part: `intern`, pts: 9, type: `number`, title: `Aufgabe 6 (Intern · 9 P.): Geometrisch-degressive AfA`, prompt: `Anschaffungswert I = 100.000 €, Restwert L = 6.250 €, Nutzungsdauer T = 4 Jahre. Berechne den jährlichen Abschreibungsprozentsatz p (%) mit p = 1 − ⁴√(L/I). (Eingabe in %, z. B. 50):`, unit: `%`, answer: 50, tolerance: 0.5, explain: `L/I = 6.250 / 100.000 = 0,0625. Die 4. Wurzel aus 0,0625 ist 0,5. Somit p = 1 − 0,5 = 0,50 = 50 %.` },
+      { id: `Q7`, part: `intern`, pts: 9, type: `number`, title: `Aufgabe 7 (Intern · 9 P.): Kalkulation mit Spezialfaktor „/(1 − p)“`, prompt: `Die Selbstkosten eines E-Bikes betragen 850 €. Geplant sind 20 % Gewinnzuschlag (auf SK), 2 % Kundenskonto (i. H.) und 10 % Kundenrabatt (i. H.). Berechne den Netto-Listenverkaufspreis (in €, auf 2 Nachkommastellen):`, unit: `€`, answer: 1156.46, tolerance: 0.5, explain: `Bar-VP = 850 × 1,20 = 1.020,00 €. Ziel-VP = 1.020 / (1 − 0,02) = 1.040,82 €. Netto-LVP = 1.040,82 / (1 − 0,10) = 1.156,46 €.` },
+      { id: `Q8`, part: `intern`, pts: 9, type: `number`, title: `Aufgabe 8 (Intern · 9 P.): Maschinenstundensatz`, prompt: `WBW = 160.000 € (Restwert 0 €), T = 8 Jahre, kalk. Zinssatz = 6 % (Faktor 0,5!), Raumbedarf 30 m² zu 10 €/m² pro MONAT, Strom + Instandhaltung zusammen 8.400 €/Jahr, Laufzeit T_L = 1.600 h/Jahr. Berechne den Maschinenstundensatz (€/h):`, unit: `€/h`, answer: 23, tolerance: 0.2, explain: `AfA = 160.000/8 = 20.000 €; Zinsen = 160.000 × 0,5 × 6 % = 4.800 €; Raum = 30 × 10 × 12 = 3.600 €; Energie/Inst. = 8.400 €. Summe = 36.800 € / 1.600 h = 23,00 €/h.` },
+      { id: `Q9`, part: `intern`, pts: 9, type: `number`, title: `Aufgabe 9 (Intern · 9 P.): Break-Even & Ziel-Umsatzrendite (ROS)`, prompt: `Verkaufspreis p = 500 €, variable Kosten k_v = 300 €, Fixkosten K_f = 90.000 €. Wie hoch ist die benötigte Absatzmenge (Stück) für eine Ziel-Umsatzrendite (ROS) von 10 %?`, unit: `Stk.`, answer: 600, tolerance: 1, explain: `x_ROS = K_f / (p · (1 − ROS) − k_v) = 90.000 / (500 · 0,90 − 300) = 90.000 / 150 = 600 Stück.` },
+      { id: `Q10`, part: `intern`, pts: 9, type: `mc`, title: `Aufgabe 10 (Intern · 9 P.): IBL-Verfahren & Kalkulationstypologie`, prompt: `Welche Kombination aus IBL-Verfahren und Kostenträgerstückrechnung ist fachlich korrekt?`, choices: [`Das Gleichungsverfahren löst gegenseitige Leistungsverflechtungen exakt; Sortenfertigung kalkuliert man mit Äquivalenzziffern.`, `Das Anbauverfahren löst gegenseitige Verflechtungen exakt; Einzelfertigung kalkuliert man einstufig dividierend.`, `Das Stufenleiterverfahren berücksichtigt Leistungsabgaben in beide Richtungen; Massenfertigung nutzt Kuppelkalkulation.`, `Im UKV werden in der GuV Bestandserhöhungen als eigener Posten Nr. 2 ausgewiesen.`], correctIdx: 0, explain: `Gleichungsverfahren = simultan exakt; Sortenfertigung = Äquivalenzziffernkalkulation (Einheitsprodukt mit Gewichtungsfaktoren).` }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      completedDays: [],
+      solvedCases: [],
+      ebenenAnswers: {},
+      examResult: null,
+      activeTab: `plan`
+    };
+
+    let currentPhaseFilter = `all`;
+    let currentVLFilter = `all`;
+    let filteredBuchungCases = BUCHUNG_CASES.slice();
+    let activeCaseIndex = 0;
+    let bepChartInstance = null;
+    let examInterval = null;
+    let examSecondsLeft = 90 * 60;
+    let examRunning = false;
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              completedDays: Array.isArray(saved.completedDays) ? saved.completedDays : [],
+              solvedCases: Array.isArray(saved.solvedCases) ? saved.solvedCases : [],
+              ebenenAnswers: saved.ebenenAnswers && typeof saved.ebenenAnswers === `object` ? saved.ebenenAnswers : {},
+              examResult: saved.examResult || null,
+              activeTab: saved.activeTab || `plan`
+            };
+          }
+        }
+      } catch (e) {
+        updateSaveStatus(`Speicher-Hinweis: Sitzungsmodus aktiv`);
+      }
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          updateSaveStatus(`Gespeichert (${new Date().toLocaleTimeString(`de-DE`, { hour: `2-digit`, minute: `2-digit` })})`);
+        }
+      } catch (e) {
+        updateSaveStatus(`Lokale Sitzung`);
+      }
+    }
+
+    function updateSaveStatus(text) {
+      const el = document.getElementById(`save-indicator`);
+      if (el) el.textContent = text;
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Wirklich alles zurücksetzen?`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Fortschritt zurücksetzen`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Fortschritt zurücksetzen`;
+      appState = { completedDays: [], solvedCases: [], ebenenAnswers: {}, examResult: null, activeTab: `plan` };
+      saveAppState();
+      renderDays();
+      renderCaseList();
+      renderEbenenDrill();
+      updateKPIs();
+    }
+
+    // =========================================================================
+    // 3. TAB & KPI CONTROLLERS
+    // =========================================================================
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      document.querySelectorAll(`.nav-tab`).forEach(b => {
+        b.classList.toggle(`is-active`, b.dataset.tab === tabId);
+      });
+      document.querySelectorAll(`.tab-panel`).forEach(p => {
+        p.classList.toggle(`is-active`, p.id === `tab-${tabId}`);
+      });
+      if (tabId === `klr`) {
+        calcBep();
+      }
+      saveAppState();
+    }
+
+    function jumpToAction(tab, param) {
+      switchTab(tab);
+      if (tab === `buchung` && param) {
+        const btns = document.querySelectorAll(`#vl-filter-bar .filter-chip`);
+        let targetBtn = null;
+        btns.forEach(b => { if (b.textContent.trim().startsWith(param)) targetBtn = b; });
+        filterBuchungVL(param, targetBtn);
+      } else if (tab === `klr` && param) {
+        const btn = document.querySelector(`[data-calc="${param}"]`);
+        switchCalcTab(param, btn);
+      } else if (tab === `theorie` && param) {
+        const map = { ebenen: 0, cards: 1, traps: 2 };
+        const btns = document.querySelectorAll(`#tab-theorie .sub-tab`);
+        if (btns[map[param]]) switchTheoryTab(param, btns[map[param]]);
+      } else if (tab === `referenz` && param) {
+        const sel = document.getElementById(`ref-cat`);
+        if (sel) { sel.value = param; renderReference(); }
+      }
+    }
+
+    function updateKPIs() {
+      const doneCount = appState.completedDays.length;
+      const totalPct = Math.round((doneCount / 20) * 100);
+      const extDaysDone = LEARNING_DAYS.filter(d => d.area === `extern` && d.phase === 1 && appState.completedDays.includes(d.day)).length;
+      const intDaysDone = LEARNING_DAYS.filter(d => d.area === `intern` && d.phase === 2 && appState.completedDays.includes(d.day)).length;
+      const solvedCount = appState.solvedCases.length;
+
+      const extTotalScore = Math.round(((extDaysDone / 7) * 0.5 + (solvedCount / BUCHUNG_CASES.length) * 0.5) * 100);
+      const intTotalScore = Math.round((intDaysDone / 6) * 100);
+
+      const elDays = document.getElementById(`kpi-total-days`);
+      const elPct = document.getElementById(`kpi-total-pct`);
+      const barTotal = document.getElementById(`bar-total`);
+      if (elDays) elDays.textContent = `${doneCount} / 20`;
+      if (elPct) elPct.textContent = `${totalPct} % abgeschlossen`;
+      if (barTotal) barTotal.style.width = `${totalPct}%`;
+
+      const elExt = document.getElementById(`kpi-extern-pct`);
+      const elExtSub = document.getElementById(`kpi-extern-sub`);
+      const barExt = document.getElementById(`bar-extern`);
+      if (elExt) elExt.textContent = `${extTotalScore} %`;
+      if (elExtSub) elExtSub.textContent = `${extDaysDone} / 7 VL-Tage · ${solvedCount} / ${BUCHUNG_CASES.length} Buchungen`;
+      if (barExt) barExt.style.width = `${extTotalScore}%`;
+
+      const elInt = document.getElementById(`kpi-intern-pct`);
+      const elIntSub = document.getElementById(`kpi-intern-sub`);
+      const barInt = document.getElementById(`bar-intern`);
+      if (elInt) elInt.textContent = `${intTotalScore} %`;
+      if (elIntSub) elIntSub.textContent = `${intDaysDone} / 6 VL-Tage (KLR VL 8–10)`;
+      if (barInt) barInt.style.width = `${intTotalScore}%`;
+
+      const elExam = document.getElementById(`kpi-exam-score`);
+      const elExamSub = document.getElementById(`kpi-exam-sub`);
+      const barExam = document.getElementById(`bar-exam`);
+      if (appState.examResult) {
+        const pct = Math.round((appState.examResult.total / 90) * 100);
+        if (elExam) elExam.textContent = `${appState.examResult.total} / 90 P.`;
+        if (elExamSub) elExamSub.textContent = `Extern ${appState.examResult.ext}/45 · Intern ${appState.examResult.int}/45 (${pct} %)`;
+        if (barExam) barExam.style.width = `${pct}%`;
+      } else {
+        if (elExam) elExam.textContent = `—`;
+        if (elExamSub) elExamSub.textContent = `Noch keine Probeklausur gewertet`;
+        if (barExam) barExam.style.width = `0%`;
+      }
+    }
+
+    // =========================================================================
+    // 4. 20-TAGE-LERNPLAN RENDERER
+    // =========================================================================
+
+    function filterPhase(phase, btn) {
+      currentPhaseFilter = phase;
+      document.querySelectorAll(`#tab-plan .filter-chip`).forEach(c => c.classList.remove(`is-active`));
+      if (btn) btn.classList.add(`is-active`);
+      renderDays();
+    }
+
+    function toggleDay(dayNum) {
+      const idx = appState.completedDays.indexOf(dayNum);
+      if (idx >= 0) appState.completedDays.splice(idx, 1);
+      else appState.completedDays.push(dayNum);
+      saveAppState();
+      renderDays();
+      updateKPIs();
+    }
+
+    function renderDays() {
+      const wrap = document.getElementById(`days-container`);
+      if (!wrap) return;
+      const list = currentPhaseFilter === `all`
+        ? LEARNING_DAYS
+        : LEARNING_DAYS.filter(d => String(d.phase) === currentPhaseFilter);
+
+      wrap.innerHTML = list.map(d => {
+        const isDone = appState.completedDays.includes(d.day);
+        const areaTag = d.area === `extern` ? `<span class="tag is-extern">Extern · ${d.vl}</span>` : `<span class="tag is-intern">Intern · ${d.vl}</span>`;
+        return `
+          <article class="day-card ${isDone ? `is-done` : ``}">
+            <div>
+              <div class="day-card-head">
+                <label class="day-check-label">
+                  <input type="checkbox" class="day-check" ${isDone ? `checked` : ``} onchange="toggleDay(${d.day})">
+                  <span>Tag ${d.day} · Phase ${d.phase}</span>
+                </label>
+                ${areaTag}
+              </div>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">${d.title}</h3>
+              <ul class="day-goals" style="margin-top: var(--space-sm);">
+                ${d.goals.map(g => `<li>${g}</li>`).join(``)}
+              </ul>
+            </div>
+            <div class="day-foot">
+              <span class="mono helper-text">${isDone ? `Abgeschlossen` : `Offen`}</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="jumpToAction('${d.actionTab}', '${d.actionParam}')">Zur Übung →</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // 5. BUCHUNGSSATZ-TRAINER (VL 2-7, 32 FÄLLE)
+    // =========================================================================
+
+    function buildAccountOptions(selectedCode) {
+      return `<option value="">— Konto wählen —</option>` + IKR_ACCOUNTS.map(a =>
+        `<option value="${a.code}" ${a.code === selectedCode ? `selected` : ``}>${a.name}</option>`
+      ).join(``);
+    }
+
+    function filterBuchungVL(vl, btn) {
+      currentVLFilter = vl;
+      document.querySelectorAll(`#vl-filter-bar .filter-chip`).forEach(c => c.classList.remove(`is-active`));
+      if (btn) btn.classList.add(`is-active`);
+      filteredBuchungCases = vl === `all` ? BUCHUNG_CASES.slice() : BUCHUNG_CASES.filter(c => c.vl === vl);
+      activeCaseIndex = 0;
+      renderCaseList();
+      renderActiveBuchungCase();
+    }
+
+    function renderCaseList() {
+      const listEl = document.getElementById(`buchung-case-list`);
+      const countEl = document.getElementById(`case-count-label`);
+      if (countEl) countEl.textContent = String(filteredBuchungCases.length);
+      if (!listEl) return;
+
+      listEl.innerHTML = filteredBuchungCases.map((c, idx) => {
+        const solved = appState.solvedCases.includes(c.id);
+        const active = idx === activeCaseIndex;
+        return `
+          <button type="button" class="case-item ${active ? `is-active` : ``} ${solved ? `is-solved` : ``}" onclick="selectBuchungCase(${idx})">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="mono" style="font-size: 0.75rem; color: var(--primary);">${c.id} · ${c.vl}</span>
+              <span class="mono" style="font-size: 0.75rem; color: ${solved ? `var(--positive)` : `var(--on-surface-variant)`};">${solved ? `Gelöst` : c.topic}</span>
+            </div>
+            <span style="font-weight: ${active ? `600` : `400`}; font-size: 0.875rem;">${c.title}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectBuchungCase(idx) {
+      activeCaseIndex = idx;
+      renderCaseList();
+      renderActiveBuchungCase();
+    }
+
+    function prevBuchungCase() {
+      if (filteredBuchungCases.length === 0) return;
+      activeCaseIndex = (activeCaseIndex - 1 + filteredBuchungCases.length) % filteredBuchungCases.length;
+      renderCaseList();
+      renderActiveBuchungCase();
+    }
+
+    function nextBuchungCase() {
+      if (filteredBuchungCases.length === 0) return;
+      activeCaseIndex = (activeCaseIndex + 1) % filteredBuchungCases.length;
+      renderCaseList();
+      renderActiveBuchungCase();
+    }
+
+    function renderActiveBuchungCase() {
+      const c = filteredBuchungCases[activeCaseIndex];
+      if (!c) return;
+      const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setEl(`active-case-vl`, c.vl);
+      setEl(`active-case-topic`, c.topic);
+      setEl(`active-case-id`, c.id);
+      setEl(`active-case-title`, c.title);
+      setEl(`active-case-prompt`, c.prompt);
+
+      const sollRows = Math.max(2, c.soll.length);
+      const habenRows = Math.max(2, c.haben.length);
+
+      const sollWrap = document.getElementById(`soll-lines-wrap`);
+      if (sollWrap) {
+        let html = ``;
+        for (let i = 0; i < sollRows; i++) {
+          html += `
+            <div class="booking-line">
+              <div class="field-group">
+                <label class="field-label" for="soll-acc-${i}">Soll-Konto ${i + 1}</label>
+                <select id="soll-acc-${i}" class="select" onchange="updateBookingSums()">${buildAccountOptions(``)}</select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="soll-amt-${i}">Betrag (€)</label>
+                <input type="number" id="soll-amt-${i}" class="input" min="0" step="1" placeholder="0" oninput="updateBookingSums()">
+              </div>
+            </div>
+          `;
+        }
+        sollWrap.innerHTML = html;
+      }
+
+      const habenWrap = document.getElementById(`haben-lines-wrap`);
+      if (habenWrap) {
+        let html = ``;
+        for (let i = 0; i < habenRows; i++) {
+          html += `
+            <div class="booking-line">
+              <div class="field-group">
+                <label class="field-label" for="haben-acc-${i}">Haben-Konto ${i + 1}</label>
+                <select id="haben-acc-${i}" class="select" onchange="updateBookingSums()">${buildAccountOptions(``)}</select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="haben-amt-${i}">Betrag (€)</label>
+                <input type="number" id="haben-amt-${i}" class="input" min="0" step="1" placeholder="0" oninput="updateBookingSums()">
+              </div>
+            </div>
+          `;
+        }
+        habenWrap.innerHTML = html;
+      }
+
+      const fb = document.getElementById(`buchung-feedback`);
+      if (fb) { fb.style.display = `none`; fb.innerHTML = ``; }
+      updateBookingSums();
+    }
+
+    function readBookingSide(prefix) {
+      const items = [];
+      for (let i = 0; i < 4; i++) {
+        const accEl = document.getElementById(`${prefix}-acc-${i}`);
+        const amtEl = document.getElementById(`${prefix}-amt-${i}`);
+        if (!accEl || !amtEl) continue;
+        const code = accEl.value;
+        const amt = parseFloat(amtEl.value) || 0;
+        if (code || amt > 0) items.push({ code, amt });
+      }
+      return items;
+    }
+
+    function updateBookingSums() {
+      const soll = readBookingSide(`soll`);
+      const haben = readBookingSide(`haben`);
+      const sSum = soll.reduce((a, b) => a + b.amt, 0);
+      const hSum = haben.reduce((a, b) => a + b.amt, 0);
+      const sEl = document.getElementById(`soll-sum-preview`);
+      const hEl = document.getElementById(`haben-sum-preview`);
+      const bEl = document.getElementById(`balance-check-badge`);
+      if (sEl) sEl.textContent = formatEuro(sSum);
+      if (hEl) hEl.textContent = formatEuro(hSum);
+      if (bEl) {
+        if (sSum === 0 && hSum === 0) bEl.textContent = `Soll/Haben-Gleichheit: —`;
+        else if (Math.abs(sSum - hSum) < 0.01) bEl.textContent = `Soll = Haben (${formatEuro(sSum)}) ✓`;
+        else bEl.textContent = `Differenz: ${formatEuro(Math.abs(sSum - hSum))}!`;
+      }
+    }
+
+    function clearBuchungInputs() {
+      renderActiveBuchungCase();
+    }
+
+    function normalizeEntries(list) {
+      const map = {};
+      list.forEach(x => {
+        if (!x.code || x.amt <= 0) return;
+        map[x.code] = (map[x.code] || 0) + x.amt;
+      });
+      return map;
+    }
+
+    function isBookingMatch(userSoll, userHaben, targetSoll, targetHaben) {
+      const uS = normalizeEntries(userSoll);
+      const uH = normalizeEntries(userHaben);
+      const tS = normalizeEntries(targetSoll);
+      const tH = normalizeEntries(targetHaben);
+      const keysMatch = (a, b) => {
+        const ka = Object.keys(a).sort();
+        const kb = Object.keys(b).sort();
+        if (ka.length !== kb.length || ka.length === 0) return false;
+        return ka.every((k, i) => k === kb[i] && Math.abs(a[k] - b[k]) < 0.02);
+      };
+      return keysMatch(uS, tS) && keysMatch(uH, tH);
+    }
+
+    function formatBuchungLine(list) {
+      return list.map(x => {
+        const acc = IKR_ACCOUNTS.find(a => a.code === x.code);
+        return `<strong>${acc ? acc.name : x.code}</strong> (${formatEuro(x.amt)})`;
+      }).join(` + `);
+    }
+
+    function checkBuchungAnswer() {
+      const c = filteredBuchungCases[activeCaseIndex];
+      if (!c) return;
+      const userSoll = readBookingSide(`soll`);
+      const userHaben = readBookingSide(`haben`);
+      const fb = document.getElementById(`buchung-feedback`);
+      if (!fb) return;
+
+      const ok = isBookingMatch(userSoll, userHaben, c.soll, c.haben);
+      if (ok) {
+        if (!appState.solvedCases.includes(c.id)) {
+          appState.solvedCases.push(c.id);
+          saveAppState();
+          renderCaseList();
+          updateKPIs();
+        }
+        fb.className = `callout is-success`;
+        fb.innerHTML = `
+          <strong>Richtig gebucht!</strong>
+          <div>${formatBuchungLine(c.soll)} <strong>an</strong> ${formatBuchungLine(c.haben)}</div>
+          <div><strong>Warum Soll/Haben?</strong> ${c.why}</div>
+          <div class="helper-text"><strong>Klausurfalle:</strong> ${c.trap}</div>
+        `;
+      } else {
+        fb.className = `callout is-error`;
+        fb.innerHTML = `
+          <strong>Noch nicht exakt.</strong>
+          <div>Prüfe IKR-Kontonummern, Soll/Haben-Seite und Beträge (inkl. eventueller VSt 2600 / USt 4800 bzw. Netto-Split). Nutze bei Bedarf „Musterlösung &amp; Erklärung“.</div>
+        `;
+      }
+      fb.style.display = `grid`;
+    }
+
+    function showBuchungSolution() {
+      const c = filteredBuchungCases[activeCaseIndex];
+      if (!c) return;
+      c.soll.forEach((entry, i) => {
+        const a = document.getElementById(`soll-acc-${i}`);
+        const v = document.getElementById(`soll-amt-${i}`);
+        if (a) a.value = entry.code;
+        if (v) v.value = entry.amt;
+      });
+      c.haben.forEach((entry, i) => {
+        const a = document.getElementById(`haben-acc-${i}`);
+        const v = document.getElementById(`haben-amt-${i}`);
+        if (a) a.value = entry.code;
+        if (v) v.value = entry.amt;
+      });
+      updateBookingSums();
+      const fb = document.getElementById(`buchung-feedback`);
+      if (fb) {
+        fb.className = `callout`;
+        fb.innerHTML = `
+          <strong>Musterlösung (${c.id} · ${c.vl}):</strong>
+          <div>${formatBuchungLine(c.soll)} <strong>an</strong> ${formatBuchungLine(c.haben)}</div>
+          <div><strong>Warum Soll/Haben?</strong> ${c.why}</div>
+          <div class="helper-text"><strong>Typischer Fehler:</strong> ${c.trap}</div>
+        `;
+        fb.style.display = `grid`;
+      }
+    }
+
+    // =========================================================================
+    // 6. INTERAKTIVE KLR- & KALKULATIONS-RECHNER (VL 8-10)
+    // =========================================================================
+
+    function formatEuro(n) {
+      return Number(n || 0).toLocaleString(`de-DE`, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` €`;
+    }
+
+    function switchCalcTab(id, btn) {
+      document.querySelectorAll(`#tab-klr .sub-tab`).forEach(t => t.classList.remove(`is-active`));
+      if (btn) btn.classList.add(`is-active`);
+      document.querySelectorAll(`#tab-klr .calc-panel`).forEach(p => p.classList.remove(`is-active`));
+      const target = document.getElementById(`calc-${id}`);
+      if (target) target.classList.add(`is-active`);
+      if (id === `bep`) calcBep();
+    }
+
+    function loadAfaPreset() {
+      document.getElementById(`afa-i`).value = 120000;
+      document.getElementById(`afa-l`).value = 15000;
+      document.getElementById(`afa-t`).value = 5;
+      calcAfa();
+    }
+
+    function calcAfa() {
+      const I = Math.max(0, parseFloat(document.getElementById(`afa-i`).value) || 0);
+      const L = Math.max(0, parseFloat(document.getElementById(`afa-l`).value) || 0);
+      const T = Math.max(1, parseInt(document.getElementById(`afa-t`).value, 10) || 1);
+      const method = document.getElementById(`afa-method`).value;
+
+      const leistungBox = document.getElementById(`afa-leistung-box`);
+      if (leistungBox) leistungBox.style.display = method === `leistung` ? `grid` : `none`;
+
+      const vol = Math.max(0, I - L);
+      document.getElementById(`afa-vol`).textContent = formatEuro(vol);
+
+      const rows = [];
+      let bw = I;
+      let rateTxt = `—`;
+      let noteTxt = ``;
+
+      if (method === `linear`) {
+        const a = vol / T;
+        rateTxt = formatEuro(a);
+        noteTxt = `Formel: a = (I − L) / T = (${formatEuro(I)} − ${formatEuro(L)}) / ${T} = ${formatEuro(a)} pro Jahr.`;
+        for (let t = 1; t <= T; t++) {
+          const end = Math.max(L, bw - a);
+          rows.push({ t, start: bw, info: `${(100 / T).toFixed(1)} % v. Vol.`, afa: a, end });
+          bw = end;
+        }
+      } else if (method === `degressiv`) {
+        const ratio = I > 0 && L > 0 && L < I ? (L / I) : 0.05;
+        const p = 1 - Math.pow(ratio, 1 / T);
+        rateTxt = `${(p * 100).toFixed(2)} %`;
+        noteTxt = L <= 0
+          ? `Hinweis: Für p = 1 − ᵀ√(L/I) muss Restwert L > 0 sein (Ersatzannahme L/I = 5 % genutzt).`
+          : `Formel: p = 1 − ᵀ√(L / I) = 1 − (${L} / ${I})^(1/${T}) = ${(p * 100).toFixed(2)} % p. a. auf den jeweiligen Restbuchwert.`;
+        for (let t = 1; t <= T; t++) {
+          const a = bw * p;
+          const end = bw - a;
+          rows.push({ t, start: bw, info: `${(p * 100).toFixed(2)} %`, afa: a, end });
+          bw = end;
+        }
+      } else {
+        const raw = (document.getElementById(`afa-hours`).value || ``).split(`,`).map(s => Math.max(0, parseFloat(s.trim()) || 0)).filter(x => x > 0);
+        const list = raw.length ? raw : [1000];
+        const lGes = list.reduce((a, b) => a + b, 0);
+        const satz = lGes > 0 ? vol / lGes : 0;
+        rateTxt = `${satz.toFixed(2)} €/Einh.`;
+        noteTxt = `Formel: Abschreibungssatz = (I − L) / L_ges = ${formatEuro(vol)} / ${lGes.toLocaleString(`de-DE`)} Einheiten = ${satz.toFixed(2)} €/Einheit.`;
+        list.forEach((lt, idx) => {
+          const a = lt * satz;
+          const end = Math.max(0, bw - a);
+          rows.push({ t: idx + 1, start: bw, info: `${lt.toLocaleString(`de-DE`)} Einh.`, afa: a, end });
+          bw = end;
+        });
+      }
+
+      document.getElementById(`afa-rate`).textContent = rateTxt;
+      document.getElementById(`afa-endbw`).textContent = formatEuro(bw);
+      document.getElementById(`afa-formula-note`).textContent = noteTxt;
+
+      const tbody = document.getElementById(`afa-table-body`);
+      if (tbody) {
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td class="mono">Jahr ${r.t}</td>
+            <td class="num">${formatEuro(r.start)}</td>
+            <td class="num">${r.info}</td>
+            <td class="num"><strong>${formatEuro(r.afa)}</strong></td>
+            <td class="num">${formatEuro(r.end)}</td>
+          </tr>
+        `).join(``);
+      }
+    }
+
+    function calcKalk() {
+      const dir = document.getElementById(`kalk-dir`).value;
+      const startLabel = document.getElementById(`kalk-start-label`);
+      if (startLabel) startLabel.textContent = dir === `forward` ? `Materialeinzelkosten MEK (€)` : `Brutto-Listenverkaufspreis (€)`;
+
+      const startVal = Math.max(0, parseFloat(document.getElementById(`kalk-start`).value) || 0);
+      const mgkz = (parseFloat(document.getElementById(`kalk-mgkz`).value) || 0) / 100;
+      const fek = Math.max(0, parseFloat(document.getElementById(`kalk-fek`).value) || 0);
+      const fgkz = (parseFloat(document.getElementById(`kalk-fgkz`).value) || 0) / 100;
+      const sekf = Math.max(0, parseFloat(document.getElementById(`kalk-sekf`).value) || 0);
+      const vwgkz = (parseFloat(document.getElementById(`kalk-vwgkz`).value) || 0) / 100;
+      const vtgkz = (parseFloat(document.getElementById(`kalk-vtgkz`).value) || 0) / 100;
+      const sekv = Math.max(0, parseFloat(document.getElementById(`kalk-sekv`).value) || 0);
+      const gewinn = (parseFloat(document.getElementById(`kalk-gewinn`).value) || 0) / 100;
+      const skonto = Math.min(0.95, (parseFloat(document.getElementById(`kalk-skonto`).value) || 0) / 100);
+      const rabatt = Math.min(0.95, (parseFloat(document.getElementById(`kalk-rabatt`).value) || 0) / 100);
+      const ust = (parseFloat(document.getElementById(`kalk-ust`).value) || 0) / 100;
+
+      const wrap = document.getElementById(`kalk-steps`);
+      if (!wrap) return;
+
+      if (dir === `forward`) {
+        const mek = startVal;
+        const mgk = mek * mgkz;
+        const mk = mek + mgk;
+        const fgk = fek * fgkz;
+        const fk = fek + fgk + sekf;
+        const hk = mk + fk;
+        const vwgk = hk * vwgkz;
+        const vtgk = hk * vtgkz;
+        const sk = hk + vwgk + vtgk + sekv;
+        const gBetrag = sk * gewinn;
+        const barVp = sk + gBetrag;
+        const zielVp = barVp / (1 - skonto);
+        const skontoBetrag = zielVp - barVp;
+        const nettoLvp = zielVp / (1 - rabatt);
+        const rabattBetrag = nettoLvp - zielVp;
+        const ustBetrag = nettoLvp * ust;
+        const bruttoLvp = nettoLvp + ustBetrag;
+
+        wrap.innerHTML = [
+          [`Materialeinzelkosten (MEK)`, formatEuro(mek), ``],
+          [`+ Materialgemeinkosten (${(mgkz * 100).toFixed(1)} %)`, formatEuro(mgk), ``],
+          [`= Materialkosten (MK)`, formatEuro(mk), `is-highlight`],
+          [`+ Fertigungseinzelkosten (FEK)`, formatEuro(fek), ``],
+          [`+ Fertigungsgemeinkosten (${(fgkz * 100).toFixed(1)} %)`, formatEuro(fgk), ``],
+          [`+ Sondereinzelkosten Fertigung (SEKF)`, formatEuro(sekf), ``],
+          [`= Herstellkosten (HK)`, formatEuro(hk), `is-highlight`],
+          [`+ Verwaltungsgemeinkosten (${(vwgkz * 100).toFixed(1)} % auf HK)`, formatEuro(vwgk), ``],
+          [`+ Vertriebsgemeinkosten (${(vtgkz * 100).toFixed(1)} % auf HK)`, formatEuro(vtgk), ``],
+          [`+ Sondereinzelkosten Vertrieb (SEKV)`, formatEuro(sekv), ``],
+          [`= Selbstkosten (SK)`, formatEuro(sk), `is-highlight`],
+          [`+ Gewinnzuschlag (${(gewinn * 100).toFixed(1)} % auf SK)`, formatEuro(gBetrag), ``],
+          [`= Barverkaufspreis`, formatEuro(barVp), ``],
+          [`+ Kundenskonto ${(skonto * 100).toFixed(1)} % [Spezialfaktor: Bar-VP / (1 − ${(skonto).toFixed(2)})]`, formatEuro(skontoBetrag), `is-special`],
+          [`= Zielverkaufspreis`, formatEuro(zielVp), ``],
+          [`+ Kundenrabatt ${(rabatt * 100).toFixed(1)} % [Spezialfaktor: Ziel-VP / (1 − ${(rabatt).toFixed(2)})]`, formatEuro(rabattBetrag), `is-special`],
+          [`= Netto-Listenverkaufspreis`, formatEuro(nettoLvp), `is-highlight`],
+          [`+ Umsatzsteuer (${(ust * 100).toFixed(0)} %)`, formatEuro(ustBetrag), ``],
+          [`= Brutto-Listenverkaufspreis`, formatEuro(bruttoLvp), `is-highlight`]
+        ].map(([k, v, cls]) => `<div class="step-row ${cls}"><span>${k}</span><span class="mono">${v}</span></div>`).join(``);
+      } else {
+        const bruttoLvp = startVal;
+        const nettoLvp = bruttoLvp / (1 + ust);
+        const rabattBetrag = nettoLvp * rabatt;
+        const zielVp = nettoLvp * (1 - rabatt);
+        const skontoBetrag = zielVp * skonto;
+        const barVp = zielVp * (1 - skonto);
+        const sk = barVp / (1 + gewinn);
+        const hk = (sk - sekv) / (1 + vwgkz + vtgkz);
+        const fk = fek * (1 + fgkz) + sekf;
+        const mk = hk - fk;
+        const mek = mk / (1 + mgkz);
+
+        wrap.innerHTML = [
+          [`Brutto-Listenverkaufspreis (Start)`, formatEuro(bruttoLvp), `is-highlight`],
+          [`÷ (1 + ${(ust * 100).toFixed(0)} % USt) = Netto-Listenverkaufspreis`, formatEuro(nettoLvp), ``],
+          [`− Kundenrabatt (${(rabatt * 100).toFixed(1)} % vom Netto-LVP, Faktor × (1 − ${rabatt.toFixed(2)}))`, formatEuro(rabattBetrag), `is-special`],
+          [`= Zielverkaufspreis`, formatEuro(zielVp), ``],
+          [`− Kundenskonto (${(skonto * 100).toFixed(1)} % vom Ziel-VP, Faktor × (1 − ${skonto.toFixed(2)}))`, formatEuro(skontoBetrag), `is-special`],
+          [`= Barverkaufspreis`, formatEuro(barVp), ``],
+          [`÷ (1 + ${(gewinn * 100).toFixed(1)} % Gewinn) = Selbstkosten (SK)`, formatEuro(sk), `is-highlight`],
+          [`− SEKV (${formatEuro(sekv)}) ÷ (1 + VwGK + VtGK) = Herstellkosten (HK)`, formatEuro(hk), `is-highlight`],
+          [`− Fertigungskosten (FEK + FGK + SEKF = ${formatEuro(fk)}) = Materialkosten`, formatEuro(mk), ``],
+          [`÷ (1 + ${(mgkz * 100).toFixed(1)} % MGK) = Maximal erlaubte MEK`, formatEuro(mek), `is-highlight`]
+        ].map(([k, v, cls]) => `<div class="step-row ${cls}"><span>${k}</span><span class="mono">${v}</span></div>`).join(``);
+      }
+    }
+
+    function calcMhs() {
+      const wbw = Math.max(0, parseFloat(document.getElementById(`mhs-wbw`).value) || 0);
+      const rest = Math.max(0, parseFloat(document.getElementById(`mhs-rest`).value) || 0);
+      const t = Math.max(1, parseFloat(document.getElementById(`mhs-t`).value) || 1);
+      const zins = (parseFloat(document.getElementById(`mhs-zins`).value) || 0) / 100;
+      const tl = Math.max(1, parseFloat(document.getElementById(`mhs-tl`).value) || 1);
+      const qm = Math.max(0, parseFloat(document.getElementById(`mhs-qm`).value) || 0);
+      const miete = Math.max(0, parseFloat(document.getElementById(`mhs-miete`).value) || 0);
+      const kw = Math.max(0, parseFloat(document.getElementById(`mhs-kw`).value) || 0);
+      const strom = Math.max(0, parseFloat(document.getElementById(`mhs-strom`).value) || 0);
+      const inst = Math.max(0, parseFloat(document.getElementById(`mhs-inst`).value) || 0);
+      const gesFgk = Math.max(0, parseFloat(document.getElementById(`mhs-gesfgk`).value) || 0);
+      const fek = Math.max(1, parseFloat(document.getElementById(`mhs-fek`).value) || 1);
+
+      const afa = (wbw - rest) / t;
+      const kalkZins = ((wbw + rest) * 0.5) * zins;
+      const raum = qm * miete * 12;
+      const energie = kw * tl * strom;
+      const sumMfgk = afa + kalkZins + raum + energie + inst;
+      const mhs = sumMfgk / tl;
+      const restFgk = gesFgk - sumMfgk;
+      const restFgkPct = (restFgk / fek) * 100;
+
+      const wrap = document.getElementById(`mhs-steps`);
+      if (!wrap) return;
+      wrap.innerHTML = [
+        [`1. Kalkulatorische AfA = (${formatEuro(wbw)} − ${formatEuro(rest)}) / ${t} J.`, formatEuro(afa), ``],
+        [`2. Kalk. Zinsen [Faktor 0,5!] = (${formatEuro(wbw)} + ${formatEuro(rest)}) × 0,5 × ${(zins * 100).toFixed(1)} %`, formatEuro(kalkZins), `is-special`],
+        [`3. Raumkosten [× 12 Monate!] = ${qm} m² × ${formatEuro(miete)} × 12`, formatEuro(raum), `is-special`],
+        [`4. Energiekosten = ${kw} kW × ${tl.toLocaleString(`de-DE`)} h × ${strom.toFixed(2)} €/kWh`, formatEuro(energie), ``],
+        [`5. Instandhaltung &amp; Wartung pro Jahr`, formatEuro(inst), ``],
+        [`= Maschinenabhängige FGK pro Jahr`, formatEuro(sumMfgk), `is-highlight`],
+        [`÷ Laufzeit T_L (${tl.toLocaleString(`de-DE`)} h) = Maschinenstundensatz`, `${mhs.toFixed(2)} €/h`, `is-highlight`],
+        [`Rest-FGK = ${formatEuro(gesFgk)} − ${formatEuro(sumMfgk)}`, formatEuro(restFgk), ``],
+        [`= Rest-FGK-Zuschlagssatz (Rest-FGK / FEK)`, `${restFgkPct.toFixed(2)} %`, `is-highlight`]
+      ].map(([k, v, cls]) => `<div class="step-row ${cls}"><span>${k}</span><span class="mono">${v}</span></div>`).join(``);
+    }
+
+    function calcBep() {
+      const p = Math.max(0.01, parseFloat(document.getElementById(`bep-p`).value) || 1);
+      const kv = Math.max(0, parseFloat(document.getElementById(`bep-kv`).value) || 0);
+      const kf = Math.max(0, parseFloat(document.getElementById(`bep-kf`).value) || 0);
+      const zg = Math.max(0, parseFloat(document.getElementById(`bep-zg`).value) || 0);
+      const ros = Math.min(0.95, Math.max(0, (parseFloat(document.getElementById(`bep-ros`).value) || 0) / 100));
+      const pMob = Math.max(0.01, parseFloat(document.getElementById(`bep-mob`).value) || 1);
+
+      const d = p - kv;
+      const xb = d > 0 ? kf / d : Infinity;
+      const ub = isFinite(xb) ? xb * p : Infinity;
+      const xZg = d > 0 ? (kf + zg) / d : Infinity;
+      const rosDenom = p * (1 - ros) - kv;
+      const xRos = rosDenom > 0 ? kf / rosDenom : Infinity;
+      const xKrit = pMob > kv ? kf / (pMob - kv) : Infinity;
+
+      const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setEl(`bep-kpi-d`, formatEuro(d));
+      setEl(`bep-kpi-xb`, isFinite(xb) ? `${Math.ceil(xb).toLocaleString(`de-DE`)} Stk.` : `∞`);
+      setEl(`bep-kpi-xkrit`, isFinite(xKrit) ? `${Math.ceil(xKrit).toLocaleString(`de-DE`)} Stk.` : `∞`);
+
+      const steps = document.getElementById(`bep-steps`);
+      if (steps) {
+        steps.innerHTML = [
+          [`Stück-Deckungsbeitrag (d = p − k_v)`, formatEuro(d), ``],
+          [`Break-Even-Menge (x_b = K_f / d)`, isFinite(xb) ? `${xb.toFixed(1)} Stk.` : `nicht erreichbar`, `is-highlight`],
+          [`Break-Even-Umsatz (U_b = x_b × p)`, isFinite(ub) ? formatEuro(ub) : `—`, ``],
+          [`Zielgewinn-Menge (x_ZG = (K_f + ZG) / d)`, isFinite(xZg) ? `${xZg.toFixed(1)} Stk.` : `—`, ``],
+          [`Ziel-ROS-Menge [K_f / (p·(1 − ROS) − k_v)]`, isFinite(xRos) ? `${xRos.toFixed(1)} Stk.` : `nicht erreichbar`, `is-special`],
+          [`Make-or-Buy krit. Menge [K_f / (p_fremd − k_v)]`, isFinite(xKrit) ? `${xKrit.toFixed(1)} Stk. (ab > ${Math.ceil(xKrit)} Stk. Eigenfertigung!)` : `Fremdbezug immer günstiger`, `is-highlight`]
+        ].map(([k, v, cls]) => `<div class="step-row ${cls}"><span>${k}</span><span class="mono">${v}</span></div>`).join(``);
+      }
+
+      renderBepChart(d, kf, xb);
+    }
+
+    function renderBepChart(d, kf, xb) {
+      const canvas = document.getElementById(`bep-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const maxX = isFinite(xb) && xb > 0 ? Math.ceil(xb * 2) : 1000;
+      const step = Math.max(1, Math.round(maxX / 8));
+      const labels = [];
+      const dbSeries = [];
+      const kfSeries = [];
+      for (let x = 0; x <= maxX; x += step) {
+        labels.push(x);
+        dbSeries.push(Math.round(d * x));
+        kfSeries.push(Math.round(kf));
+      }
+
+      if (bepChartInstance) {
+        bepChartInstance.data.labels = labels;
+        bepChartInstance.data.datasets[0].data = dbSeries;
+        bepChartInstance.data.datasets[1].data = kfSeries;
+        bepChartInstance.update();
+        return;
+      }
+
+      const css = getComputedStyle(document.documentElement);
+      const colData1 = css.getPropertyValue(`--data-1`).trim();
+      const colData1Fill = css.getPropertyValue(`--data-1-fill`).trim();
+      const colError = css.getPropertyValue(`--error`).trim();
+
+      bepChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels,
+          datasets: [
+            { label: `Gesamt-Deckungsbeitrag (DB = d · x)`, data: dbSeries, borderColor: colData1, backgroundColor: colData1Fill, borderWidth: 2, fill: true, tension: 0 },
+            { label: `Fixkosten (K_f)`, data: kfSeries, borderColor: colError, borderWidth: 2, borderDash: [6, 4], fill: false, tension: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: `top`, align: `start` } },
+          scales: {
+            x: { title: { display: true, text: `Absatzmenge x (Stück)` } },
+            y: { title: { display: true, text: `Betrag (€)` }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. THEORIE-DRILL & KLAUSURFALLEN
+    // =========================================================================
+
+    function switchTheoryTab(id, btn) {
+      document.querySelectorAll(`#tab-theorie .sub-tab`).forEach(t => t.classList.remove(`is-active`));
+      if (btn) btn.classList.add(`is-active`);
+      document.querySelectorAll(`#tab-theorie .calc-panel`).forEach(p => p.classList.remove(`is-active`));
+      const target = document.getElementById(`theory-${id}`);
+      if (target) target.classList.add(`is-active`);
+    }
+
+    function renderEbenenDrill() {
+      const wrap = document.getElementById(`ebenen-list`);
+      if (!wrap) return;
+      wrap.innerHTML = EBENEN_CASES.map((item, idx) => {
+        const chosen = appState.ebenenAnswers[item.id];
+        return `
+          <div class="drill-item" id="ebene-card-${item.id}">
+            <div style="display: flex; justify-content: space-between; gap: var(--space-sm);">
+              <strong>${idx + 1}. ${item.text}</strong>
+              <span class="mono helper-text" id="ebene-status-${item.id}"></span>
+            </div>
+            <div class="option-row">
+              ${item.options.map((opt, oIdx) => `
+                <button type="button" class="option-btn ${chosen === oIdx ? `is-selected` : ``}" onclick="selectEbene('${item.id}', ${oIdx})">${opt}</button>
+              `).join(``)}
+            </div>
+            <div class="helper-text" id="ebene-exp-${item.id}" style="display: none;"></div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function selectEbene(id, optIdx) {
+      appState.ebenenAnswers[id] = optIdx;
+      saveAppState();
+      renderEbenenDrill();
+    }
+
+    function checkEbenenDrill() {
+      let score = 0;
+      EBENEN_CASES.forEach(item => {
+        const card = document.getElementById(`ebene-card-${item.id}`);
+        const status = document.getElementById(`ebene-status-${item.id}`);
+        const exp = document.getElementById(`ebene-exp-${item.id}`);
+        const chosen = appState.ebenenAnswers[item.id];
+        const ok = chosen === item.correct;
+        if (ok) score++;
+        if (card) {
+          card.classList.remove(`is-correct`, `is-wrong`);
+          card.classList.add(ok ? `is-correct` : `is-wrong`);
+        }
+        if (status) status.textContent = ok ? `Richtig ✓` : `Falsch ✗`;
+        if (exp) {
+          exp.style.display = `block`;
+          exp.textContent = `Erklärung: ${item.exp}`;
+        }
+      });
+      const scEl = document.getElementById(`ebenen-score`);
+      if (scEl) scEl.textContent = `Ergebnis: ${score} / ${EBENEN_CASES.length} richtig`;
+    }
+
+    function renderFlipCards() {
+      const wrap = document.getElementById(`flipcards-grid`);
+      if (!wrap) return;
+      wrap.innerHTML = THEORY_CARDS.map((c, idx) => `
+        <article class="flip-card">
+          <div style="display: grid; gap: var(--space-xs);">
+            <span class="label">${c.tag}</span>
+            <h3 class="subhead">${c.q}</h3>
+            <div class="flip-answer" id="flip-ans-${idx}">${c.a}</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleFlip(${idx}, this)">Musterantwort aufdecken</button>
+        </article>
+      `).join(``);
+    }
+
+    function toggleFlip(idx, btn) {
+      const ans = document.getElementById(`flip-ans-${idx}`);
+      if (!ans || !btn) return;
+      const open = ans.classList.toggle(`is-open`);
+      btn.textContent = open ? `Antwort verbergen` : `Musterantwort aufdecken`;
+    }
+
+    function renderTraps() {
+      const wrap = document.getElementById(`traps-grid`);
+      if (!wrap) return;
+      wrap.innerHTML = TOP_TRAPS.map(t => `
+        <article class="trap-card">
+          <span class="label" style="color: var(--error);">${t.nr}</span>
+          <h3 class="subhead">${t.title}</h3>
+          <p class="helper-text" style="color: var(--on-surface);">${t.text}</p>
+        </article>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // 8. REFERENZ-TABELLE
+    // =========================================================================
+
+    function renderReference() {
+      const q = (document.getElementById(`ref-search`).value || ``).toLowerCase().trim();
+      const cat = document.getElementById(`ref-cat`).value;
+      const tbody = document.getElementById(`ref-table-body`);
+      if (!tbody) return;
+
+      const list = REFERENCE_DATA.filter(r => {
+        if (cat !== `all` && r.cat !== cat) return false;
+        if (!q) return true;
+        return `${r.code} ${r.name} ${r.detail} ${r.src}`.toLowerCase().includes(q);
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="helper-text">Keine Treffer gefunden. Suchbegriff anpassen.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(r => `
+        <tr>
+          <td class="mono" style="font-weight: 600; color: var(--primary);">${r.code}</td>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.detail}</td>
+          <td class="mono">${r.src}</td>
+        </tr>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // 9. 90-MINUTEN-KLAUSUR-SIMULATOR
+    // =========================================================================
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function toggleExamTimer() {
+      const btn = document.getElementById(`btn-exam-start`);
+      if (examRunning) {
+        clearInterval(examInterval);
+        examRunning = false;
+        if (btn) btn.textContent = `Timer fortsetzen`;
+      } else {
+        examRunning = true;
+        if (btn) btn.textContent = `Timer pausieren`;
+        examInterval = setInterval(() => {
+          if (examSecondsLeft > 0) {
+            examSecondsLeft--;
+            const tEl = document.getElementById(`exam-timer`);
+            if (tEl) tEl.textContent = formatTimer(examSecondsLeft);
+          } else {
+            clearInterval(examInterval);
+            examRunning = false;
+            gradeExam();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetExamTimer() {
+      clearInterval(examInterval);
+      examRunning = false;
+      examSecondsLeft = 90 * 60;
+      const tEl = document.getElementById(`exam-timer`);
+      const btn = document.getElementById(`btn-exam-start`);
+      if (tEl) tEl.textContent = `90:00`;
+      if (btn) btn.textContent = `Timer starten`;
+    }
+
+    function renderExamQuestions() {
+      const wrap = document.getElementById(`exam-questions-container`);
+      if (!wrap) return;
+      wrap.innerHTML = EXAM_QUESTIONS.map(q => {
+        const partBadge = q.part === `extern` ? `<span class="tag is-extern">Externes ReWe · ${q.pts} P.</span>` : `<span class="tag is-intern">Internes ReWe · ${q.pts} P.</span>`;
+        let bodyHtml = ``;
+        if (q.type === `buchung`) {
+          const sRows = q.soll.map((_, i) => `
+            <div class="booking-line">
+              <div class="field-group"><label class="field-label" for="ex-${q.id}-s-acc-${i}">Soll ${i + 1}</label><select id="ex-${q.id}-s-acc-${i}" class="select">${buildAccountOptions(``)}</select></div>
+              <div class="field-group"><label class="field-label" for="ex-${q.id}-s-amt-${i}">Betrag (€)</label><input type="number" id="ex-${q.id}-s-amt-${i}" class="input" placeholder="0"></div>
+            </div>`).join(``);
+          const hRows = q.haben.map((_, i) => `
+            <div class="booking-line">
+              <div class="field-group"><label class="field-label" for="ex-${q.id}-h-acc-${i}">Haben ${i + 1}</label><select id="ex-${q.id}-h-acc-${i}" class="select">${buildAccountOptions(``)}</select></div>
+              <div class="field-group"><label class="field-label" for="ex-${q.id}-h-amt-${i}">Betrag (€)</label><input type="number" id="ex-${q.id}-h-amt-${i}" class="input" placeholder="0"></div>
+            </div>`).join(``);
+          bodyHtml = `<div class="booking-grid"><div class="booking-col"><span class="label">Soll</span>${sRows}</div><div class="booking-col"><span class="label">Haben</span>${hRows}</div></div>`;
+        } else if (q.type === `number`) {
+          bodyHtml = `<div class="field-group" style="max-width: 280px;"><label class="field-label" for="ex-${q.id}-num">Ergebnis (${q.unit})</label><input type="number" step="0.01" id="ex-${q.id}-num" class="input" placeholder="Zahl eingeben"></div>`;
+        } else if (q.type === `mc`) {
+          bodyHtml = `<div style="display: grid; gap: var(--space-xs);">${q.choices.map((ch, idx) => `
+            <label style="display: flex; gap: var(--space-sm); align-items: flex-start; cursor: pointer; background: var(--background); padding: var(--space-sm);">
+              <input type="radio" name="ex-${q.id}-mc" value="${idx}" style="margin-top: 4px;">
+              <span>${ch}</span>
+            </label>`).join(``)}</div>`;
+        }
+        return `
+          <article class="exam-question">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <h3 class="subhead">${q.title}</h3>
+              ${partBadge}
+            </div>
+            <p style="margin: 0;">${q.prompt}</p>
+            ${bodyHtml}
+            <div id="ex-${q.id}-fb" style="display: none;"></div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function gradeExam() {
+      let extScore = 0;
+      let intScore = 0;
+      EXAM_QUESTIONS.forEach(q => {
+        let ok = false;
+        if (q.type === `buchung`) {
+          const uS = q.soll.map((_, i) => ({
+            code: (document.getElementById(`ex-${q.id}-s-acc-${i}`) || {}).value || ``,
+            amt: parseFloat((document.getElementById(`ex-${q.id}-s-amt-${i}`) || {}).value) || 0
+          }));
+          const uH = q.haben.map((_, i) => ({
+            code: (document.getElementById(`ex-${q.id}-h-acc-${i}`) || {}).value || ``,
+            amt: parseFloat((document.getElementById(`ex-${q.id}-h-amt-${i}`) || {}).value) || 0
+          }));
+          ok = isBookingMatch(uS, uH, q.soll, q.haben);
+        } else if (q.type === `number`) {
+          const val = parseFloat((document.getElementById(`ex-${q.id}-num`) || {}).value);
+          ok = !isNaN(val) && Math.abs(val - q.answer) <= q.tolerance;
+        } else if (q.type === `mc`) {
+          const checked = document.querySelector(`input[name="ex-${q.id}-mc"]:checked`);
+          ok = checked && parseInt(checked.value, 10) === q.correctIdx;
+        }
+        if (ok) {
+          if (q.part === `extern`) extScore += q.pts;
+          else intScore += q.pts;
+        }
+        const fb = document.getElementById(`ex-${q.id}-fb`);
+        if (fb) {
+          fb.className = ok ? `callout is-success` : `callout is-error`;
+          fb.innerHTML = `<strong>${ok ? `Volle Punktzahl (${q.pts}/${q.pts} P.)` : `0 / ${q.pts} P.`}</strong><div>Musterlösung: ${q.explain}</div>`;
+          fb.style.display = `grid`;
+        }
+      });
+
+      const total = extScore + intScore;
+      appState.examResult = { total, ext: extScore, int: intScore };
+      saveAppState();
+      updateKPIs();
+
+      const banner = document.getElementById(`exam-result-banner`);
+      if (banner) {
+        const passed = total >= 45;
+        banner.className = passed ? `callout is-success` : `callout is-warning`;
+        banner.innerHTML = `
+          <strong>Klausur-Auswertung: ${total} von 90 Punkten (${Math.round((total / 90) * 100)} %) — ${passed ? `Bestanden!` : `Noch Nachholbedarf (< 50 %)`}</strong>
+          <div>Externes ReWe: ${extScore} / 45 P. · Internes ReWe: ${intScore} / 45 P. Sieh dir unten die detaillierte Fehleranalyse pro Aufgabe an.</div>
+        `;
+        banner.style.display = `grid`;
+      }
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      await loadAppState();
+      renderDays();
+      renderCaseList();
+      renderActiveBuchungCase();
+      calcAfa();
+      calcKalk();
+      calcMhs();
+      calcBep();
+      renderEbenenDrill();
+      renderFlipCards();
+      renderTraps();
+      renderReference();
+      renderExamQuestions();
+      updateKPIs();
+      if (appState.activeTab) {
+        switchTab(appState.activeTab);
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script src="autosave.js"></script></body>
+</html>

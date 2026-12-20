@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="carbon">
+<title>Datenbanken (Kap. 1a–6) — Interaktives Lern- &amp; Klausurportal</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface-container-low: #f4f4f4;
+  --surface-container: #f4f4f4;
+  --surface-container-high: #e0e0e0;
+  --on-surface: #161616;
+  --on-surface-variant: #525252;
+  --outline: #8d8d8d;
+  --outline-variant: #e0e0e0;
+  --primary: #0f62fe;
+  --on-primary: #ffffff;
+  --primary-container: #d0e2ff;
+  --on-primary-container: #161616;
+  --secondary: #6f6f6f;
+  --tertiary: #198038;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #defbe6;
+  --error: #da1e28;
+  --on-error: #ffffff;
+  --error-container: #fff1f1;
+  --warning: #b28600;
+  --warning-container: #fcf4d6;
+  --positive: #198038;
+  --focus: #0f62fe;
+  --data-1: #0f62fe;
+  --data-2: #6929c4;
+  --data-3: #005d5d;
+  --data-4: #9f1853;
+  --data-context: #8d8d8d;
+  --font-headline: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+  --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #161616;
+  --surface-container-low: #202020;
+  --surface-container: #262626;
+  --surface-container-high: #393939;
+  --on-surface: #f4f4f4;
+  --on-surface-variant: #c6c6c6;
+  --outline: #8d8d8d;
+  --outline-variant: #393939;
+  --primary: #78a9ff;
+  --on-primary: #161616;
+  --primary-container: #002d9c;
+  --on-primary-container: #edf5ff;
+  --secondary: #a8a8a8;
+  --tertiary: #42be65;
+  --on-tertiary: #161616;
+  --tertiary-container: #0e3f1f;
+  --error: #ff8389;
+  --on-error: #161616;
+  --error-container: #520408;
+  --warning: #f1c21b;
+  --warning-container: #3b2f00;
+  --positive: #42be65;
+  --focus: #78a9ff;
+  --data-1: #78a9ff;
+  --data-2: #be95ff;
+  --data-3: #3ddbd9;
+  --data-4: #ff7eb6;
+  --data-context: #6f6f6f;
+  --shadow-1: 0 2px 8px rgb(0 0 0 / 0.45);
+  --shadow-2: 0 4px 16px rgb(0 0 0 / 0.55);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+}
+header { position: static !important; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.app-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+.app-shell * { min-width: 0; }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule);
+}
+.title-block h1 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 300;
+  line-height: 1.15;
+}
+.title-block h1 strong { font-weight: 600; }
+.title-sub {
+  margin: var(--space-xs) 0 0;
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+  max-width: 68ch;
+}
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  display: block;
+}
+
+.primary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  border-bottom: var(--rule);
+}
+.nav-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+  font-weight: 400;
+  text-align: left;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.nav-tab:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.nav-tab.is-active {
+  border-bottom: var(--indicator);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+.view-section { display: none; gap: var(--space-lg); }
+.view-section.is-active { display: grid; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.kpi-tile {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.kpi-tile.key-tile { border-bottom: var(--indicator); }
+.kpi-val {
+  font-family: var(--font-label);
+  font-size: 1.85rem;
+  font-weight: 300;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-help {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+.layer {
+  background: var(--surface-container);
+  padding: var(--space-md);
+}
+.layer-inner {
+  background: var(--surface-container-high);
+  padding: var(--space-md);
+}
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-sm);
+}
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 300;
+  line-height: 1.2;
+}
+.section-head h2 strong { font-weight: 600; }
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 0;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 500;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--primary), var(--on-surface) 18%);
+}
+.btn-secondary {
+  background: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.btn-secondary:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn-ghost {
+  background: var(--surface-container);
+  border-color: var(--outline-variant);
+  color: var(--on-surface);
+}
+.btn-ghost:hover {
+  background: var(--surface-container-high);
+}
+.btn-sm {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.875rem;
+}
+.btn.is-selected {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tag-ok { background: var(--tertiary-container); color: var(--on-surface); }
+.tag-warn { background: var(--warning-container); color: var(--on-surface); }
+.tag-err { background: var(--error-container); color: var(--on-surface); }
+.tag-neutral { background: var(--surface-container-high); color: var(--on-surface); }
+
+.callout {
+  background: var(--surface-container);
+  border-left: 3px solid var(--primary);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.callout-trap { border-left-color: var(--error); }
+.callout-ok { border-left-color: var(--tertiary); }
+.callout-warn { border-left-color: var(--warning); }
+.callout-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.field-group { display: grid; gap: var(--space-xs); }
+.field-input, .field-select {
+  height: 44px;
+  background: var(--surface-container-low);
+  border: 0;
+  border-bottom: var(--field-rule);
+  padding: 0 var(--space-md);
+  border-radius: 0;
+}
+.field-select { padding-right: var(--space-xl); }
+
+/* Relationenschema-Tabellen im Vorlesungsstil */
+.schema-wrap {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+.rel-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--background);
+  border: var(--rule);
+  font-size: 0.875rem;
+}
+.rel-table caption {
+  caption-side: top;
+  text-align: left;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule);
+  border-bottom: 0;
+}
+.rel-table th, .rel-table td {
+  padding: 6px var(--space-sm);
+  border-bottom: var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.rel-table tbody tr:nth-child(even) { background: var(--surface-container-low); }
+.rel-key {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.rel-attr { font-family: var(--font-label); font-weight: 500; }
+.rel-type { font-family: var(--font-label); font-size: 0.75rem; color: var(--on-surface-variant); }
+.rel-nn { font-family: var(--font-label); font-size: 0.75rem; font-weight: 600; text-align: right !important; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.data-table th {
+  background: var(--surface-container-high);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: var(--space-sm);
+  text-align: left;
+  border-bottom: var(--rule);
+}
+.data-table td {
+  padding: var(--space-sm);
+  border-bottom: var(--rule);
+  vertical-align: top;
+}
+.data-table tbody tr:nth-child(even) { background: var(--surface-container-low); }
+.mono { font-family: var(--font-label); font-size: 0.875em; }
+.code-block {
+  background: var(--surface-container-low);
+  border-left: 3px solid var(--outline);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.check-list { display: grid; gap: 0; }
+.check-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-sm) var(--space-xs);
+  border-bottom: var(--rule);
+}
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.check-row.is-done .check-title {
+  text-decoration: line-through;
+  color: var(--on-surface-variant);
+}
+
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.chapter-pill {
+  appearance: none;
+  border: var(--rule);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  cursor: pointer;
+  font-size: 0.875rem;
+  border-bottom: 2px solid transparent;
+}
+.chapter-pill.is-active {
+  background: var(--background);
+  border-bottom: var(--indicator);
+  font-weight: 600;
+}
+
+.flashcard-stage {
+  background: var(--surface-container);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  min-height: 260px;
+  align-content: space-between;
+}
+.flashcard-answer {
+  border-top: var(--rule);
+  padding-top: var(--space-md);
+}
+
+.progress-track {
+  height: 8px;
+  background: var(--surface-container-high);
+  width: 100%;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.svg-diagram {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  display: block;
+  background: var(--background);
+  border: var(--rule);
+}
+.svg-diagram text {
+  fill: var(--on-surface);
+  font-family: var(--font-body);
+}
+.svg-diagram .svg-mono { font-family: var(--font-label); }
+.svg-diagram .svg-shape {
+  fill: var(--surface-container);
+  stroke: var(--on-surface);
+  stroke-width: 1.5;
+}
+.svg-diagram .svg-weak {
+  fill: var(--surface-container);
+  stroke: var(--on-surface);
+  stroke-width: 1.5;
+}
+.svg-diagram .svg-line {
+  stroke: var(--on-surface);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.bar-chart-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 64px;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-xs) 0;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+@media (max-width: 840px) {
+  .split-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .app-shell { padding: var(--space-sm); }
+  .topbar { align-items: flex-start; }
+  .nav-tab { padding: var(--space-sm); font-size: 0.875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="title-block">
+      <span class="label">Hochschulmodul Datenbanken · Prof. Dr. Peter Hartel · Kap. 1a–6</span>
+      <h1><strong>Datenbanken</strong> Klausur- &amp; Lernwerkstatt</h1>
+      <p class="title-sub">Deduplizierte Vorlesungsinhalte, handschriftliche Musterlösungen (HIS, IHK, VIS, BayernBahn, BestCar, KBA, Up'n Away, LIBRIS, BUCH, KURS, PRÜFUNG) und interaktive Trainer in Vorlesungsnotation.</p>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-theme" onclick="toggleTheme()" aria-label="Farbschema wechseln">
+        <span id="theme-label">Dark Mode</span>
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-state" onclick="handleResetProgress(this)">Fortschritt zurücksetzen</button>
+    </div>
+  </header>
+
+  <nav class="primary-nav" aria-label="Hauptnavigation">
+    <button type="button" class="nav-tab is-active" data-view="dashboard" onclick="switchView('dashboard')">1. Dashboard &amp; Lernplan</button>
+    <button type="button" class="nav-tab" data-view="concepts" onclick="switchView('concepts')">2. Konzepte &amp; Cheat-Sheets</button>
+    <button type="button" class="nav-tab" data-view="trainers" onclick="switchView('trainers')">3. Interaktive Trainer</button>
+    <button type="button" class="nav-tab" data-view="cases" onclick="switchView('cases')">4. Fallstudien-Werkstatt</button>
+    <button type="button" class="nav-tab" data-view="exam" onclick="switchView('exam')">5. Karteikarten &amp; Probeklausur</button>
+  </nav>
+
+  <!-- VIEW 1: DASHBOARD & LERNPLAN -->
+  <section id="view-dashboard" class="view-section is-active">
+    <div class="kpi-grid">
+      <div class="kpi-tile key-tile">
+        <span class="label">Lernplan-Fortschritt</span>
+        <div class="kpi-val" id="kpi-plan-pct">0 %</div>
+        <div class="kpi-help" id="kpi-plan-sub">0 von 0 Aufgaben erledigt</div>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Kapitel Klausurfit</span>
+        <div class="kpi-val" id="kpi-chap-fit">0 / 6</div>
+        <div class="kpi-help">Status pro Modul unten umschaltbar</div>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Karteikarten Sicher</span>
+        <div class="kpi-val" id="kpi-cards-ok">0</div>
+        <div class="kpi-help" id="kpi-cards-sub">Active Recall Bewertung</div>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Letzte Probeklausur</span>
+        <div class="kpi-val" id="kpi-exam-score">—</div>
+        <div class="kpi-help" id="kpi-exam-sub">Noch keine Auswertung</div>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div class="layer">
+        <div class="section-head">
+          <h2><strong>Lernplan</strong> nach Zeitbudget</h2>
+          <div class="row-actions">
+            <button type="button" class="btn btn-ghost btn-sm is-selected" id="mode-48h" onclick="setPlanMode('48h')">48h-Sprint (Probeklausur)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="mode-15d" onclick="setPlanMode('15d')">15-Tage-Vertiefung (Hauptklausur)</button>
+          </div>
+        </div>
+        <p class="kpi-help" id="plan-mode-desc">Fokus: Regeln in 2 Tagen sicher anwenden, typische Klausurfallen bei Kardinalitäten, Transformation &amp; 2NF/3NF ausschalten.</p>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="plan-progress-bar" style="width: 0%;"></div></div>
+        <div class="check-list" id="plan-checklist"></div>
+      </div>
+
+      <div style="display: grid; gap: var(--space-md);">
+        <div class="layer">
+          <div class="section-head">
+            <h2><strong>Kapitel-Status</strong> (1a bis 6)</h2>
+          </div>
+          <div id="chapter-status-list" style="display: grid; gap: var(--space-xs); margin-top: var(--space-sm);"></div>
+        </div>
+        <div class="callout callout-trap">
+          <span class="callout-title">Achtung: Top-3 Klausurfallen</span>
+          <div><strong>1. PK vs. UK:</strong> Ein <span class="mono">PK</span> darf <em>nie</em> optionale Attribute (NULL) enthalten; ein <span class="mono">UK</span> schon (z. B. <span class="mono">EMail</span>).</div>
+          <div><strong>2. Informationskapazität:</strong> <span class="mono">1..*</span> auf der 1-Seite (1:N) oder beidseitiges <span class="mono">1..*</span> (N:M) ist im Relationenschema <em>nicht</em> erzwingbar.</div>
+          <div><strong>3. 2NF-Schnellcheck:</strong> Besteht jeder SK nur aus 1 Attribut, gilt automatisch 2NF! Aber 3NF kann trotzdem verletzt sein (<span class="mono">A → B → C</span>).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: KONZEPTE & CHEAT-SHEETS -->
+  <section id="view-concepts" class="view-section">
+    <div class="section-head">
+      <h2><strong>Konzept-Module</strong> &amp; Vorlesungs-Cheat-Sheets</h2>
+      <span class="label">Deduplizierte Definitionen &amp; Notationen (PK, UK, FK, nn, SK, SAttr, NSAttr)</span>
+    </div>
+    <div class="chapter-nav" id="concept-tabs"></div>
+    <div id="concept-body" style="display: grid; gap: var(--space-lg);"></div>
+  </section>
+
+  <!-- VIEW 3: INTERAKTIVE TRAINER -->
+  <section id="view-trainers" class="view-section">
+    <div class="section-head">
+      <h2><strong>Interaktive</strong> Übungs- &amp; Entscheidungs-Trainer</h2>
+      <div class="row-actions">
+        <button type="button" class="btn btn-ghost btn-sm is-selected" id="tr-tab-trans" onclick="setTrainerMode('trans')">Transformations-Trainer (Kap. 4)</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="tr-tab-nf" onclick="setTrainerMode('nf')">Normalformen- &amp; FD-Prüfer (Kap. 5–6)</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="tr-tab-not" onclick="setTrainerMode('not')">Notations-Übersetzer (Kap. 1)</button>
+      </div>
+    </div>
+
+    <div id="tr-panel-trans" style="display:grid; gap:var(--space-md);">
+      <div class="chapter-nav" id="trans-scen-tabs"></div>
+      <div class="layer" style="display:grid; gap:var(--space-md);">
+        <div>
+          <h3 id="trans-title" style="margin:0; font-size:var(--subhead-size); font-weight:600;"></h3>
+          <p id="trans-desc" style="margin:var(--space-xs) 0 0;"></p>
+        </div>
+        <div id="trans-svg-host"></div>
+        <div class="card-grid">
+          <div class="field-group">
+            <label class="label" for="tr-new">1. Neue Beziehungsrelation nötig?</label>
+            <select id="tr-new" class="field-select">
+              <option value="nein">Nein (keine eigene Beziehungsrelation)</option>
+              <option value="ja">Ja (eigene N:M-Beziehungsrelation)</option>
+              <option value="verschmelzen">Verschmelzung (1:1 mit 1..1–1..1)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="label" for="tr-fk">2. Wo liegt der Fremdschlüssel (FK)?</label>
+            <select id="tr-fk" class="field-select"></select>
+          </div>
+          <div class="field-group">
+            <label class="label" for="tr-nn">3. Ist der FK Pflicht (nn)?</label>
+            <select id="tr-nn" class="field-select">
+              <option value="ja">Ja (nn)</option>
+              <option value="nein">Nein (optional / NULL erlaubt)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="label" for="tr-uk">4. Ist ein Unique Key (UK) nötig?</label>
+            <select id="tr-uk" class="field-select">
+              <option value="nein">Nein</option>
+              <option value="ja">Ja (UK wegen 1:1-Eindeutigkeit)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="label" for="tr-pk">5. Wie ist der Primärschlüssel (PK) aufgebaut?</label>
+            <select id="tr-pk" class="field-select">
+              <option value="eigener_pk">Eigener PK der jeweiligen Relation(en)</option>
+              <option value="kombi_fk">Zusammengesetzter PK (mit FK / lokalem Schlüssel)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" onclick="checkTransformation()">Transformation prüfen &amp; Zielschema anzeigen</button>
+        </div>
+        <div id="trans-feedback"></div>
+      </div>
+    </div>
+
+    <div id="tr-panel-nf" style="display:none; gap:var(--space-md);">
+      <div class="chapter-nav" id="nf-scen-tabs"></div>
+      <div class="layer" style="display:grid; gap:var(--space-md);">
+        <div>
+          <h3 id="nf-title" style="margin:0; font-size:var(--subhead-size); font-weight:600;"></h3>
+          <pre class="code-block" id="nf-given" style="margin-top:var(--space-sm);"></pre>
+        </div>
+        <div class="card-grid">
+          <div class="field-group">
+            <label class="label" for="nf-sk">1. Alle Schlüsselkandidaten (SK)</label>
+            <select id="nf-sk" class="field-select"></select>
+          </div>
+          <div class="field-group">
+            <label class="label" for="nf-level">2. Höchste erreichte Normalform</label>
+            <select id="nf-level" class="field-select"></select>
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label class="label" for="nf-decomp">3. Korrekte Zerlegung in 3NF</label>
+            <select id="nf-decomp" class="field-select"></select>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" onclick="checkNfExercise()">Normalform &amp; Zerlegung auswerten</button>
+        </div>
+        <div id="nf-feedback"></div>
+      </div>
+    </div>
+
+    <div id="tr-panel-not" style="display:none; gap:var(--space-md);">
+      <div class="layer" style="display:grid; gap:var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="label" id="not-counter">Notations-Übersetzer</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="nextNotQuestion()">Nächste Aufgabe</button>
+        </div>
+        <h3 style="margin:0; font-size:var(--headline-size); font-weight:300;">Übersetze die Lesrichtung in <strong>UML &amp; Krähenfuß</strong>:</h3>
+        <div class="callout">
+          <span class="callout-title">Gegebene Lesrichtung („Zu jedem E1 …“)</span>
+          <div id="not-read-text"></div>
+        </div>
+        <div class="card-grid" id="not-options-host"></div>
+        <div id="not-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: FALLSTUDIEN-WERKSTATT -->
+  <section id="view-cases" class="view-section">
+    <div class="section-head">
+      <h2><strong>Fallstudien-Werkstatt</strong> (inkl. Dozenten-Musterlösungen)</h2>
+      <div class="row-actions">
+        <div class="field-group" style="min-width: 200px;">
+          <label class="label" for="case-filter-chap">Kapitel-Filter</label>
+          <select id="case-filter-chap" class="field-select" onchange="renderCases()">
+            <option value="all">Alle Fallstudien (16)</option>
+            <option value="1">Kap. 1a &amp; 1 (ER-Modell, Schlüssel, Rekursion)</option>
+            <option value="2">Kap. 2 (Schwache Entity-Typen)</option>
+            <option value="3">Kap. 3 (Relationenschema)</option>
+            <option value="4">Kap. 4 (Transformation ER → Rel.)</option>
+            <option value="5-6">Kap. 5 &amp; 6 (FDs &amp; Normalformen)</option>
+          </select>
+        </div>
+        <div class="field-group" style="min-width: 200px;">
+          <label class="label" for="case-search">Suche nach Fallstudie</label>
+          <input id="case-search" type="text" class="field-input" placeholder="z. B. BestCar, HIS, KURS..." oninput="renderCases()">
+        </div>
+      </div>
+    </div>
+    <div class="card-grid" id="cases-grid"></div>
+  </section>
+
+  <!-- VIEW 5: KARTEIKARTEN & PROBEKLAUSUR -->
+  <section id="view-exam" class="view-section">
+    <div class="section-head">
+      <h2><strong>Active Recall</strong> &amp; Probeklausur-Simulator</h2>
+      <div class="row-actions">
+        <button type="button" class="btn btn-ghost btn-sm is-selected" id="ex-tab-cards" onclick="setExamSubMode('cards')">Karteikarten (Active Recall)</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="ex-tab-sim" onclick="setExamSubMode('sim')">Probeklausur-Simulator</button>
+      </div>
+    </div>
+
+    <div id="ex-panel-cards" style="display:grid; gap:var(--space-md);">
+      <div class="row-actions">
+        <div class="field-group" style="min-width:180px;">
+          <label class="label" for="fc-chap">Kapitel</label>
+          <select id="fc-chap" class="field-select" onchange="updateCardFilters()">
+            <option value="all">Alle Kapitel</option>
+            <option value="1">Kap. 1a &amp; 1</option>
+            <option value="2">Kap. 2</option>
+            <option value="3">Kap. 3</option>
+            <option value="4">Kap. 4</option>
+            <option value="5">Kap. 5</option>
+            <option value="6">Kap. 6</option>
+          </select>
+        </div>
+        <div class="field-group" style="min-width:180px;">
+          <label class="label" for="fc-diff">Typ / Schwierigkeit</label>
+          <select id="fc-diff" class="field-select" onchange="updateCardFilters()">
+            <option value="all">Alle Typen</option>
+            <option value="Basis">Definitionen &amp; Regeln</option>
+            <option value="Falle">Typische Klausurfalle</option>
+            <option value="Wahr/Falsch">Wahr / Falsch (Kap. 6)</option>
+          </select>
+        </div>
+      </div>
+      <div id="fc-stage-host"></div>
+    </div>
+
+    <div id="ex-panel-sim" style="display:none; gap:var(--space-md);">
+      <div id="sim-intro" class="layer" style="display:grid; gap:var(--space-md);">
+        <h3 style="margin:0; font-size:var(--subhead-size); font-weight:600;">Probeklausur-Simulator (10 gemischte Fragen über Kapitel 1–6)</h3>
+        <p style="margin:0;">Enthält Multiple-Choice-, Wahr/Falsch- und Schema-Analyse-Aufgaben im Stil der Vorlesung mit automatischer Kapitelauswertung und Wiederholungsempfehlung.</p>
+        <label style="display:flex; align-items:center; gap:var(--space-sm); cursor:pointer;">
+          <input type="checkbox" id="sim-timer-chk" checked style="width:20px; height:20px; accent-color:var(--primary);">
+          <span>30-Minuten-Klausurtimer aktivieren</span>
+        </label>
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" onclick="startExamSim()">Probeklausur starten</button>
+        </div>
+      </div>
+      <div id="sim-active" style="display:none; gap:var(--space-md);">
+        <div class="layer" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="label" id="sim-answered-lbl">Beantwortet: 0 / 10</span>
+          <div class="row-actions">
+            <span class="tag tag-neutral mono" id="sim-timer-badge">Restzeit: <span id="sim-timer-val">30:00</span></span>
+            <button type="button" class="btn btn-primary btn-sm" id="sim-submit-btn" onclick="submitExamSim()">Klausur auswerten</button>
+          </div>
+        </div>
+        <div id="sim-summary-host"></div>
+        <div id="sim-questions-host" style="display:grid; gap:var(--space-md);"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<api-shim></api-shim>
+<script>
+const APP_STATE_DEFAULT = {
+  theme: 'light',
+  planMode: '48h',
+  checkedTasks: {},
+  chapterStatus: {
+    '1': 'offen', '2': 'offen', '3': 'offen', '4': 'offen', '5': 'offen', '6': 'offen'
+  },
+  flashRatings: {},
+  lastExam: null
+};
+
+let appState = JSON.parse(JSON.stringify(APP_STATE_DEFAULT));
+let activeView = 'dashboard';
+let activeConceptChap = '1';
+let activeTrainerMode = 'trans';
+let activeTransIdx = 0;
+let activeNfIdx = 0;
+let activeNotIdx = 0;
+let activeExamSubMode = 'cards';
+let cardFilterChap = 'all';
+let cardFilterDiff = 'all';
+let currentCardIdx = 0;
+let cardRevealed = false;
+let examRunning = false;
+let examAnswers = {};
+let examSubmitted = false;
+let examTimerSec = 1800;
+let examTimerEnabled = true;
+let examIntervalId = null;
+
+const CHAPTERS_META = [
+  { id: '1', short: 'Kap. 1a & 1', title: 'Grundlagen & ER-Modell' },
+  { id: '2', short: 'Kap. 2', title: 'ER-Erweiterungen (Schwach)' },
+  { id: '3', short: 'Kap. 3', title: 'Relationenmodell' },
+  { id: '4', short: 'Kap. 4', title: 'Schematransformation ER → Rel.' },
+  { id: '5', short: 'Kap. 5', title: 'Anomalien & Funktionale Abh.' },
+  { id: '6', short: 'Kap. 6', title: 'Normalformen (1NF–3NF)' }
+];
+
+const PLAN_ITEMS = {
+  '48h': [
+    { id: 's1', day: 'Tag 1 · Block 1', chap: 'Kap. 1–2', text: `ER-Bausteine, Minimalität von Schlüsseln (KBA/Orga), Chen ↔ Krähenfuß ↔ UML & schwache Entities wiederholen.` },
+    { id: 's2', day: 'Tag 1 · Block 2', chap: 'Kap. 3–4', text: `Alle Transformationsregeln (1:N mit 0..1/1..1, N:M, alle 3 1:1-Fälle inkl. Verschmelzung, Rekursion) im Trainer durchspielen.` },
+    { id: 's3', day: 'Tag 1 · Block 3', chap: 'Kap. 4', text: `Fallstudien VIS, BayernBahn, BestCar & eCommerce mit Fokus auf Informationskapazität und Surrogate-Keys prüfen.` },
+    { id: 's4', day: 'Tag 2 · Block 1', chap: 'Kap. 5–6', text: `FDs (→_v vs. →_p), SK/SAttr/NSAttr-Bestimmung und 1NF/2NF/3NF-Zerlegung an BUCH, KURS & PRÜFUNG trainieren.` },
+    { id: 's5', day: 'Tag 2 · Block 2', chap: 'Alle', text: `Wahr/Falsch-Aussagen & Fallen bei Karteikarten durchgehen und 1 komplette Probeklausur mit Timer absolvieren.` }
+  ],
+  '15d': [
+    { id: 'd1', day: 'Tag 1–2', chap: 'Kap. 1a & 1', text: `5 Entwicklungsphasen, Entity-Typen, Attributtypen (ein-/mehrwertig, atomar/zusammengesetzt, abgeleitet), HIS- & IHK-Fallstudie.` },
+    { id: 'd2', day: 'Tag 3–4', chap: 'Kap. 1', text: `Minimalität (KBA, Orga), Kardinalitäten in Chen/Krähenfuß/UML, Beziehungsattribute & Rekursion (Up'n Away, LIBRIS).` },
+    { id: 'd3', day: 'Tag 5', chap: 'Kap. 2', text: `Abhängige (schwache) Entity-Typen, Existenzabhängigkeit & lokale Schlüsselattribute sicher erkennen.` },
+    { id: 'd4', day: 'Tag 6–7', chap: 'Kap. 3', text: `Relationenschema, Tupel, NULL, PK vs. UK (Optionalität!), FK-Referenzen & SAttr/NSAttr sauber abgrenzen.` },
+    { id: 'd5', day: 'Tag 8–10', chap: 'Kap. 4', text: `Schematransformation komplett: Surrogate-Keys, 1:N, N:M, 1:1 (alle 3 Fälle), rekursiv, schwach, Informationskapazität (VIS, BayernBahn, BestCar).` },
+    { id: 'd6', day: 'Tag 11–12', chap: 'Kap. 5', text: `Insert-/Update-/Delete-Anomalien mit SQL-Beispielen, Redundanz, FDs (trivial, voll →_v, partiell →_p), BUCH & PRÜFUNG.` },
+    { id: 'd7', day: 'Tag 13–14', chap: 'Kap. 6', text: `1NF, 2NF, transitive Abh., 3NF, verlustlose Zerlegung, Schnell-Checks & De-Normalisierung (KURS, EU-Cash, Krankenhaus).` },
+    { id: 'd8', day: 'Tag 15', chap: 'Generalprobe', text: `Probeklausur unter Zeitdruck + gezielte Nacharbeit schwacher Kapitel über Active Recall.` }
+  ]
+};
+
+const CONCEPTS = {
+  '1': {
+    title: `Kapitel 1a & 1: Grundlagen & Entity-Relationship-Modell (ERM)`,
+    summary: `Konzeptionelle Beschreibung der Informationsstruktur (unabhängig vom späteren DBMS) nach den 5 Entwicklungsphasen.`,
+    blocks: [
+      {
+        heading: `Die 5 Phasen des Datenbankentwurfs & Grundbausteine`,
+        body: `<strong>Phasen:</strong> 1. Anforderungsanalyse (Pflichtenheft, umgangssprachlich) → 2. <em>Konzeptioneller Entwurf</em> (ER-Modell, anwenderorientiert) → 3. Verteilungsentwurf → 4. <em>Logischer Entwurf</em> (Relationenschema) → 5. Physischer Entwurf (Indexe, Speicherstrukturen).<br><br>
+        <strong>ER-Elemente:</strong> Rechteck = <strong>Entity-Typ</strong> (Objektmenge), Oval = <strong>Attribut</strong> (unterstrichen = Primärschlüssel, gestrichelt = abgeleitetes Attribut wie Alter/Anzahl), Raute = <strong>Beziehungstyp (Relationship-Type)</strong>. Beziehungen können eigene <strong>Beziehungsattribute</strong> tragen (z. B. <span class="mono">HOCHSCHULE — bietet an (seit) — STUDIENGANG</span>).`,
+        trap: `<strong>Klausurfalle Minimalität & abgeleitete Attribute (KBA / Orga):</strong> Ein Schlüssel ist nur dann minimal, wenn kein Attribut weggelassen werden kann, ohne die Eindeutigkeit zu verlieren. Abgeleitete Attribute (z. B. Gesamtpunktzahl aus Einzelleistungen) und transitive/überflüssige Beziehungen (z. B. wenn A→B→C bereits eindeutig ist) gehören i. d. R. nicht redundant ins ER-Diagramm!`
+      },
+      {
+        heading: `Interaktive Vergleichstabelle: Chen ↔ Krähenfuß ↔ UML-Multiplizitäten`,
+        interactiveNotationTable: true,
+        body: `Wähle eine Zeile aus, um die exakte <strong>Vorlesungs-Lesrichtung</strong> („Zu jedem E1 …“) zu prüfen.`
+      },
+      {
+        heading: `Rekursive Beziehungen & Rollennamen`,
+        body: `Steht ein Entity-Typ mit sich selbst in Beziehung (z. B. <span class="mono">MITARBEITER — leitet — MITARBEITER</span>, <span class="mono">TEIL — besteht aus — TEIL</span>, Flugverbindungen bei <em>Up'n Away</em> oder Zitationen bei <em>LIBRIS</em>), müssen an den Kanten zwingend <strong>Rollennamen</strong> (z. B. <em>Vorgesetzter / Untergebener</em> oder <em>Start / Ziel</em>) stehen, damit die Lesrichtung eindeutig bleibt.`
+      }
+    ]
+  },
+  '2': {
+    title: `Kapitel 2: ER-Erweiterungen — Abhängige (schwache) Entity-Typen`,
+    summary: `Modellierung von Objekten, die ohne ein übergeordnetes Owner-Entity nicht existieren und keinen global eindeutigen eigenen Schlüssel besitzen.`,
+    blocks: [
+      {
+        heading: `Definition & Notation abhängiger Entity-Typen`,
+        body: `Ein <strong>abhängiger (schwacher) Entity-Typ</strong> (doppelt umrandetes Rechteck bzw. markierte Kante) ist <strong>existenzabhängig</strong> von einem übergeordneten (starken) Entity-Typ über eine <strong>identifizierende Beziehung</strong> (doppelte Raute, Kardinalität auf Seite des starken Entity-Typs immer <span class="mono">1..1</span> bzw. exakt 1).<br><br>
+        Er besitzt nur einen <strong>lokalen Schlüssel</strong> (gestrichelt unterstrichen, z. B. <span class="mono">raum_nr</span> in einem <span class="mono">GEBÄUDE</span> oder <span class="mono">pos_nr</span> in einer <span class="mono">BESTELLUNG</span>). Global eindeutig wird ein schwaches Entity erst durch Kombination aus lokalem Schlüssel + Primärschlüssel des übergeordneten Entity-Typs.`,
+        trap: `<strong>Klausurfalle:</strong> Besitzt ein Entity-Typ bereits eine global eindeutige ID (z. B. <span class="mono">gep-id</span> bei Gepäckstück oder <span class="mono">le-nr</span> global eindeutig), ist er <em>kein</em> schwacher Entity-Typ mehr — auch wenn er fachlich zu jemandem gehört!`
+      }
+    ]
+  },
+  '3': {
+    title: `Kapitel 3: Das Relationenmodell`,
+    summary: `Mathematisch-tabellarische Darstellung von Objektmengen durch Relationenschemata, Schlüsselkonzepte und Tupelreferenzen.`,
+    blocks: [
+      {
+        heading: `Relation, Tupel, NULL & Relationenschema`,
+        body: `Eine <strong>Relation</strong> wird anschaulich als Tabelle dargestellt: Zeilen = Datensätze (<strong>Tupel</strong>, Reihenfolge irrelevant, keine Duplikate), Spalten = <strong>Attribute</strong> mit Name und <strong>Wertebereich (Domain)</strong>. Zwei Attribute einer Relation dürfen nicht identisch heißen.<br>
+        Der Wert <strong>NULL</strong> steht für „unbekannt“ bzw. „nicht vorhanden“ (z. B. <span class="mono">Provision = NULL</span> bei Mitarbeitern ohne Vertriebstätigkeit).`,
+        schemas: [
+          {
+            name: `MITARBEITER`,
+            rows: [
+              { key: `PK`, attr: `MANr`, type: `integer`, nn: `nn` },
+              { key: `UK1`, attr: `EMail`, type: `string`, nn: `—` },
+              { key: `UK2`, attr: `MobilTel`, type: `string`, nn: `—` },
+              { key: `—`, attr: `Name`, type: `string`, nn: `nn` },
+              { key: `—`, attr: `Tätigkeit`, type: `string`, nn: `nn` },
+              { key: `—`, attr: `Gehalt`, type: `float`, nn: `nn` },
+              { key: `—`, attr: `Provision`, type: `float`, nn: `—` },
+              { key: `FK1`, attr: `VGNr (→ MITARBEITER)`, type: `integer`, nn: `—` },
+              { key: `FK2`, attr: `NLNR (→ NIEDERLASSUNG)`, type: `integer`, nn: `nn` }
+            ]
+          }
+        ]
+      },
+      {
+        heading: `PK vs. UK, FK (Referentielle Integrität), SAttr vs. NSAttr`,
+        body: `<ul>
+          <li><strong>Schlüsselkandidat (SK):</strong> Minimale Attributkombination zur eindeutigen Identifikation eines Tupels.</li>
+          <li><strong>Primary Key (PK):</strong> Ausgewählter SK; <strong>darf keine optionalen Attribute beinhalten</strong> (alle PK-Attribute sind <span class="mono">nn</span>).</li>
+          <li><strong>Unique Key (UK):</strong> Weitere eindeutige Schlüssel; <strong>darf optionale Attribute beinhalten</strong> (NULL erlaubt).</li>
+          <li><strong>Foreign Key (FK):</strong> Übernimmt die PK-Attribute einer Zielrelation als <strong>Tupelreferenz</strong> (Referentielle Integrität: Wert muss in Zielrelation existieren oder NULL sein, falls optional).</li>
+          <li><strong>SAttr vs. NSAttr:</strong> Alle Attribute, die zu mindestens einem SK gehören, sind <strong>Schlüsselattribute (SAttr)</strong>; alle übrigen sind <strong>Nicht-Schlüsselattribute (NSAttr)</strong>.</li>
+        </ul>`,
+        trap: `<strong>Klausurfalle PK vs. UK:</strong> Wenn in einer Aufgabenstellung steht „Falls angegeben, muss die E-Mail eindeutig sein“ → zwingend <span class="mono">UK</span> (nicht PK, da optional/NULL möglich!).`
+      }
+    ]
+  },
+  '4': {
+    title: `Kapitel 4: Schematransformation (ER → Relationenmodell)`,
+    summary: `Regelsichere Überführung aller ER-Konzepte in Relationen inkl. Prüfung der Informationskapazität.`,
+    blocks: [
+      {
+        heading: `Die vollständigen Transformationsregeln der Vorlesung`,
+        body: `<table class="data-table">
+          <thead><tr><th>ER-Konstrukt</th><th>Transformationsregel im Relationenmodell</th><th>nn / UK / Besonderheit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Einfacher Entity-Typ</strong></td><td>Eigene Relation mit allen Attributen.</td><td>PK wird <span class="mono">nn</span>; fehlt ein technischer Schlüssel, ggf. <strong>Surrogate-Key</strong> einführen.</td></tr>
+            <tr><td><strong>N:M-Beziehung</strong><br>(<span class="mono">0..* — 0..*</span>)</td><td><strong>Eigene Beziehungsrelation</strong> R mit <span class="mono">PK = (FK1, FK2)</span> + Beziehungsattribute.</td><td>Beide FKs sind Teil des PK → beide <span class="mono">nn</span>!</td></tr>
+            <tr><td><strong>1:N-Beziehung</strong><br>(E1 hat <span class="mono">0..1</span> / <span class="mono">1..1</span> zu E2)</td><td>Keine neue Relation! <strong>FK wandert auf die N-Seite</strong> (zu dem Typ, der höchstens 1 Partner hat).</td><td>Max 1 mit min 0 (<span class="mono">0..1</span>) → FK optional (kein <span class="mono">nn</span>).<br>Exakt 1 (<span class="mono">1..1</span>) → FK Pflicht (<span class="mono">nn</span>).</td></tr>
+            <tr><td><strong>1:1-Fall 1</strong> (<span class="mono">0..1 — 0..1</span>)</td><td>FK auf eine der beiden Seiten legen (meist Seite mit weniger NULLs).</td><td>FK optional (kein <span class="mono">nn</span>), aber zwingend <span class="mono">UK</span>!</td></tr>
+            <tr><td><strong>1:1-Fall 2</strong> (<span class="mono">0..1 — 1..1</span>)</td><td>FK auf die <span class="mono">1..1</span>-Seite legen (dort existiert immer ein Partner!).</td><td>FK ist <span class="mono">nn</span> <strong>und</strong> <span class="mono">UK</span>! (Keine NULLs).</td></tr>
+            <tr><td><strong>1:1-Fall 3</strong> (<span class="mono">1..1 — 1..1</span>)</td><td><strong>Verschmelzung</strong> zu einer einzigen Relation (oder FK mit <span class="mono">nn</span> + <span class="mono">UK</span>).</td><td>Bei Verschmelzung: PK bleibt von A, PK von B wird <span class="mono">UK, nn</span>.</td></tr>
+            <tr><td><strong>Rekursive Beziehung</strong></td><td>Wie 1:N (FK auf dieselbe Relation, z. B. <span class="mono">vgnr</span>) bzw. N:M (eigene Relation mit <span class="mono">FK1, FK2</span>).</td><td>Rollennamen werden zu klaren Attributnamen (z. B. <span class="mono">teil_nr, oberteil_nr</span>).</td></tr>
+            <tr><td><strong>Abhängiger Entity-Typ</strong></td><td>Eigene Relation; PK = <strong>zusammengesetzter PK</strong> aus (FK auf Owner + lokalem Schlüssel).</td><td>FK ist gleichzeitig <span class="mono">PK, FK</span> und damit immer <span class="mono">nn</span>.</td></tr>
+          </tbody>
+        </table>`
+      },
+      {
+        heading: `Informationskapazität (Verlust bei der Transformation)`,
+        body: `Das Relationenmodell kennt keine allgemeinen Kardinalitätsuntergrenzen auf der Eltern-/1-Seite!`,
+        trap: `<strong>Nicht im Relationenschema ausdrückbar:</strong><br>
+        • Bei 1:N (<span class="mono">MODUL 1..* — gehört-zu — 1..1 STUDIENGANG</span>): Dass jeder Studiengang <em>mindestens ein</em> Modul haben muss (<span class="mono">1..*</span>), geht bei der Transformation verloren!<br>
+        • Bei N:M (<span class="mono">1..* — 1..*</span>): Dass jedes Modul mindestens eine Lerneinheit und jede Lerneinheit mindestens ein Modul braucht, geht verloren (es bleibt faktisch <span class="mono">0..*</span>).<br>
+        • Bei <span class="mono">0..1 — 0..1</span> ohne weitere Constraints: Exklusive/komplexe Obergrenzen >1 (z. B. max. 3) sind nur über Trigger/Check-Constraints abbildbar.`
+      }
+    ]
+  },
+  '5': {
+    title: `Kapitel 5: Anomalien & Funktionale Abhängigkeiten (FDs)`,
+    summary: `Warum unkontrollierte Redundanz zu Inkonsistenzen führt und wie funktionale Abhängigkeiten die Struktur exakt beschreiben.`,
+    blocks: [
+      {
+        heading: `Die 3 Anomalie-Arten (mit SQL-Beispiel an KURS)`,
+        body: `Wenn Kursdaten (<span class="mono">knr, titel, dauer</span>) und Trainerdaten (<span class="mono">tnr, name</span>) zusammen in einer Tabelle <span class="mono">KURS(knr, tnr, titel, dauer, name)</span> stehen, entstehen:`,
+        code: `-- 1. Einfüge-Anomalie (Insert): Neuer Kurs ohne Trainer nicht speicherbar, da tnr Teil des PK ist!
+INSERT INTO KURS(knr, tnr, titel, dauer, name) VALUES (5, NULL, 'SQL-Tuning', 3, NULL); -- FEHLER: PK darf nicht NULL sein!
+
+-- 2. Änderungs-Anomalie (Update): Wird Titel von knr=1 geändert, müssen ALLE Zeilen mit knr=1 geändert werden:
+UPDATE KURS SET titel = 'SAP-BI' WHERE knr = 1 AND tnr = 21; -- Inkonsistenz: Zeile (1, 22) behält 'SAP-BW'!
+
+-- 3. Lösch-Anomalie (Delete): Wird die einzige Teilnahme an knr=4 (SAP-MM) gelöscht, gehen Titel & Dauer verloren:
+DELETE FROM KURS WHERE knr = 4 AND tnr = 23; -- Kurs 'SAP-MM' komplett gelöscht!`
+      },
+      {
+        heading: `Funktionale Abhängigkeiten: trivial, voll (→_v) & partiell (→_p)`,
+        body: `<ul>
+          <li><strong>FD (<span class="mono">X → Y</span>):</strong> Zu jedem Wert von <span class="mono">X</span> existiert zu jedem Zeitpunkt höchstens ein Wert von <span class="mono">Y</span> („X bestimmt Y funktional“).</li>
+          <li><strong>Triviale FD:</strong> <span class="mono">Y ⊆ X</span> (z. B. <span class="mono">{knr, tnr} → knr</span>). Gilt immer, liefert keine Entwurfsinformation.</li>
+          <li><strong>Volle funktionale Abhängigkeit (<span class="mono">X →_v Y</span>):</strong> <span class="mono">X → Y</span> gilt, aber für <em>keine</em> echte Teilmenge <span class="mono">X' ⊂ X</span> gilt <span class="mono">X' → Y</span>.</li>
+          <li><strong>Partielle funktionale Abhängigkeit (<span class="mono">X →_p Y</span>):</strong> <span class="mono">X → Y</span> gilt, aber es gibt bereits eine echte Teilmenge <span class="mono">X' ⊂ X</span> mit <span class="mono">X' → Y</span> (z. B. <span class="mono">(knr, tnr) →_p titel</span>, da schon <span class="mono">knr → titel</span>).</li>
+        </ul>`,
+        trap: `<strong>Bestimmung von SK, SAttr & NSAttr (Beispiel BUCH):</strong><br>
+        <span class="mono">SK = { (ISBN, AUTOR), (TITEL, AUTOR) }</span><br>
+        <span class="mono">SAttr = { ISBN, AUTOR, TITEL }</span> (alle Attribute, die in <em>mindestens einem</em> SK vorkommen!)<br>
+        <span class="mono">NSAttr = { JAHR, VERLAG, VERLAGSORT }</span> (alle übrigen Attribute).`
+      }
+    ]
+  },
+  '6': {
+    title: `Kapitel 6: Normalformen (1NF, 2NF, 3NF) & Zerlegung`,
+    summary: `Systematische Prüfung und schrittweise Zerlegung von Relationen zur Vermeidung von Update-, Insert- und Delete-Anomalien.`,
+    blocks: [
+      {
+        heading: `Die drei Normalformen im Überblick`,
+        body: `<table class="data-table">
+          <thead><tr><th>Normalform</th><th>Formale Bedingung (Vorlesung)</th><th>Schnell-Check / Klausurtipp</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1NF</strong></td><td>Alle Attribute besitzen ausschließlich <strong>atomare</strong> Wertebereiche (keine Wiederholungsgruppen, Listen, geschachtelte Tabellen).</td><td>Verletzung z. B. bei <span class="mono">Autoren = "Meier, Müller"</span> oder <span class="mono">Tel1, Tel2</span>.</td></tr>
+            <tr><td><strong>2NF</strong></td><td>1NF ist erfüllt <strong>UND</strong> jedes <strong>NSAttr</strong> ist von jedem <strong>SK voll funktional abhängig</strong> (<span class="mono">→_v</span>, keine partielle Abhängigkeit).</td><td><strong>Schnell-Check 1:</strong> Kein zusammengesetzter SK (alle SK einattributig) ⇒ automatisch 2NF!<br><strong>Schnell-Check 2:</strong> <span class="mono">NSAttr = ∅</span> ⇒ automatisch 2NF &amp; 3NF!</td></tr>
+            <tr><td><strong>3NF</strong></td><td>2NF ist erfüllt <strong>UND</strong> kein <strong>NSAttr</strong> hängt <strong>transitiv</strong> von einem SK ab (d. h. es gibt kein <span class="mono">NSAttr A → NSAttr B</span>).</td><td>Beispiel KURS: <span class="mono">knr → titel → dauer</span>! Nach 2NF-Zerlegung (<span class="mono">knr, titel, dauer</span>) bleibt transitive Abh. zwischen NSAttr → nochmal zerlegen!</td></tr>
+          </tbody>
+        </table>`
+      },
+      {
+        heading: `Schrittweise Zerlegung (Beispiel KURS) & De-Normalisierung`,
+        body: `<strong>Ausgangspunkt:</strong> <span class="mono">KURS(knr, tnr, titel, dauer, name)</span> mit <span class="mono">SK = {(knr, tnr)}</span>, <span class="mono">knr → titel, dauer</span>, <span class="mono">titel → dauer</span>, <span class="mono">tnr → name</span>.<br>
+        <strong>1. Zerlegung in 2NF:</strong><br>
+        • <span class="mono">KURS_TRAINER(<u>knr</u>, <u>tnr</u>)</span> (Beziehung, beide FK)<br>
+        • <span class="mono">KURS_INFO(<u>knr</u>, titel, dauer)</span> — <em>Achtung: hier gilt noch <span class="mono">titel → dauer</span> (beide NSAttr)!</em><br>
+        • <span class="mono">TRAINER(<u>tnr</u>, name)</span> (3NF)<br>
+        <strong>2. Zerlegung in 3NF (transitive FD auflösen):</strong><br>
+        • <span class="mono">KURS_INFO</span> aufteilen in <span class="mono">KURS_TITEL(<u>knr</u>, titel [FK])</span> und <span class="mono">KURS_DAUER(<u>titel</u>, dauer)</span>.<br><br>
+        <strong>Wann De-Normalisierung?</strong> Bewusstes Abweichen von 3NF nur in Ausnahmefällen zur Performance-Optimierung (Vermeidung teurer Joins bei überwiegendem Lesezugriff), wobei Anwendungslogik oder Trigger die Konsistenz sichern müssen.`
+      }
+    ]
+  }
+};
+
+const NOTATION_MATRIX = [
+  { id: 'n1', name: `1:1 (optional — optional)`, chen: `1 : 1`, crow: `○| — |○`, uml: `0..1 — 0..1`, read: `Zu jedem E1 existiert maximal ein E2 (auch 0 möglich), und zu jedem E2 maximal ein E1.` },
+  { id: 'n2', name: `1:1 (optional — exakt eins)`, chen: `1 : 1`, crow: `|| — |○`, uml: `0..1 — 1..1`, read: `Zu jedem E1 existiert genau ein E2; zu jedem E2 existiert maximal ein E1.` },
+  { id: 'n3', name: `1:N (optional — beliebig viele)`, chen: `1 : N`, crow: `|○ — ○<`, uml: `0..1 — 0..*`, read: `Jedes E1 steht zu beliebig vielen E2 (auch 0) in Beziehung; jedes E2 zu höchstens einem E1.` },
+  { id: 'n4', name: `1:N (zwingend auf 1-Seite, mind. 1 auf N-Seite)`, chen: `1 : N`, crow: `|| — |<`, uml: `1..1 — 1..*`, read: `Jedes E1 hat mindestens ein E2; jedes E2 gehört zu genau einem E1. (1..* bei Transform. nicht erzwingbar!)` },
+  { id: 'n5', name: `N:M (beidseitig beliebig)`, chen: `N : M`, crow: `>○ — ○<`, uml: `0..* — 0..*`, read: `Jedes E1 hat 0 bis viele E2; jedes E2 hat 0 bis viele E1.` },
+  { id: 'n6', name: `N:M (beidseitig mindestens eins)`, chen: `N : M`, crow: `>| — |<`, uml: `1..* — 1..*`, read: `Jedes E1 hat mind. ein E2; jedes E2 hat mind. ein E1. (1..* geht in Relationenschema verloren!)` }
+];
+
+const TRANS_SCENARIOS = [
+  {
+    title: `Szenario 1: MODUL und STUDIENGANG (VIS-Fallstudie)`,
+    desc: `Jedes MODUL gehört zu genau einem STUDIENGANG (1..1); ein STUDIENGANG besteht aus mindestens einem MODUL (1..*).`,
+    svg: { left: 'MODUL', lKey: 'mod-nr', lMult: '1..*', rel: 'gehört-zu', rMult: '1..1', right: 'STUDIENGANG', rKey: 'st-id', weak: false, rec: false },
+    correct: { newTable: 'nein', fkSide: 'MODUL', nn: 'ja', uk: 'nein', pk: 'eigener_pk' },
+    explain: `1:N-Beziehung: Keine neue Tabelle! Der FK (st-id) wandert auf die N-Seite (MODUL), weil jedes Modul genau einen Studiengang hat. Da dort 1..1 steht, erhält st-id das Constraint nn. Kein UK (mehrere Module pro Studiengang!). Hinweis Informationskapazität: Dass jeder Studiengang mind. 1 Modul braucht (1..*), geht im Relationenschema verloren.`,
+    resultSchemas: [
+      { name: `STUDIENGANG`, rows: [{ key: `PK`, attr: `st-id`, type: `integer`, nn: `nn` }, { key: `—`, attr: `bezeichnung`, type: `string`, nn: `nn` }] },
+      { name: `MODUL`, rows: [{ key: `PK`, attr: `mod-nr`, type: `integer`, nn: `nn` }, { key: `FK`, attr: `st-id (→ STUDIENGANG)`, type: `integer`, nn: `nn` }] }
+    ]
+  },
+  {
+    title: `Szenario 2: MITARBEITER und PROJEKT mit Beziehungsattribut 'rolle'`,
+    desc: `Ein MITARBEITER arbeitet in 0..* PROJEKTEN; in einem PROJEKT arbeiten 1..* MITARBEITER.`,
+    svg: { left: 'MITARBEITER', lKey: 'MANr', lMult: '1..*', rel: 'arbeitet-in (rolle)', rMult: '0..*', right: 'PROJEKT', rKey: 'PNr', weak: false, rec: false },
+    correct: { newTable: 'ja', fkSide: 'beide_in_rel', nn: 'ja', uk: 'nein', pk: 'kombi_fk' },
+    explain: `N:M-Beziehung: Zwingend eigene Beziehungsrelation ARBEITET_IN! Sie übernimmt beide Primärschlüssel (MANr, PNr) als zusammengesetzten PK und gleichzeitig FK1, FK2 (beide nn) plus das Beziehungsattribut rolle.`,
+    resultSchemas: [
+      { name: `ARBEITET_IN`, rows: [{ key: `PK, FK1`, attr: `MANr`, type: `integer`, nn: `nn` }, { key: `PK, FK2`, attr: `PNr`, type: `integer`, nn: `nn` }, { key: `—`, attr: `rolle`, type: `string`, nn: `nn` }] }
+    ]
+  },
+  {
+    title: `Szenario 3: MITARBEITER und DIENSTWAGEN (1:1-Fall 2: 0..1 — 1..1)`,
+    desc: `Ein MITARBEITER besitzt 0..1 DIENSTWAGEN; jeder DIENSTWAGEN ist genau einem (1..1) MITARBEITER zugeordnet.`,
+    svg: { left: 'MITARBEITER', lKey: 'MANr', lMult: '0..1', rel: 'fährt', rMult: '1..1', right: 'DIENSTWAGEN', rKey: 'knz', weak: false, rec: false },
+    correct: { newTable: 'nein', fkSide: 'DIENSTWAGEN', nn: 'ja', uk: 'ja', pk: 'eigener_pk' },
+    explain: `1:1-Fall 2 (0..1 — 1..1): Der FK (MANr) muss auf die 1..1-Seite (DIENSTWAGEN), weil dort jedes Tupel zwingend einen Partner hat (nn!). Damit es 1:1 bleibt (kein Mitarbeiter darf 2 Dienstwagen haben), muss MANr dort zusätzlich als UK definiert werden.`,
+    resultSchemas: [
+      { name: `DIENSTWAGEN`, rows: [{ key: `PK`, attr: `knz`, type: `string`, nn: `nn` }, { key: `UK, FK`, attr: `MANr (→ MITARBEITER)`, type: `integer`, nn: `nn` }] }
+    ]
+  },
+  {
+    title: `Szenario 4: PERSON und REISEPASS (1:1-Fall 3: 1..1 — 1..1)`,
+    desc: `Jede PERSON hat genau einen REISEPASS (1..1), jeder REISEPASS gehört zu genau einer PERSON (1..1).`,
+    svg: { left: 'PERSON', lKey: 'pers_id', lMult: '1..1', rel: 'besitzt', rMult: '1..1', right: 'REISEPASS', rKey: 'pass_nr', weak: false, rec: false },
+    correct: { newTable: 'verschmelzen', fkSide: 'verschmolzen', nn: 'ja', uk: 'ja', pk: 'eigener_pk' },
+    explain: `1:1-Fall 3 (1..1 — 1..1): Verschmelzung beider Entity-Typen in eine einzige Relation! Einer bleibt PK (pers_id), der andere Schlüssel (pass_nr) wird zu einem UK mit nn.`,
+    resultSchemas: [
+      { name: `PERSON_REISEPASS`, rows: [{ key: `PK`, attr: `pers_id`, type: `integer`, nn: `nn` }, { key: `UK`, attr: `pass_nr`, type: `string`, nn: `nn` }, { key: `—`, attr: `ausgestellt_am`, type: `date`, nn: `nn` }] }
+    ]
+  },
+  {
+    title: `Szenario 5: Rekursives 1:N — MITARBEITER leitet MITARBEITER`,
+    desc: `Ein Vorgesetzter leitet 0..* Mitarbeiter; jeder Mitarbeiter hat 0..1 direkten Vorgesetzten (Geschäftsführer hat NULL).`,
+    svg: { left: 'MITARBEITER', lKey: 'MANr', lMult: '0..*', rel: 'leitet (Vorgesetzter / Untergebener)', rMult: '0..1', right: 'MITARBEITER', rKey: 'MANr', weak: false, rec: true },
+    correct: { newTable: 'nein', fkSide: 'MITARBEITER', nn: 'nein', uk: 'nein', pk: 'eigener_pk' },
+    explain: `Rekursives 1:N: Keine eigene Relation nötig! Der FK (z. B. VGNr → MITARBEITER.MANr) wird direkt in MITARBEITER aufgenommen. Da 0..1 (Geschäftsführer hat keinen Vorgesetzten), ist VGNr optional (kein nn) und kein UK.`,
+    resultSchemas: [
+      { name: `MITARBEITER`, rows: [{ key: `PK`, attr: `MANr`, type: `integer`, nn: `nn` }, { key: `FK`, attr: `VGNr (→ MITARBEITER)`, type: `integer`, nn: `—` }] }
+    ]
+  },
+  {
+    title: `Szenario 6: Schwacher Entity-Typ — BESTELLUNG und POSITION`,
+    desc: `Eine POSITION (lokaler Schlüssel: pos_nr) ist existenzabhängig von einer BESTELLUNG (bnr). Eine Bestellung hat 1..* Positionen.`,
+    svg: { left: 'BESTELLUNG', lKey: 'bnr', lMult: '1..*', rel: 'enthält', rMult: '1..1', right: 'POSITION (schwach)', rKey: 'pos_nr', weak: true, rec: false },
+    correct: { newTable: 'nein', fkSide: 'POSITION', nn: 'ja', uk: 'nein', pk: 'kombi_fk' },
+    explain: `Abhängiger (schwacher) Entity-Typ: Eigene Relation POSITION (für den abhängigen Entity-Typ), aber keine extra Beziehungstabelle. Der FK (bnr) wandert in POSITION und bildet dort zusammen mit dem lokalen Schlüssel pos_nr den zusammengesetzten PK (bnr, pos_nr)! Beide sind nn.`,
+    resultSchemas: [
+      { name: `POSITION`, rows: [{ key: `PK, FK`, attr: `bnr (→ BESTELLUNG)`, type: `integer`, nn: `nn` }, { key: `PK`, attr: `pos_nr`, type: `integer`, nn: `nn` }, { key: `—`, attr: `menge`, type: `integer`, nn: `nn` }] }
+    ]
+  }
+];
+
+const NF_EXERCISES = [
+  {
+    title: `Aufgabe 1: Relation KURS(knr, tnr, titel, dauer, name)`,
+    given: `FDs: knr → titel, dauer | titel → dauer | tnr → name`,
+    skOptions: [`{(knr)}`, `{(knr, tnr)}`, `{(knr, tnr), (titel, tnr)}`],
+    correctSk: `{(knr, tnr)}`,
+    sattrText: `SAttr = { knr, tnr } | NSAttr = { titel, dauer, name }`,
+    nfOptions: [`1NF (verletzt 2NF)`, `2NF (verletzt 3NF)`, `3NF`],
+    correctNf: `1NF (verletzt 2NF)`,
+    decompOptions: [
+      `KURS_T(knr, tnr), KURS_I(knr, titel, dauer), TRAINER(tnr, name)`,
+      `KURS_T(knr, tnr), KURS_TITEL(knr, titel), KURS_DAUER(titel, dauer), TRAINER(tnr, name)`,
+      `KURS(knr, tnr, titel), DAUER(titel, dauer)`
+    ],
+    correctDecomp: `KURS_T(knr, tnr), KURS_TITEL(knr, titel), KURS_DAUER(titel, dauer), TRAINER(tnr, name)`,
+    explain: `1) SK ist {(knr, tnr)}, da nur beide zusammen alle Attribute bestimmen. 2) knr → titel, dauer und tnr → name sind partielle Abhängigkeiten (→_p) von NSAttr auf echte Teilmengen des Schlüssels ⇒ nur 1NF! 3) Nach 2NF-Aufteilung verletzt knr → titel → dauer noch 3NF, daher finale 3NF-Zerlegung in 4 Relationen.`
+  },
+  {
+    title: `Aufgabe 2: Relation PRÜFUNG(pnr, titel, prfnr, prfname, matrnr, studname)`,
+    given: `Bedingungen (Kap. 5): 1. pnr → titel | 2. matrnr → studname | 3. pnr → prfnr | 4. prfnr → prfname | 5. (pnr, matrnr) eindeutig`,
+    skOptions: [`{(pnr)}`, `{(pnr, matrnr)}`, `{(pnr, prfnr, matrnr)}`],
+    correctSk: `{(pnr, matrnr)}`,
+    sattrText: `SAttr = { pnr, matrnr } | NSAttr = { titel, prfnr, prfname, studname }`,
+    nfOptions: [`1NF (verletzt 2NF)`, `2NF (verletzt 3NF)`, `3NF`],
+    correctNf: `1NF (verletzt 2NF)`,
+    decompOptions: [
+      `TEILNAHME(pnr, matrnr), PRÜF_INFO(pnr, titel, prfnr), PRÜFER(prfnr, prfname), STUD(matrnr, studname)`,
+      `TEILNAHME(pnr, matrnr), PRÜF_INFO(pnr, titel, prfnr, prfname), STUD(matrnr, studname)`,
+      `PRÜFUNG(pnr, matrnr, titel), PRÜFER(prfnr, prfname)`
+    ],
+    correctDecomp: `TEILNAHME(pnr, matrnr), PRÜF_INFO(pnr, titel, prfnr), PRÜFER(prfnr, prfname), STUD(matrnr, studname)`,
+    explain: `pnr → titel, prfnr und matrnr → studname sind partiell von (pnr, matrnr) abhängig (→_p) ⇒ 2NF verletzt. In PRÜF_INFO besteht zudem transitive Abhängigkeit pnr → prfnr → prfname ⇒ für 3NF in PRÜF_INFO und PRÜFER aufspalten.`
+  },
+  {
+    title: `Aufgabe 3: Relation BUCH(ISBN, TITEL, AUTOR, JAHR, VERLAG, VERLAGSORT)`,
+    given: `FDs: ISBN → TITEL, JAHR, VERLAG | TITEL → ISBN, JAHR, VERLAG | VERLAG → VERLAGSORT | (ISBN, AUTOR) & (TITEL, AUTOR) eindeutig`,
+    skOptions: [`{(ISBN)}`, `{(ISBN, AUTOR), (TITEL, AUTOR)}`, `{(ISBN, TITEL, AUTOR)}`],
+    correctSk: `{(ISBN, AUTOR), (TITEL, AUTOR)}`,
+    sattrText: `SAttr = { ISBN, AUTOR, TITEL } | NSAttr = { JAHR, VERLAG, VERLAGSORT }`,
+    nfOptions: [`1NF (verletzt 2NF)`, `2NF (verletzt 3NF)`, `3NF`],
+    correctNf: `1NF (verletzt 2NF)`,
+    decompOptions: [
+      `BUCH_AUTOR(ISBN, AUTOR), BUCH(ISBN, TITEL, JAHR, VERLAG), VERLAG(VERLAG, VERLAGSORT)`,
+      `BUCH_AUTOR(ISBN, AUTOR), BUCH(ISBN, TITEL, JAHR, VERLAG, VERLAGSORT)`,
+      `BUCH(ISBN, AUTOR, TITEL, JAHR), VERLAG(VERLAG, VERLAGSORT)`
+    ],
+    correctDecomp: `BUCH_AUTOR(ISBN, AUTOR), BUCH(ISBN, TITEL, JAHR, VERLAG), VERLAG(VERLAG, VERLAGSORT)`,
+    explain: `JAHR, VERLAG, VERLAGSORT hängen bereits voll von ISBN (echte Teilmenge von (ISBN, AUTOR)) ab ⇒ 2NF verletzt. Zudem gilt in BUCH die transitive FD ISBN → VERLAG → VERLAGSORT ⇒ für 3NF VERLAG(VERLAG, VERLAGSORT) abspalten!`
+  },
+  {
+    title: `Aufgabe 4: Abstrakte Relation R(A, B, C, D)`,
+    given: `FDs: A → B, C | C → D (A ist einziger Schlüsselkandidat!)`,
+    skOptions: [`{(A)}`, `{(A, C)}`, `{(A, B)}`],
+    correctSk: `{(A)}`,
+    sattrText: `SAttr = { A } | NSAttr = { B, C, D }`,
+    nfOptions: [`1NF (verletzt 2NF)`, `2NF (verletzt 3NF)`, `3NF`],
+    correctNf: `2NF (verletzt 3NF)`,
+    decompOptions: [
+      `R1(A, B, C), R2(C, D)`,
+      `R1(A, B), R2(C, D)`,
+      `R1(A, B, C, D) ist bereits 3NF`
+    ],
+    correctDecomp: `R1(A, B, C), R2(C, D)`,
+    explain: `Schnell-Check: SK = {(A)} ist nicht zusammengesetzt ⇒ 2NF ist automatisch erfüllt! Aber A → C → D ist eine transitive Abhängigkeit zwischen den NSAttr C und D ⇒ 3NF verletzt. Zerlegung in R1(A, B, C [FK]) und R2(C, D).`
+  }
+];
+
+const CASE_STUDIES = [
+  {
+    id: 'his', chap: '1', name: `HIS (Hochschul-Informations-System)`,
+    source: `Kapitel-01 (10-07)`,
+    task: `Modelliere Studenten, Professoren, Vorlesungen und Prüfungen im ER-Modell. Bestimme Schlüssel und vermeide Redundanzen.`,
+    hint1: `STUDENT(matrnr), PROFESSOR(persnr), VORLESUNG(vorlnr). Wie werden Prüfungen mit Note abgebildet?`,
+    hint2: `Eine Prüfung hat einen Studenten, einen Professor und eine Vorlesung (dreistellige Beziehung oder eigener Entity-Typ PRÜFUNG mit Note/Datum).`,
+    solution: `<strong>Dozenten-Lösungspunkte:</strong><br>• Entity-Typen: <span class="mono">STUDENT(<u>matrnr</u>, name, semester)</span>, <span class="mono">PROFESSOR(<u>persnr</u>, name, rang)</span>, <span class="mono">VORLESUNG(<u>vorlnr</u>, titel, sws)</span>.<br>• Beziehungen: <span class="mono">PROFESSOR 1..1 — hält — 0..* VORLESUNG</span>; <span class="mono">STUDENT 0..* — hört — 0..* VORLESUNG</span>; Prüfung als ternäre Beziehung <span class="mono">prüft(note)</span> oder reifiziert als Entity <span class="mono">PRÜFUNG</span>.`
+  },
+  {
+    id: 'ihk', chap: '1', name: `IHK (Prüfungs- & Ausbildungsmodell)`,
+    source: `Kapitel-01 (10-13)`,
+    task: `Modelliere Betriebe, Auszubildende, Ausbildungsberufe und IHK-Prüfungsergebnisse im ER-Modell.`,
+    hint1: `Welche Attribute ändern sich nicht pro Prüfung, sondern hängen nur am Betrieb oder Beruf?`,
+    hint2: `Gesamtergebnis nicht redundant speichern, wenn es aus Einzelnoten abgeleitet wird!`,
+    solution: `<strong>Dozenten-Lösungspunkte:</strong><br>• <span class="mono">AZUBI(<u>azubi_id</u>, name)</span> gehört zu <span class="mono">BETRIEB(<u>betr_nr</u>, name)</span> (<span class="mono">0..* — 1..1</span>) und erlernt <span class="mono">BERUF(<u>beruf_id</u>, bez)</span>.<br>• Abgeleitete Attribute (wie Gesamtnote aus Teilprüfungen) im ER gestrichelt markieren oder weglassen.`
+  },
+  {
+    id: 'kba', chap: '1', name: `KBA (Kraftfahrt-Bundesamt — Minimalität)`,
+    source: `Kapitel-1 (10-13 / 10-14)`,
+    task: `Prüfe die Schlüsselkandidaten von FAHRZEUG(fin, kennzeichen, halter_name, erstzulassung, typ) auf Minimalität.`,
+    hint1: `Ist {fin, kennzeichen} minimal? Kann eines der beiden Attribute weggelassen werden?`,
+    hint2: `Die FIN (Fahrgestellnummer) identifiziert jedes Fahrzeug bereits eindeutig! Ein Kennzeichen kann dagegen im Zeitverlauf neu vergeben werden.`,
+    solution: `<strong>Dozenten-Notiz (Minimalität):</strong><br>• <span class="mono">{fin, kennzeichen}</span> ist ein Superschlüssel, aber <strong>nicht minimal</strong>, da <span class="mono">fin</span> allein eindeutig ist!<br>• Minimaler Primärschlüssel: <span class="mono">fin</span> (Surrogate/Identifikationsnummer).`
+  },
+  {
+    id: 'orga', chap: '1', name: `Orga (Organisationsstruktur — Minimalität & Redundanz)`,
+    source: `Kapitel-1 (10-13 / 10-14)`,
+    task: `Ein Mitarbeiter gehört zu einer Gruppe, eine Gruppe gehört zu einer Abteilung. Im ER wurde zusätzlich eine direkte Beziehung „Mitarbeiter arbeitet in Abteilung“ eingezeichnet.`,
+    hint1: `Prüfe, ob sich die Abteilung eines Mitarbeiters bereits über die Gruppe eindeutig ergibt.`,
+    hint2: `Wenn jede Gruppe zu genau einer Abteilung gehört (1..1), ist die direkte Kante Mitarbeiter–Abteilung redundant!`,
+    solution: `<strong>Dozenten-Notiz:</strong> „<strong>Überflüssige Beziehung!</strong>“ Die direkte Beziehung <span class="mono">MITARBEITER — ABTEILUNG</span> ist transitiv aus <span class="mono">MITARBEITER → GRUPPE → ABTEILUNG</span> ableitbar und wird entfernt, um Inkonsistenzen zu vermeiden.`
+  },
+  {
+    id: 'upnaway', chap: '1', name: `Up'n Away (Flugrouten — Rekursion)`,
+    source: `Kapitel-1 (10-21)`,
+    task: `Modelliere Flughäfen und Direktflugverbindungen zwischen zwei Flughäfen (Start und Ziel) inklusive Flugdauer/Distanz.`,
+    hint1: `Es gibt nur einen Entity-Typ FLUGHAFEN, der mit sich selbst verbunden ist.`,
+    hint2: `Beziehungsattribute (distanz, flugzeit) und zwingende Rollennamen (Startflughafen / Zielflughafen)!`,
+    solution: `<strong>Dozenten-Lösungspunkte:</strong><br>• Rekursive N:M-Beziehung <span class="mono">FLUGHAFEN — fliegt-nach (distanz, dauer) — FLUGHAFEN</span> mit Rollennamen <em>Start</em> und <em>Ziel</em>.<br>• Bei Transformation entsteht Relation <span class="mono">FLUGROUTE(<u>PK,FK1 start_code</u>, <u>PK,FK2 ziel_code</u>, distanz, dauer)</span>.`
+  },
+  {
+    id: 'libris', chap: '1', name: `LIBRIS (Bibliothek / Zitation — Rekursion)`,
+    source: `Kapitel-1 (10-21)`,
+    task: `Modelliere Bücher/Publikationen, die andere Publikationen zitieren bzw. Übersetzungen/Neuauflagen eines Originals sind.`,
+    hint1: `Zitieren ist eine rekursive N:M-Beziehung (ein Buch zitiert viele, wird von vielen zitiert).`,
+    hint2: `Übersetzung von einem Original ist dagegen eine rekursive 1:N-Beziehung (0..1 Original, 0..* Übersetzungen).`,
+    solution: `<strong>Dozenten-Lösungspunkte:</strong><br>• Rekursive Beziehungen am Entity-Typ <span class="mono">BUCH(<u>isbn</u>, titel)</span> brauchen Rollennamen: <span class="mono">zitiert / wird-zitiert-von</span> (N:M) bzw. <span class="mono">Original / Übersetzung</span> (1:N).`
+  },
+  {
+    id: 'vis', chap: '4', name: `VIS-Fallstudie (Hochschule, Studiengang, Modul, Lerneinheit)`,
+    source: `Kapitel-1 & Kapitel-4 (11-18)`,
+    task: `Transformiere die VIS-Fragmente: HOCHSCHULE bietet STUDIENGANG an (seit), MODUL 1..* gehört-zu 1..1 STUDIENGANG, MODUL 1..* gehört-zu 1..* LERNEINHEIT.`,
+    hint1: `Wo entsteht eine neue Beziehungsrelation? Wo wandert der FK hin?`,
+    hint2: `Prüfe die Informationskapazität bei 1..*!`,
+    solution: `<strong>Musterlösung (Kap. 4):</strong><br>• <span class="mono">MODUL(<u>PK mod-nr</u>, bezeichnung, credit-points, <strong>FK st-id [nn]</strong>)</span> (da 1..1 zu Studiengang).<br>• <span class="mono">MODUL_LERNEINHEIT(<u>PK,FK1 mod-nr [nn]</u>, <u>PK,FK2 le-nr [nn]</u>)</span> (N:M-Beziehungstabelle).<br>• <strong>Verlust an Informationskapazität:</strong> Die Untergrenzen <span class="mono">1..*</span> (jeder Studiengang mind. 1 Modul; jede Lerneinheit mind. 1 Modul) sind im Relationenschema nicht abbildbar!`
+  },
+  {
+    id: 'bayernbahn', chap: '4', name: `BayernBahn (Zug, Bahnhof, Fahrgast, Fahrkarte, Gepäck, Begleiter)`,
+    source: `Kapitel-4 (11-11 & 11-18)`,
+    task: `Transformiere das ER-Diagramm BayernBahn: ZUG (zug-id) hält-an (0..*) BAHNHOF (bhf-id, 1..*); FAHRGÄSTE (fg-id) besitzen (0..*) FAHRKARTEN (fk-id, 1..1); FAHRKARTE hat (0..*) BEGLEITER (bg-id, 1..*); FAHRGAST hat (0..*) GEPÄCKSTÜCK (gep-id, 1..1).`,
+    hint1: `Unterscheide sauber zwischen N:M (ZUG—BAHNHOF, FAHRKARTE—BEGLEITER) und 1:N (FAHRKARTE—FAHRGAST, GEPÄCKSTÜCK—FAHRGAST).`,
+    hint2: `Achte auf die 1..1-Kardinalitäten bei FAHRKARTE und GEPÄCKSTÜCK → FK dort mit nn!`,
+    solution: `<strong>Transformiertes Relationenschema:</strong><br>• <span class="mono">ZUG(<u>PK zug-id</u>)</span>, <span class="mono">BAHNHOF(<u>PK bhf-id</u>)</span><br>• <span class="mono">HÄLT_AN(<u>PK,FK1 zug-id</u>, <u>PK,FK2 bhf-id</u>)</span> (N:M)<br>• <span class="mono">FAHRGAST(<u>PK fg-id</u>)</span><br>• <span class="mono">FAHRKARTE(<u>PK fk-id</u>, <strong>FK fg-id [nn]</strong>)</span> (1:N mit 1..1)<br>• <span class="mono">GEPÄCKSTÜCK(<u>PK gep-id</u>, <strong>FK fg-id [nn]</strong>)</span> (1:N mit 1..1)<br>• <span class="mono">BEGLEITER(<u>PK bg-id</u>)</span> + <span class="mono">HAT_BEGLEITER(<u>PK,FK1 fk-id</u>, <u>PK,FK2 bg-id</u>)</span> (falls N:M zwischen Fahrkarte und Begleiter).`
+  },
+  {
+    id: 'bestcar', chap: '4', name: `BestCar (KFZ-Vermietung mit Beziehungsattributen)`,
+    source: `Kapitel-4 (11-11)`,
+    task: `Transformiere BestCar: KATEGORIE(ktg), KFZ(knz) gehört-zu KATEGORIE & ist-von FILIALE(nr) & hat AUSSTATTUNG(code); KUNDE(nr) leiht KFZ aus (Beziehung 'ausgeliehen-von' mit Attributen am: datum, dauer: nat).`,
+    hint1: `Welchen Schlüssel braucht die N:M-Ausleihbeziehung zwischen KFZ und KUNDE, wenn derselbe Kunde dasselbe KFZ an verschiedenen Tagen erneut mieten darf?`,
+    hint2: `Achtung! (knz, nr) allein reicht nicht für mehrfache Ausleihen — das Datum 'am' muss mit in den PK (oder Surrogate-Key)!`,
+    solution: `<strong>Musterlösung BestCar:</strong><br>• <span class="mono">KATEGORIE(<u>PK ktg</u>)</span>, <span class="mono">FILIALE(<u>PK nr</u>)</span>, <span class="mono">KUNDE(<u>PK nr</u>)</span>, <span class="mono">AUSSTATTUNG(<u>PK code</u>)</span><br>• <span class="mono">KFZ(<u>PK knz</u>, <strong>FK1 ktg [nn]</strong>, <strong>FK2 filiale_nr [nn]</strong>)</span><br>• <span class="mono">KFZ_AUSSTATTUNG(<u>PK,FK1 knz</u>, <u>PK,FK2 code</u>)</span> (N:M)<br>• <span class="mono">AUSLEIHE(<u>PK,FK1 knz</u>, <u>PK,FK2 kunde_nr</u>, <u>PK am</u>, dauer)</span> — <span class="mono">am</span> im PK verhindert Verlust historischer Ausleihen!`
+  },
+  {
+    id: 'ecommerce', chap: '4', name: `eCommerce (Warenkorb, Bestellung, Position, Zahlung)`,
+    source: `Kapitel-4 (11-18)`,
+    task: `Transformiere ein eCommerce-Schema mit KUNDE, BESTELLUNG (1..1 zu Kunde), schwachem Entity BESTELLPOSITION (pos_nr) und ZAHLUNG (0..1 / 1..1 zu Bestellung).`,
+    hint1: `Schwacher Entity-Typ BESTELLPOSITION erbt bnr als Teil des PK.`,
+    hint2: `1:1 zwischen BESTELLUNG (0..1) und ZAHLUNG (1..1) → FK auf die 1..1-Seite mit nn + UK!`,
+    solution: `<strong>Musterlösung eCommerce:</strong><br>• <span class="mono">BESTELLUNG(<u>PK bnr</u>, datum, <strong>FK kunde_id [nn]</strong>)</span><br>• <span class="mono">BESTELLPOSITION(<u>PK,FK bnr [nn]</u>, <u>PK pos_nr [nn]</u>, menge, <strong>FK art_nr [nn]</strong>)</span><br>• <span class="mono">ZAHLUNG(<u>PK z_id</u>, betrag, <strong>UK,FK bnr [nn]</strong>)</span>`
+  },
+  {
+    id: 'eucash', chap: '5-6', name: `EU-Cash (Währungen / Zahlungsverkehr)`,
+    source: `Kapitel-5/6`,
+    task: `Analysiere eine flache Zahlungs-Relation mit Kontonummer, Bankleitzahl, Bankname, Land, Währung und Betrag auf Redundanzen und Normalformen.`,
+    hint1: `Bestimmt blz bereits bankname und land? Bestimmt land die währung?`,
+    hint2: `Transitive Abhängigkeiten (blz → land → währung) verletzen 3NF!`,
+    solution: `<strong>Normalisierung auf 3NF:</strong><br>• <span class="mono">BANK(<u>blz</u>, bankname, FK land)</span><br>• <span class="mono">LAND(<u>land</u>, währung)</span><br>• <span class="mono">KONTO(<u>konto_nr</u>, FK blz)</span> und <span class="mono">TRANSAKTION(<u>tx_id</u>, FK konto_nr, betrag)</span>.`
+  },
+  {
+    id: 'krankenhaus', chap: '5-6', name: `Krankenhaus (Station, Patient, Arzt, Behandlung)`,
+    source: `Kapitel-5/6`,
+    task: `Eine Tabelle BEHANDLUNG(pat_nr, pat_name, arzt_nr, arzt_name, fachgebiet, stat_nr, stat_name, datum) zeigt Update-Anomalien. Zerlege in 3NF.`,
+    hint1: `Finde alle einseitigen FDs: pat_nr → pat_name, stat_nr; stat_nr → stat_name; arzt_nr → arzt_name, fachgebiet.`,
+    hint2: `Achtung auf die transitive Kette pat_nr → stat_nr → stat_name!`,
+    solution: `<strong>3NF-Zerlegung:</strong><br>• <span class="mono">PATIENT(<u>pat_nr</u>, pat_name, FK stat_nr)</span><br>• <span class="mono">STATION(<u>stat_nr</u>, stat_name)</span><br>• <span class="mono">ARZT(<u>arzt_nr</u>, arzt_name, fachgebiet)</span><br>• <span class="mono">BEHANDLUNG(<u>FK pat_nr</u>, <u>FK arzt_nr</u>, <u>datum</u>)</span>`
+  },
+  {
+    id: 'bestconsult', chap: '2', name: `BestConsult (Berater, Projekt, Tätigkeitsbericht)`,
+    source: `Kapitel-2/4`,
+    task: `Berater erfassen pro Projekt wöchentliche Tätigkeitsberichte mit laufender Berichtsnummer pro Projekt (schwach) sowie Reisekosten.`,
+    hint1: `Ein Tätigkeitsbericht hat keinen global eindeutigen Schlüssel, sondern nur (projekt_nr, bericht_nr).`,
+    hint2: `Prüfe die Transformation eines schwachen Entity-Typs in Kap. 4!`,
+    solution: `<strong>Lösung:</strong> <span class="mono">TÄTIGKEITSBERICHT(<u>PK,FK projekt_nr [nn]</u>, <u>PK bericht_nr [nn]</u>, woche, stunden, FK berater_id [nn])</span>.`
+  },
+  {
+    id: 'buch', chap: '5-6', name: `BUCH (Kap. 5/6 Standard-Fallstudie)`,
+    source: `Kapitel-5 & 6 (12-09 / 12-16)`,
+    task: `Bestimme SK, SAttr, NSAttr und Normalform von BUCH(ISBN, TITEL, AUTOR, JAHR, VERLAG, VERLAGSORT).`,
+    hint1: `Beachte, dass ein Buch mehrere Autoren haben kann → ISBN allein ist kein Schlüssel!`,
+    hint2: `Sowohl (ISBN, AUTOR) als auch (TITEL, AUTOR) sind SK!`,
+    solution: `<strong>Vorlesungslösung (Kap. 6, Folie 2):</strong><br>• <span class="mono">SK = { (ISBN, AUTOR), (TITEL, AUTOR) }</span><br>• <span class="mono">SAttr = { ISBN, AUTOR, TITEL }</span><br>• <span class="mono">NSAttr = { JAHR, VERLAG, VERLAGSORT }</span><br>• Verletzt 2NF (ISBN → JAHR, VERLAG) &amp; 3NF (VERLAG → VERLAGSORT). Zerlegung in <span class="mono">BUCH_AUTOR</span>, <span class="mono">BUCH</span>, <span class="mono">VERLAG</span>.`
+  },
+  {
+    id: 'kurs', chap: '5-6', name: `KURS (Kap. 6 Leitbeispiel 2NF & 3NF)`,
+    source: `Kapitel-6 (12-16)`,
+    task: `Begründe anhand der FDs, warum KURS(knr, tnr, titel, dauer, name) nicht in 2NF ist, und zerlege bis zur 3NF.`,
+    hint1: `SK = {(knr, tnr)}. Welche Attribute hängen nur von knr oder nur von tnr ab?`,
+    hint2: `Nach der 2NF bleibt titel → dauer übrig!`,
+    solution: `<strong>Vorlesungslösung:</strong><br>• Partiell abhängig: <span class="mono">knr →_p titel, dauer</span> und <span class="mono">tnr →_p name</span> ⇒ nicht in 2NF.<br>• Transitive Abhängigkeit: <span class="mono">knr → titel → dauer</span> ⇒ für 3NF in 4 Relationen zerlegen (<span class="mono">KURS_TRAINER</span>, <span class="mono">KURS_TITEL</span>, <span class="mono">KURS_DAUER</span>, <span class="mono">TRAINER</span>).`
+  },
+  {
+    id: 'pruefung', chap: '5-6', name: `PRÜFUNG (Kap. 5 Fallstudie)`,
+    source: `Kapitel-5 (12-09)`,
+    task: `Gegeben PRÜFUNG(pnr, titel, prfnr, prfname, matrnr, studname) mit den 5 Fachregeln der Vorlesung. Leite FDs, SK und 3NF-Schema ab.`,
+    hint1: `Regel 5 sagt: Jeder Studierende darf pro Prüfung nur einmal vorkommen → (pnr, matrnr) ist SK.`,
+    hint2: `Regeln 3 & 4 liefern die transitive Kette pnr → prfnr → prfname!`,
+    solution: `<strong>Lösung:</strong><br>• FDs: <span class="mono">pnr → titel, prfnr</span>; <span class="mono">prfnr → prfname</span>; <span class="mono">matrnr → studname</span>; <span class="mono">SK = {(pnr, matrnr)}</span>.<br>• 3NF-Relationen: <span class="mono">TEILNAHME(<u>pnr</u>, <u>matrnr</u>)</span>, <span class="mono">PRÜF_INFO(<u>pnr</u>, titel, FK prfnr)</span>, <span class="mono">PRÜFER(<u>prfnr</u>, prfname)</span>, <span class="mono">STUDENT(<u>matrnr</u>, studname)</span>.`
+  }
+];
+
+const FLASHCARDS = [
+  { id: 'f1', chap: '1', diff: 'Basis', q: `Welche 5 Phasen durchläuft der Datenbankentwurf laut Kap. 1?`, a: `1. Anforderungsanalyse → 2. Konzeptioneller Entwurf (ER) → 3. Verteilungsentwurf → 4. Logischer Entwurf (Relationenmodell) → 5. Physischer Entwurf.` },
+  { id: 'f2', chap: '1', diff: 'Falle', q: `Wann verletzt ein Schlüsselkandidat die Minimalität?`, a: `Wenn mindestens ein Attribut weggelassen werden kann, ohne dass die Eindeutigkeit verloren geht (z. B. {fin, kennzeichen} bei KBA, da fin allein eindeutig ist).` },
+  { id: 'f3', chap: '2', diff: 'Basis', q: `Woran erkennt man einen abhängigen (schwachen) Entity-Typ und wie lautet sein PK?`, a: `Er ist existenzabhängig von einem starken Entity-Typ und besitzt nur einen gestrichelt unterstrichenen lokalen Schlüssel. Sein PK im Relationenschema ist (FK auf Owner + lokaler Schlüssel).` },
+  { id: 'f4', chap: '3', diff: 'Falle', q: `Worin unterscheiden sich Primary Key (PK) und Unique Key (UK) bei NULL-Werten?`, a: `Ein PK darf keine optionalen Attribute beinhalten (alle PK-Attribute sind nn). Ein UK darf optionale Attribute (NULL) beinhalten!` },
+  { id: 'f5', chap: '4', diff: 'Basis', q: `Wohin wandert der Fremdschlüssel bei einer 1:N-Beziehung?`, a: `Immer auf die N-Seite (d. h. in die Relation des Entity-Typs, der höchstens 1 Partner hat). Bei 1..1 dort mit nn, bei 0..1 dort ohne nn.` },
+  { id: 'f6', chap: '4', diff: 'Falle', q: `Wie werden die 3 Fälle einer 1:1-Beziehung transformiert?`, a: `1) 0..1–0..1: FK auf eine Seite (optional, UK). 2) 0..1–1..1: FK zwingend auf die 1..1-Seite (nn + UK). 3) 1..1–1..1: Verschmelzung in eine Relation (zweiter Schlüssel wird UK, nn).` },
+  { id: 'f7', chap: '4', diff: 'Falle', q: `Warum geht bei MODUL (1..*) — gehört-zu — (1..1) STUDIENGANG Informationskapazität verloren?`, a: `Das Relationenschema erzwingt zwar per FK (nn), dass jedes Modul einen Studiengang hat, kann aber die Untergrenze 1..* (jeder Studiengang hat mindestens 1 Modul) nicht erzwingen!` },
+  { id: 'f8', chap: '5', diff: 'Basis', q: `Was ist der Unterschied zwischen voller (→_v) und partieller (→_p) funktionaler Abhängigkeit?`, a: `Bei X →_v Y hängt Y von ganz X ab und von keiner echten Teilmenge von X. Bei X →_p Y gilt bereits X' → Y für eine echte Teilmenge X' ⊂ X.` },
+  { id: 'f9', chap: '5', diff: 'Falle', q: `Wie sind Schlüsselattribute (SAttr) und Nicht-Schlüsselattribute (NSAttr) definiert?`, a: `SAttr = alle Attribute, die zu mindestens einem Schlüsselkandidaten gehören (nicht nur zum PK!). NSAttr = alle Attribute, die zu keinem einzigen SK gehören.` },
+  { id: 'f10', chap: '6', diff: 'Wahr/Falsch', q: `Wahr oder Falsch: „Eine Relation ohne zusammengesetzte Schlüsselkandidaten ist automatisch in 2NF.“`, a: `WAHR! Hat jeder SK nur genau 1 Attribut, gibt es keine nicht-leeren echten Teilmengen eines SK — partielle Abhängigkeiten sind unmöglich.` },
+  { id: 'f11', chap: '6', diff: 'Wahr/Falsch', q: `Wahr oder Falsch: „Eine Relation in 2NF ohne zusammengesetzten Schlüssel ist auch automatisch in 3NF.“`, a: `FALSCH! Auch bei einattributigem PK (z. B. A) kann eine transitive Abhängigkeit A → B → C zwischen NSAttr vorliegen (wie R(A,B,C,D)).` },
+  { id: 'f12', chap: '6', diff: 'Wahr/Falsch', q: `Wahr oder Falsch: „Eine Relation, deren Attribute alle Schlüsselattribute sind (NSAttr = ∅), ist immer in 3NF.“`, a: `WAHR! 2NF und 3NF stellen nur Bedingungen an Nicht-Schlüsselattribute (NSAttr). Gibt es keine NSAttr, sind beide (sofern 1NF) automatisch erfüllt!` }
+];
+
+const EXAM_QUESTIONS = [
+  {
+    id: 'q1', chap: '1', type: 'mc',
+    prompt: `In der Fallstudie Orga gehört jeder Mitarbeiter zu genau einer Gruppe, und jede Gruppe gehört zu genau einer Abteilung. Im ER-Diagramm wurde zusätzlich eine direkte Kante MITARBEITER — ABTEILUNG eingezeichnet. Wie bewertet der Dozent das?`,
+    options: [
+      `Notwendig, sonst kann die Abteilung nicht per SQL abgefragt werden.`,
+      `Überflüssige (redundante) Beziehung, die entfernt werden muss.`,
+      `Muss als schwacher Entity-Typ modelliert werden.`,
+      `Muss zwingend eine N:M-Beziehung sein.`
+    ],
+    correct: 1,
+    explain: `Da MITARBEITER → GRUPPE → ABTEILUNG bereits eindeutig ist, ist die direkte Beziehung redundant und erzeugt Inkonsistenzgefahr.`
+  },
+  {
+    id: 'q2', chap: '2', type: 'mc',
+    prompt: `Welcher Primärschlüssel entsteht bei der Transformation eines abhängigen (schwachen) Entity-Typs POSITION (lokaler Schlüssel pos_nr), der zu BESTELLUNG (PK bnr) gehört?`,
+    options: [
+      `Nur pos_nr (alleiniger PK)`,
+      `Zusammengesetzter PK aus (bnr, pos_nr), wobei bnr zugleich FK auf BESTELLUNG und nn ist`,
+      `Ein neuer UK auf pos_nr ohne FK`,
+      `Eine separate N:M-Beziehungstabelle BESTELLUNG_POSITION`
+    ],
+    correct: 1,
+    explain: `Abhängige Entity-Typen erben den PK des übergeordneten Typs als FK und bilden mit dem lokalen Schlüssel einen zusammengesetzten PK.`
+  },
+  {
+    id: 'q3', chap: '3', type: 'tf',
+    prompt: `Wahr oder Falsch: „Ein Unique Key (UK) darf genau wie ein Primary Key (PK) niemals optionale Attribute (NULL-Werte) enthalten.“`,
+    options: [`Wahr`, `Falsch`],
+    correct: 1,
+    explain: `Falsch! Laut Kap. 3 darf ein PK keine optionalen Attribute beinhalten, ein UK hingegen darf optionale Attribute (z. B. EMail, MobilTel) beinhalten.`
+  },
+  {
+    id: 'q4', chap: '4', type: 'mc',
+    prompt: `Gegeben sei die 1:1-Beziehung MITARBEITER (0..1) — fährt — (1..1) DIENSTWAGEN. Wie wird korrekt transformiert?`,
+    options: [
+      `FK knz wandert in MITARBEITER mit nn`,
+      `Eigene Beziehungstabelle FÄHRT(MANr, knz)`,
+      `FK MANr wandert in DIENSTWAGEN mit den Constraints nn und UK`,
+      `FK MANr wandert in DIENSTWAGEN ohne nn und ohne UK`
+    ],
+    correct: 2,
+    explain: `1:1-Fall 2 (0..1 — 1..1): Der FK kommt auf die 1..1-Seite (DIENSTWAGEN), da dort immer ein Partner existiert (nn). UK sichert die 1:1-Eindeutigkeit.`
+  },
+  {
+    id: 'q5', chap: '4', type: 'mc',
+    prompt: `Welche Aussage zur Informationskapazität bei der Transformation von MODUL (1..*) — gehört-zu — (1..*) LERNEINHEIT ist korrekt?`,
+    options: [
+      `Alle Multiplizitäten bleiben vollständig erhalten.`,
+      `Die Beziehungsrelation hat PK=(mod-nr, le-nr), aber die Untergrenzen 1..* gehen im Relationenschema verloren.`,
+      `Es wird gar keine neue Relation erzeugt.`,
+      `Es reicht ein FK auf MODUL.`
+    ],
+    correct: 1,
+    explain: `Im Relationenschema kann bei N:M nicht erzwungen werden, dass jedes Modul mind. 1 Lerneinheit (und umgekehrt) besitzt.`
+  },
+  {
+    id: 'q6', chap: '5', type: 'mc',
+    prompt: `Gegeben sei BUCH mit SK = {(ISBN, AUTOR), (TITEL, AUTOR)} und Attributen {ISBN, AUTOR, TITEL, JAHR, VERLAG, VERLAGSORT}. Welche Menge bildet SAttr?`,
+    options: [
+      `{ ISBN, AUTOR }`,
+      `{ ISBN, AUTOR, TITEL }`,
+      `{ JAHR, VERLAG, VERLAGSORT }`,
+      `{ ISBN, TITEL }`
+    ],
+    correct: 1,
+    explain: `SAttr enthält ALLE Attribute, die in mindestens einem Schlüsselkandidaten vorkommen — also auch TITEL!`
+  },
+  {
+    id: 'q7', chap: '5', type: 'mc',
+    prompt: `Welche Anomalie liegt vor, wenn in KURS(knr, tnr, titel, dauer, name) ein neuer Kurs nicht gespeichert werden kann, weil noch kein Trainer zugeteilt ist?`,
+    options: [
+      `Update-Anomalie`,
+      `Delete-Anomalie`,
+      `Insert-Anomalie (Einfüge-Anomalie)`,
+      `Referentielle Integritäts-Anomalie`
+    ],
+    correct: 2,
+    explain: `Insert-Anomalie: Da tnr Teil des PK ist, darf tnr nicht NULL sein — Kursdaten ohne Trainer sind nicht einfügbar.`
+  },
+  {
+    id: 'q8', chap: '6', type: 'tf',
+    prompt: `Wahr oder Falsch: „Wenn eine Relation in 1NF ist und keine Nicht-Schlüsselattribute besitzt (NSAttr = ∅), befindet sie sich automatisch in 2NF und 3NF.“`,
+    options: [`Wahr`, `Falsch`],
+    correct: 0,
+    explain: `Wahr! Sowohl 2NF (keine partielle Abh. eines NSAttr) als auch 3NF (keine transitive Abh. eines NSAttr) sind leer erfüllt, wenn NSAttr = ∅.`
+  },
+  {
+    id: 'q9', chap: '6', type: 'mc',
+    prompt: `In R(A, B, C, D) ist A der einzige Schlüsselkandidat. Es gilt A → B, C und C → D. Welche höchste Normalform hat R?`,
+    options: [
+      `1NF (verletzt 2NF)`,
+      `2NF (verletzt 3NF)`,
+      `3NF`,
+      `Nicht in 1NF`
+    ],
+    correct: 1,
+    explain: `Da SK = {(A)} nicht zusammengesetzt ist, gilt automatisch 2NF. Da C → D eine transitive Abhängigkeit zwischen zwei NSAttr ist, ist 3NF verletzt.`
+  },
+  {
+    id: 'q10', chap: '6', type: 'mc',
+    prompt: `Warum reicht bei KURS(knr, tnr, titel, dauer, name) die Abspaltung von KURS_INFO(knr, titel, dauer) noch nicht für die 3NF?`,
+    options: [
+      `Weil knr kein Integer ist.`,
+      `Weil noch die transitive Abhängigkeit knr → titel → dauer zwischen zwei NSAttr besteht.`,
+      `Weil tnr kein Fremdschlüssel ist.`,
+      `Weil titel ein zusammengesetztes Attribut ist.`
+    ],
+    correct: 1,
+    explain: `titel → dauer hängt zwei Nicht-Schlüsselattribute voneinander ab → transitive Abhängigkeit verletzt 3NF.`
+  }
+];
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderRelationTable(schema) {
+  const rowsHtml = schema.rows.map(r => `
+    <tr>
+      <td class="rel-key">${escapeHtml(r.key)}</td>
+      <td class="rel-attr">${escapeHtml(r.attr)}</td>
+      <td class="rel-type">${escapeHtml(r.type)}</td>
+      <td class="rel-nn">${escapeHtml(r.nn)}</td>
+    </tr>
+  `).join('');
+  return `
+    <table class="rel-table">
+      <caption>${escapeHtml(schema.name)}</caption>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+  `;
+}
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {}
+}
+
+function applyTheme(theme) {
+  appState.theme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', appState.theme);
+  const lbl = document.getElementById('theme-label');
+  if (lbl) lbl.textContent = appState.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+}
+
+function toggleTheme() {
+  applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+  saveState();
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'Erneut klicken zum Zurücksetzen';
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = 'Fortschritt zurücksetzen';
+  const keepTheme = appState.theme;
+  appState = JSON.parse(JSON.stringify(APP_STATE_DEFAULT));
+  appState.theme = keepTheme;
+  saveState();
+  renderAll();
+}
+
+function switchView(viewId) {
+  activeView = viewId;
+  document.querySelectorAll('.nav-tab').forEach(b => {
+    b.classList.toggle('is-active', b.dataset.view === viewId);
+  });
+  document.querySelectorAll('.view-section').forEach(s => {
+    s.classList.toggle('is-active', s.id === 'view-' + viewId);
+  });
+}
+
+function setPlanMode(mode) {
+  appState.planMode = mode;
+  saveState();
+  renderDashboard();
+}
+
+function togglePlanTask(taskId) {
+  appState.checkedTasks[taskId] = !appState.checkedTasks[taskId];
+  saveState();
+  renderDashboard();
+}
+
+function cycleChapterStatus(chapId) {
+  const order = ['offen', 'gelernt', 'geübt', 'klausurfit'];
+  const cur = appState.chapterStatus[chapId] || 'offen';
+  const next = order[(order.indexOf(cur) + 1) % order.length];
+  appState.chapterStatus[chapId] = next;
+  saveState();
+  renderDashboard();
+}
+
+function renderDashboard() {
+  const mode = appState.planMode || '48h';
+  const b48 = document.getElementById('mode-48h');
+  const b15 = document.getElementById('mode-15d');
+  if (b48) b48.classList.toggle('is-selected', mode === '48h');
+  if (b15) b15.classList.toggle('is-selected', mode === '15d');
+
+  const desc = document.getElementById('plan-mode-desc');
+  if (desc) {
+    desc.textContent = mode === '48h'
+      ? `Fokus: Regeln in 2 Tagen sicher anwenden, typische Klausurfallen bei Kardinalitäten, Transformation & 2NF/3NF ausschalten.`
+      : `Fokus: Tiefe Durchdringung aller 6 Kapitel über 15 Tage inkl. aller 16 Vorlesungs-Fallstudien & Active Recall.`;
+  }
+
+  const items = PLAN_ITEMS[mode] || [];
+  let doneCount = 0;
+  const listEl = document.getElementById('plan-checklist');
+  if (listEl) {
+    listEl.innerHTML = items.map(it => {
+      const done = !!appState.checkedTasks[it.id];
+      if (done) doneCount++;
+      return `
+        <label class="check-row ${done ? 'is-done' : ''}">
+          <input type="checkbox" ${done ? 'checked' : ''} onchange="togglePlanTask('${it.id}')">
+          <div>
+            <div class="check-title">${escapeHtml(it.text)}</div>
+            <span class="label" style="display:inline-block; margin-top:2px;">${escapeHtml(it.day)}</span>
+          </div>
+          <span class="tag tag-neutral">${escapeHtml(it.chap)}</span>
+        </label>
+      `;
+    }).join('');
+  }
+
+  const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+  const bar = document.getElementById('plan-progress-bar');
+  if (bar) bar.style.width = pct + '%';
+  const kpiPct = document.getElementById('kpi-plan-pct');
+  if (kpiPct) kpiPct.textContent = pct + ' %';
+  const kpiSub = document.getElementById('kpi-plan-sub');
+  if (kpiSub) kpiSub.textContent = `${doneCount} von ${items.length} Einheiten erledigt`;
+
+  let fitCount = 0;
+  const statusMap = {
+    'offen': { cls: 'tag-neutral', label: 'Offen' },
+    'gelernt': { cls: 'tag', label: 'Gelernt' },
+    'geübt': { cls: 'tag-warn', label: 'Geübt' },
+    'klausurfit': { cls: 'tag-ok', label: 'Klausurfit' }
+  };
+  const chapList = document.getElementById('chapter-status-list');
+  if (chapList) {
+    chapList.innerHTML = CHAPTERS_META.map(c => {
+      const st = appState.chapterStatus[c.id] || 'offen';
+      if (st === 'klausurfit') fitCount++;
+      const meta = statusMap[st] || statusMap.offen;
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); padding:6px 0; border-bottom:var(--rule);">
+          <div>
+            <strong>${escapeHtml(c.short)}</strong>
+            <div class="kpi-help">${escapeHtml(c.title)}</div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="cycleChapterStatus('${c.id}')" title="Status weiterschalten">
+            <span class="tag ${meta.cls}">${meta.label}</span>
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+  const kpiFit = document.getElementById('kpi-chap-fit');
+  if (kpiFit) kpiFit.textContent = `${fitCount} / 6`;
+
+  const okCards = Object.values(appState.flashRatings || {}).filter(v => v === 'sicher').length;
+  const kpiCards = document.getElementById('kpi-cards-ok');
+  if (kpiCards) kpiCards.textContent = `${okCards} / ${FLASHCARDS.length}`;
+
+  const kpiExam = document.getElementById('kpi-exam-score');
+  const kpiExamSub = document.getElementById('kpi-exam-sub');
+  if (appState.lastExam && kpiExam && kpiExamSub) {
+    kpiExam.textContent = `${appState.lastExam.score} / ${appState.lastExam.total}`;
+    kpiExamSub.textContent = `${Math.round((appState.lastExam.score / appState.lastExam.total) * 100)} % · ${appState.lastExam.date}`;
+  }
+}
+
+let selectedNotationId = 'n1';
+function selectNotationRow(id) {
+  selectedNotationId = id;
+  renderConcepts();
+}
+
+function selectConceptChap(id) {
+  activeConceptChap = id;
+  renderConcepts();
+}
+
+function renderConcepts() {
+  const tabs = document.getElementById('concept-tabs');
+  if (tabs) {
+    tabs.innerHTML = CHAPTERS_META.map(c => `
+      <button type="button" class="chapter-pill ${activeConceptChap === c.id ? 'is-active' : ''}" onclick="selectConceptChap('${c.id}')">
+        ${escapeHtml(c.short)}: ${escapeHtml(c.title)}
+      </button>
+    `).join('');
+  }
+  const data = CONCEPTS[activeConceptChap];
+  const body = document.getElementById('concept-body');
+  if (!body || !data) return;
+
+  const blocksHtml = data.blocks.map(b => {
+    let extra = '';
+    if (b.interactiveNotationTable) {
+      const sel = NOTATION_MATRIX.find(n => n.id === selectedNotationId) || NOTATION_MATRIX[0];
+      extra = `
+        <table class="data-table">
+          <thead><tr><th>Beziehungstyp</th><th>Chen</th><th>Krähenfuß</th><th>UML</th><th>Prüfen</th></tr></thead>
+          <tbody>
+            ${NOTATION_MATRIX.map(n => `
+              <tr style="${n.id === sel.id ? 'background:var(--primary-container); color:var(--on-primary-container);' : ''}">
+                <td><strong>${escapeHtml(n.name)}</strong></td>
+                <td class="mono">${escapeHtml(n.chen)}</td>
+                <td class="mono">${escapeHtml(n.crow)}</td>
+                <td class="mono">${escapeHtml(n.uml)}</td>
+                <td><button type="button" class="btn btn-ghost btn-sm" onclick="selectNotationRow('${n.id}')">Lesart</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:var(--space-sm);">
+          <span class="callout-title">Exakte Vorlesungs-Lesrichtung (${escapeHtml(sel.uml)})</span>
+          <div>${escapeHtml(sel.read)}</div>
+        </div>
+      `;
+    }
+    if (b.schemas) {
+      extra += `<div class="schema-wrap" style="margin-top:var(--space-sm);">${b.schemas.map(renderRelationTable).join('')}</div>`;
+    }
+    if (b.code) {
+      extra += `<pre class="code-block" style="margin-top:var(--space-sm);">${escapeHtml(b.code)}</pre>`;
+    }
+    if (b.trap) {
+      extra += `<div class="callout callout-trap" style="margin-top:var(--space-sm);"><span class="callout-title">Achtung Klausurfalle!</span><div>${b.trap}</div></div>`;
+    }
+    return `
+      <div class="layer" style="display:grid; gap:var(--space-sm);">
+        <h3 style="margin:0; font-size:var(--subhead-size); font-weight:600;">${b.heading}</h3>
+        <div>${b.body}</div>
+        ${extra}
+      </div>
+    `;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="callout">
+      <span class="callout-title">${escapeHtml(data.title)}</span>
+      <div>${escapeHtml(data.summary)}</div>
+    </div>
+    ${blocksHtml}
+  `;
+}
+
+function buildErSvg(s) {
+  if (s.rec) {
+    return `
+      <svg class="svg-diagram" viewBox="0 0 640 160" aria-hidden="true">
+        <rect x="40" y="45" width="170" height="64" class="svg-shape"/>
+        <text x="125" y="74" text-anchor="middle" font-weight="600" font-size="14">${escapeHtml(s.left)}</text>
+        <text x="125" y="94" text-anchor="middle" class="svg-mono" font-size="12" text-decoration="underline">${escapeHtml(s.lKey)}</text>
+        <path d="M 210 60 L 350 60 L 350 95 L 210 95" class="svg-line"/>
+        <polygon points="350,48 415,78 350,108 285,78" class="svg-shape"/>
+        <text x="350" y="82" text-anchor="middle" font-size="12" font-weight="600">leitet</text>
+        <text x="245" y="52" class="svg-mono" font-size="12">${escapeHtml(s.lMult)} (Vorgesetzter)</text>
+        <text x="245" y="114" class="svg-mono" font-size="12">${escapeHtml(s.rMult)} (Untergebener)</text>
+      </svg>
+    `;
+  }
+  return `
+    <svg class="svg-diagram" viewBox="0 0 640 150" aria-hidden="true">
+      <rect x="24" y="42" width="160" height="66" class="svg-shape"/>
+      <text x="104" y="72" text-anchor="middle" font-weight="600" font-size="13">${escapeHtml(s.left)}</text>
+      <text x="104" y="92" text-anchor="middle" class="svg-mono" font-size="12" text-decoration="underline">${escapeHtml(s.lKey)}</text>
+      <line x1="184" y1="75" x2="255" y2="75" class="svg-line"/>
+      <text x="208" y="65" class="svg-mono" font-size="12" font-weight="600">${escapeHtml(s.lMult)}</text>
+      <polygon points="320,38 385,75 320,112 255,75" class="svg-shape"/>
+      ${s.weak ? `<polygon points="320,44 376,75 320,106 264,75" class="svg-weak"/>` : ''}
+      <text x="320" y="79" text-anchor="middle" font-size="12" font-weight="600">${escapeHtml(s.rel)}</text>
+      <line x1="385" y1="75" x2="456" y2="75" class="svg-line"/>
+      <text x="405" y="65" class="svg-mono" font-size="12" font-weight="600">${escapeHtml(s.rMult)}</text>
+      <rect x="456" y="42" width="160" height="66" class="svg-shape"/>
+      ${s.weak ? `<rect x="461" y="47" width="150" height="56" class="svg-weak"/>` : ''}
+      <text x="536" y="72" text-anchor="middle" font-weight="600" font-size="13">${escapeHtml(s.right)}</text>
+      <text x="536" y="92" text-anchor="middle" class="svg-mono" font-size="12" stroke-dasharray="${s.weak ? '4,2' : 'none'}" text-decoration="underline">${escapeHtml(s.rKey)}</text>
+    </svg>
+  `;
+}
+
+function setTrainerMode(mode) {
+  activeTrainerMode = mode;
+  ['trans', 'nf', 'not'].forEach(m => {
+    const b = document.getElementById('tr-tab-' + m);
+    if (b) b.classList.toggle('is-selected', m === mode);
+  });
+  renderTrainer();
+}
+
+function selectTransIdx(idx) {
+  activeTransIdx = idx;
+  renderTrainer();
+}
+
+function checkTransformation() {
+  const sc = TRANS_SCENARIOS[activeTransIdx];
+  const out = document.getElementById('trans-feedback');
+  if (!sc || !out) return;
+  const vNew = document.getElementById('tr-new')?.value;
+  const vFk = document.getElementById('tr-fk')?.value;
+  const vNn = document.getElementById('tr-nn')?.value;
+  const vUk = document.getElementById('tr-uk')?.value;
+  const vPk = document.getElementById('tr-pk')?.value;
+  const checks = [
+    { label: 'Neue Tabelle?', ok: vNew === sc.correct.newTable, exp: sc.correct.newTable },
+    { label: 'Lage des FK?', ok: vFk === sc.correct.fkSide, exp: sc.correct.fkSide },
+    { label: 'nn nötig?', ok: vNn === sc.correct.nn, exp: sc.correct.nn },
+    { label: 'UK nötig?', ok: vUk === sc.correct.uk, exp: sc.correct.uk },
+    { label: 'PK-Typ?', ok: vPk === sc.correct.pk, exp: sc.correct.pk }
+  ];
+  const allOk = checks.every(c => c.ok);
+  out.innerHTML = `
+    <div class="callout ${allOk ? 'callout-ok' : 'callout-trap'}">
+      <span class="callout-title">${allOk ? 'Vollständig richtig transformiert!' : 'Noch Abweichungen — prüfe die Schritte'}</span>
+      <div class="row-actions">${checks.map(c => `<span class="tag ${c.ok ? 'tag-ok' : 'tag-err'}">${escapeHtml(c.label)} ${c.ok ? '✓' : '✗ (' + escapeHtml(c.exp) + ')'}</span>`).join('')}</div>
+      <div>${escapeHtml(sc.explain)}</div>
+    </div>
+    <div class="schema-wrap" style="margin-top:var(--space-md);">${sc.resultSchemas.map(renderRelationTable).join('')}</div>
+  `;
+}
+
+function selectNfIdx(idx) {
+  activeNfIdx = idx;
+  renderTrainer();
+}
+
+function checkNfExercise() {
+  const ex = NF_EXERCISES[activeNfIdx];
+  const out = document.getElementById('nf-feedback');
+  if (!ex || !out) return;
+  const vSk = document.getElementById('nf-sk')?.value;
+  const vNf = document.getElementById('nf-level')?.value;
+  const vDec = document.getElementById('nf-decomp')?.value;
+  const okSk = vSk === ex.correctSk;
+  const okNf = vNf === ex.correctNf;
+  const okDec = vDec === ex.correctDecomp;
+  out.innerHTML = `
+    <div class="callout ${okSk && okNf && okDec ? 'callout-ok' : 'callout-trap'}">
+      <span class="callout-title">${okSk && okNf && okDec ? 'Alles korrekt bestimmt!' : 'Schrittweise Auflösung'}</span>
+      <div class="row-actions">
+        <span class="tag ${okSk ? 'tag-ok' : 'tag-err'}">SK: ${okSk ? '✓' : '✗ ' + escapeHtml(ex.correctSk)}</span>
+        <span class="tag ${okNf ? 'tag-ok' : 'tag-err'}">Normalform: ${okNf ? '✓' : '✗ ' + escapeHtml(ex.correctNf)}</span>
+        <span class="tag ${okDec ? 'tag-ok' : 'tag-err'}">3NF-Zerlegung: ${okDec ? '✓' : '✗'}</span>
+      </div>
+      <div class="mono" style="margin-top:var(--space-xs);">${escapeHtml(ex.sattrText)}</div>
+      <div><strong>Korrekte 3NF:</strong> <span class="mono">${escapeHtml(ex.correctDecomp)}</span></div>
+      <div>${escapeHtml(ex.explain)}</div>
+    </div>
+  `;
+}
+
+function selectNotAnswer(idx) {
+  const q = NOTATION_MATRIX[activeNotIdx];
+  const out = document.getElementById('not-feedback');
+  if (!q || !out) return;
+  const chosen = NOTATION_MATRIX[idx];
+  const ok = chosen.id === q.id;
+  out.innerHTML = `
+    <div class="callout ${ok ? 'callout-ok' : 'callout-trap'}">
+      <span class="callout-title">${ok ? 'Richtig übersetzt!' : 'Nicht ganz — schau auf die Lesrichtung'}</span>
+      <div><strong>Gesucht:</strong> <span class="mono">${escapeHtml(q.uml)}</span> (Krähenfuß: <span class="mono">${escapeHtml(q.crow)}</span>, Chen: <span class="mono">${escapeHtml(q.chen)}</span>)</div>
+      <div><strong>Lesrichtung:</strong> ${escapeHtml(q.read)}</div>
+    </div>
+  `;
+}
+
+function nextNotQuestion() {
+  activeNotIdx = (activeNotIdx + 1) % NOTATION_MATRIX.length;
+  renderTrainer();
+}
+
+function renderTrainer() {
+  const pTrans = document.getElementById('tr-panel-trans');
+  const pNf = document.getElementById('tr-panel-nf');
+  const pNot = document.getElementById('tr-panel-not');
+  if (pTrans) pTrans.style.display = activeTrainerMode === 'trans' ? 'grid' : 'none';
+  if (pNf) pNf.style.display = activeTrainerMode === 'nf' ? 'grid' : 'none';
+  if (pNot) pNot.style.display = activeTrainerMode === 'not' ? 'grid' : 'none';
+
+  if (activeTrainerMode === 'trans') {
+    const sc = TRANS_SCENARIOS[activeTransIdx];
+    const fkChoices = [
+      { v: sc.svg.left, l: sc.svg.left },
+      { v: sc.svg.right, l: sc.svg.right },
+      { v: 'beide_in_rel', l: 'Beide FKs in neuer Beziehungsrelation' },
+      { v: 'verschmolzen', l: 'Keine FKs nötig (verschmolzen)' }
+    ];
+    const tabsEl = document.getElementById('trans-scen-tabs');
+    if (tabsEl) {
+      tabsEl.innerHTML = TRANS_SCENARIOS.map((s, i) => `<button type="button" class="chapter-pill ${i === activeTransIdx ? 'is-active' : ''}" onclick="selectTransIdx(${i})">Szenario ${i + 1}</button>`).join('');
+    }
+    const tTitle = document.getElementById('trans-title');
+    if (tTitle) tTitle.textContent = sc.title;
+    const tDesc = document.getElementById('trans-desc');
+    if (tDesc) tDesc.textContent = sc.desc;
+    const tSvg = document.getElementById('trans-svg-host');
+    if (tSvg) tSvg.innerHTML = buildErSvg(sc.svg);
+    const fkSel = document.getElementById('tr-fk');
+    if (fkSel) {
+      fkSel.innerHTML = fkChoices.map(c => `<option value="${escapeHtml(c.v)}">${escapeHtml(c.l)}</option>`).join('');
+    }
+    const fb = document.getElementById('trans-feedback');
+    if (fb) fb.innerHTML = '';
+  } else if (activeTrainerMode === 'nf') {
+    const ex = NF_EXERCISES[activeNfIdx];
+    const nfTabs = document.getElementById('nf-scen-tabs');
+    if (nfTabs) {
+      nfTabs.innerHTML = NF_EXERCISES.map((e, i) => `<button type="button" class="chapter-pill ${i === activeNfIdx ? 'is-active' : ''}" onclick="selectNfIdx(${i})">Aufgabe ${i + 1}</button>`).join('');
+    }
+    const nfTitle = document.getElementById('nf-title');
+    if (nfTitle) nfTitle.textContent = ex.title;
+    const nfGiven = document.getElementById('nf-given');
+    if (nfGiven) nfGiven.textContent = ex.given;
+    const skSel = document.getElementById('nf-sk');
+    if (skSel) skSel.innerHTML = ex.skOptions.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+    const lvSel = document.getElementById('nf-level');
+    if (lvSel) lvSel.innerHTML = ex.nfOptions.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+    const dcSel = document.getElementById('nf-decomp');
+    if (dcSel) dcSel.innerHTML = ex.decompOptions.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+    const fb = document.getElementById('nf-feedback');
+    if (fb) fb.innerHTML = '';
+  } else {
+    const q = NOTATION_MATRIX[activeNotIdx];
+    const cnt = document.getElementById('not-counter');
+    if (cnt) cnt.textContent = `Notations-Übersetzer (${activeNotIdx + 1} / ${NOTATION_MATRIX.length})`;
+    const rd = document.getElementById('not-read-text');
+    if (rd) rd.textContent = q.read;
+    const opts = document.getElementById('not-options-host');
+    if (opts) {
+      opts.innerHTML = NOTATION_MATRIX.map((opt, idx) => `
+        <button type="button" class="btn btn-ghost" onclick="selectNotAnswer(${idx})">
+          <span><strong>UML:</strong> <span class="mono">${escapeHtml(opt.uml)}</span> · <strong>Krähenfuß:</strong> <span class="mono">${escapeHtml(opt.crow)}</span> · <strong>Chen:</strong> <span class="mono">${escapeHtml(opt.chen)}</span></span>
+        </button>
+      `).join('');
+    }
+    const fb = document.getElementById('not-feedback');
+    if (fb) fb.innerHTML = '';
+  }
+}
+
+function toggleCaseHint(id, num) {
+  const el = document.getElementById(`case-${id}-h${num}`);
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function renderCases() {
+  const chap = document.getElementById('case-filter-chap')?.value || 'all';
+  const q = (document.getElementById('case-search')?.value || '').trim().toLowerCase();
+  const grid = document.getElementById('cases-grid');
+  if (!grid) return;
+
+  const filtered = CASE_STUDIES.filter(c => {
+    const matchChap = chap === 'all' || c.chap === chap;
+    const matchQ = !q || (c.name + ' ' + c.task + ' ' + c.solution).toLowerCase().includes(q);
+    return matchChap && matchQ;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="layer">Keine Fallstudie entspricht dem Filter. Bitte Filter zurücksetzen.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(c => `
+    <article class="layer" style="display:grid; gap:var(--space-sm); align-content:start;">
+      <div style="display:flex; justify-content:space-between; gap:var(--space-xs); align-items:center;">
+        <span class="tag">Kap. ${escapeHtml(c.chap)}</span>
+        <span class="label">${escapeHtml(c.source)}</span>
+      </div>
+      <h3 style="margin:0; font-size:var(--subhead-size); font-weight:600;">${escapeHtml(c.name)}</h3>
+      <p style="margin:0; font-size:0.9375rem;">${escapeHtml(c.task)}</p>
+      <div class="row-actions">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleCaseHint('${c.id}', 1)">Hinweis 1</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleCaseHint('${c.id}', 2)">Hinweis 2</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCaseHint('${c.id}', 3)">Musterlösung</button>
+      </div>
+      <div id="case-${c.id}-h1" class="callout callout-warn" style="display:none;"><span class="callout-title">Hinweis 1</span><div>${escapeHtml(c.hint1)}</div></div>
+      <div id="case-${c.id}-h2" class="callout callout-warn" style="display:none;"><span class="callout-title">Hinweis 2</span><div>${escapeHtml(c.hint2)}</div></div>
+      <div id="case-${c.id}-h3" class="callout callout-ok" style="display:none;"><span class="callout-title">Musterlösung &amp; Dozenten-Notizen</span><div>${c.solution}</div></div>
+    </article>
+  `).join('');
+}
+
+function setExamSubMode(mode) {
+  activeExamSubMode = mode;
+  ['cards', 'sim'].forEach(m => {
+    const b = document.getElementById('ex-tab-' + m);
+    if (b) b.classList.toggle('is-selected', m === mode);
+  });
+  renderExamStage();
+}
+
+function getFilteredCards() {
+  return FLASHCARDS.filter(f =>
+    (cardFilterChap === 'all' || f.chap === cardFilterChap) &&
+    (cardFilterDiff === 'all' || f.diff === cardFilterDiff)
+  );
+}
+
+function updateCardFilters() {
+  cardFilterChap = document.getElementById('fc-chap')?.value || 'all';
+  cardFilterDiff = document.getElementById('fc-diff')?.value || 'all';
+  currentCardIdx = 0;
+  cardRevealed = false;
+  renderExamStage();
+}
+
+function revealCard() {
+  cardRevealed = !cardRevealed;
+  renderExamStage();
+}
+
+function rateCard(rating) {
+  const list = getFilteredCards();
+  const card = list[currentCardIdx];
+  if (!card) return;
+  appState.flashRatings[card.id] = rating;
+  saveState();
+  currentCardIdx = (currentCardIdx + 1) % list.length;
+  cardRevealed = false;
+  renderDashboard();
+  renderExamStage();
+}
+
+function jumpCard(delta) {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  currentCardIdx = (currentCardIdx + delta + list.length) % list.length;
+  cardRevealed = false;
+  renderExamStage();
+}
+
+function startExamSim() {
+  examRunning = true;
+  examSubmitted = false;
+  examAnswers = {};
+  examTimerSec = 1800;
+  const chk = document.getElementById('sim-timer-chk');
+  examTimerEnabled = chk ? chk.checked : true;
+  if (examIntervalId) clearInterval(examIntervalId);
+  if (examTimerEnabled) {
+    examIntervalId = setInterval(() => {
+      if (!examRunning || examSubmitted) return;
+      examTimerSec = Math.max(0, examTimerSec - 1);
+      const tEl = document.getElementById('sim-timer-val');
+      if (tEl) {
+        const m = String(Math.floor(examTimerSec / 60)).padStart(2, '0');
+        const s = String(examTimerSec % 60).padStart(2, '0');
+        tEl.textContent = `${m}:${s}`;
+      }
+      if (examTimerSec === 0) submitExamSim();
+    }, 1000);
+  }
+  renderExamStage();
+}
+
+function pickExamOption(qId, optIdx) {
+  if (examSubmitted) return;
+  examAnswers[qId] = optIdx;
+  renderExamStage();
+}
+
+function submitExamSim() {
+  examSubmitted = true;
+  if (examIntervalId) { clearInterval(examIntervalId); examIntervalId = null; }
+  let score = 0;
+  EXAM_QUESTIONS.forEach(q => {
+    if (examAnswers[q.id] === q.correct) score++;
+  });
+  appState.lastExam = {
+    score,
+    total: EXAM_QUESTIONS.length,
+    date: new Date().toLocaleDateString('de-DE')
+  };
+  saveState();
+  renderDashboard();
+  renderExamStage();
+}
+
+function renderExamStage() {
+  const pCards = document.getElementById('ex-panel-cards');
+  const pSim = document.getElementById('ex-panel-sim');
+  if (pCards) pCards.style.display = activeExamSubMode === 'cards' ? 'grid' : 'none';
+  if (pSim) pSim.style.display = activeExamSubMode === 'sim' ? 'grid' : 'none';
+
+  if (activeExamSubMode === 'cards') {
+    const host = document.getElementById('fc-stage-host');
+    if (!host) return;
+    const list = getFilteredCards();
+    if (currentCardIdx >= list.length) currentCardIdx = 0;
+    const card = list[currentCardIdx];
+    const ratingLabels = { sicher: 'Sicher', unsicher: 'Unsicher', nochmal: 'Nochmal' };
+    host.innerHTML = card ? `
+      <div class="flashcard-stage">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div class="row-actions">
+            <span class="tag">Kap. ${escapeHtml(card.chap)}</span>
+            <span class="tag tag-neutral">${escapeHtml(card.diff)}</span>
+            ${appState.flashRatings[card.id] ? `<span class="tag tag-ok">Status: ${escapeHtml(ratingLabels[appState.flashRatings[card.id]])}</span>` : ''}
+          </div>
+          <span class="label">Karte ${currentCardIdx + 1} von ${list.length}</span>
+        </div>
+        <h3 style="margin:var(--space-sm) 0; font-size:var(--headline-size); font-weight:400;">${escapeHtml(card.q)}</h3>
+        ${cardRevealed ? `<div class="flashcard-answer"><strong>Musterantwort:</strong><p style="margin:var(--space-xs) 0 0;">${escapeHtml(card.a)}</p></div>` : ''}
+        <div class="row-actions" style="justify-content:space-between;">
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary" onclick="revealCard()">${cardRevealed ? 'Antwort verbergen' : 'Antwort aufdecken'}</button>
+            <button type="button" class="btn btn-ghost" onclick="jumpCard(-1)">Zurück</button>
+            <button type="button" class="btn btn-ghost" onclick="jumpCard(1)">Weiter</button>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="rateCard('sicher')">Sicher</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="rateCard('unsicher')">Unsicher</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="rateCard('nochmal')">Nochmal</button>
+          </div>
+        </div>
+      </div>
+    ` : `<div class="layer">Keine Karten für diesen Filter vorhanden.</div>`;
+  } else {
+    const intro = document.getElementById('sim-intro');
+    const active = document.getElementById('sim-active');
+    if (intro) intro.style.display = examRunning ? 'none' : 'grid';
+    if (active) active.style.display = examRunning ? 'grid' : 'none';
+    if (!examRunning) return;
+
+    const ansLbl = document.getElementById('sim-answered-lbl');
+    if (ansLbl) ansLbl.textContent = `Beantwortet: ${Object.keys(examAnswers).length} / ${EXAM_QUESTIONS.length}`;
+
+    const tBadge = document.getElementById('sim-timer-badge');
+    if (tBadge) tBadge.style.display = examTimerEnabled ? 'inline-flex' : 'none';
+    const tVal = document.getElementById('sim-timer-val');
+    if (tVal) {
+      const m = String(Math.floor(examTimerSec / 60)).padStart(2, '0');
+      const s = String(examTimerSec % 60).padStart(2, '0');
+      tVal.textContent = `${m}:${s}`;
+    }
+    const subBtn = document.getElementById('sim-submit-btn');
+    if (subBtn) subBtn.style.display = examSubmitted ? 'none' : 'inline-flex';
+
+    const sumHost = document.getElementById('sim-summary-host');
+    if (sumHost) {
+      if (examSubmitted) {
+        const chapScores = {};
+        CHAPTERS_META.forEach(c => { chapScores[c.id] = { ok: 0, tot: 0, label: c.short }; });
+        let totalOk = 0;
+        EXAM_QUESTIONS.forEach(q => {
+          chapScores[q.chap].tot++;
+          if (examAnswers[q.id] === q.correct) { chapScores[q.chap].ok++; totalOk++; }
+        });
+        const weak = Object.values(chapScores).filter(v => v.tot > 0 && v.ok < v.tot).map(v => v.label);
+        sumHost.innerHTML = `
+          <div class="layer" style="display:grid; gap:var(--space-md); border-left:3px solid var(--primary);">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+              <h3 style="margin:0; font-size:var(--headline-size); font-weight:600;">Ergebnis: ${totalOk} / ${EXAM_QUESTIONS.length} Punkten (${Math.round((totalOk / EXAM_QUESTIONS.length) * 100)} %)</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="startExamSim()">Neue Runde starten</button>
+            </div>
+            <div>
+              ${Object.values(chapScores).map(v => {
+                const p = v.tot ? Math.round((v.ok / v.tot) * 100) : 0;
+                return `
+                  <div class="bar-chart-row">
+                    <span class="label">${escapeHtml(v.label)}</span>
+                    <div class="progress-track"><div class="progress-fill" style="width:${p}%;"></div></div>
+                    <span class="mono" style="text-align:right;">${v.ok}/${v.tot}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="callout ${weak.length ? 'callout-warn' : 'callout-ok'}">
+              <span class="callout-title">Empfehlung vor der Klausur</span>
+              <div>${weak.length ? `Gezielt wiederholen: <strong>${escapeHtml(weak.join(', '))}</strong> (Konzepte &amp; zugehörige Trainer-Aufgaben nochmals durcharbeiten).` : `Alle getesteten Kapitel sitzen! Fokus bis zur Klausur nur noch auf Tempo mit Fallstudien.`}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        sumHost.innerHTML = '';
+      }
+    }
+
+    const qHost = document.getElementById('sim-questions-host');
+    if (qHost) {
+      qHost.innerHTML = EXAM_QUESTIONS.map((q, idx) => {
+        const picked = examAnswers[q.id];
+        const isOk = picked === q.correct;
+        return `
+          <div class="layer" style="display:grid; gap:var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="label">Aufgabe ${idx + 1} · Kap. ${escapeHtml(q.chap)}</span>
+              ${examSubmitted ? `<span class="tag ${isOk ? 'tag-ok' : 'tag-err'}">${isOk ? 'Richtig (+1)' : 'Falsch (0)'}</span>` : ''}
+            </div>
+            <div style="font-weight:500;">${escapeHtml(q.prompt)}</div>
+            <div style="display:grid; gap:var(--space-xs);">
+              ${q.options.map((opt, oi) => {
+                let cls = 'btn btn-ghost';
+                if (picked === oi) cls += ' is-selected';
+                if (examSubmitted && oi === q.correct) cls = 'btn btn-primary';
+                return `<button type="button" class="${cls}" onclick="pickExamOption('${q.id}', ${oi})">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${examSubmitted ? `<div class="callout ${isOk ? 'callout-ok' : 'callout-trap'}"><div>${escapeHtml(q.explain)}</div></div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+  }
+}
+
+function renderAll() {
+  applyTheme(appState.theme);
+  renderDashboard();
+  renderConcepts();
+  renderTrainer();
+  renderCases();
+  renderExamStage();
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = {
+          ...JSON.parse(JSON.stringify(APP_STATE_DEFAULT)),
+          ...saved,
+          checkedTasks: saved.checkedTasks || {},
+          chapterStatus: { ...APP_STATE_DEFAULT.chapterStatus, ...(saved.chapterStatus || {}) },
+          flashRatings: saved.flashRatings || {}
+        };
+      }
+    }
+  } catch (e) {}
+  renderAll();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+<script src="autosave.js"></script></body>
+</html>

@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>BWL Lern-Dashboard — Einführung in die Betriebswirtschaftslehre</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #198038;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --warning-border: #f1c21b;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --callout-bar-info: 3px solid var(--primary);
+      --callout-bar-warn: 3px solid var(--warning-border);
+      --callout-bar-ok: 3px solid var(--tertiary);
+      --callout-bar-err: 3px solid var(--error);
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #161616;
+      --surface-container-low: #262626;
+      --surface-container: #262626;
+      --surface-container-high: #393939;
+
+      --on-surface: #f4f4f4;
+      --on-surface-variant: #c6c6c6;
+
+      --outline: #6f6f6f;
+      --outline-variant: #393939;
+
+      --primary: #78a9ff;
+      --primary-hover: #a6c8ff;
+      --on-primary: #161616;
+      --primary-container: #002d9c;
+      --on-primary-container: #d0e2ff;
+      --secondary: #a8a8a8;
+      --tertiary: #42be65;
+      --tertiary-container: #0e3a1d;
+      --error: #ff8389;
+      --error-container: #4a151b;
+      --on-error: #161616;
+
+      --positive: #42be65;
+      --warning: #f1c21b;
+      --warning-container: #332700;
+      --warning-border: #f1c21b;
+      --focus: #78a9ff;
+
+      --data-1: #78a9ff;
+      --data-2: #be95ff;
+      --data-3: #08bdba;
+      --data-4: #ff7eb6;
+      --data-context: #6f6f6f;
+
+      --shadow-1: 0 2px 8px rgb(0 0 0 / 0.45);
+      --shadow-2: 0 6px 16px rgb(0 0 0 / 0.55);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .site-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .headline-display {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+    }
+    .headline-display strong {
+      font-weight: 600;
+    }
+
+    .header-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .progress-pill {
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--indicator);
+    }
+    .progress-pill-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .progress-pill-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 500;
+      font-size: var(--body-size);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding-right: var(--space-xl);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-ghost {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Primary Tab Navigation */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 400;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-tab[aria-selected="true"] {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .nav-tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container-high);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .section-title strong { font-weight: 600; }
+
+    /* Views */
+    .view-panel {
+      display: none;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .view-panel.is-active {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bezugsrahmen Map (Overview) */
+    .map-architecture {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .arch-tier {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .arch-tier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+    .arch-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .theme-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .theme-card.is-done {
+      border-left: var(--callout-bar-ok);
+    }
+    .theme-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .theme-card-title {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.3;
+    }
+    .theme-card-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+    .theme-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .theme-badge.done {
+      background-color: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    .lesson-checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .lesson-check-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
+      min-height: 44px;
+    }
+    .lesson-check-item label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      flex: 1;
+      font-size: 0.9rem;
+    }
+    .lesson-check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .lesson-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .theme-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+
+    .flow-connector {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .note-strip {
+      background-color: var(--surface-container);
+      border-left: var(--callout-bar-info);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+    }
+
+    /* Modules Layout */
+    .modules-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .side-nav {
+      background-color: var(--surface-container);
+      display: grid;
+    }
+    .side-nav-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: var(--rule);
+      border-left: 3px solid transparent;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 0.15rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .side-nav-btn:last-child { border-bottom: none; }
+    .side-nav-btn:hover { background-color: var(--surface-container-high); }
+    .side-nav-btn.is-active {
+      background-color: var(--background);
+      border-left: 3px solid var(--primary);
+      font-weight: 600;
+    }
+    .side-nav-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .module-content {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .module-hero {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      border-bottom: var(--indicator);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .module-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .lesson-block {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lesson-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .lesson-block-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+
+    .concept-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .concept-list li {
+      max-width: 72ch;
+    }
+
+    .formula-box {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .callout {
+      background-color: var(--background);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .callout-warn {
+      border-left: var(--callout-bar-warn);
+      background-color: var(--warning-container);
+    }
+    .callout-example {
+      border-left: var(--callout-bar-info);
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .callout-warn .callout-title { color: var(--warning); }
+    .callout-example .callout-title { color: var(--primary); }
+
+    /* Interactive Model Box inside Module */
+    .model-widget {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      background-color: var(--surface-container-high);
+      padding: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .data-table td {
+      padding: var(--space-sm);
+      border-top: var(--rule);
+      vertical-align: top;
+    }
+    .data-table tbody tr:nth-child(even) {
+      background-color: var(--surface-container);
+    }
+
+    .cycle-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .cycle-step {
+      background-color: var(--surface-container);
+      padding: var(--space-sm);
+      border-top: 2px solid var(--primary);
+      font-size: 0.85rem;
+    }
+    .cycle-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: block;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select {
+      height: 44px;
+      background-color: var(--surface-container);
+      border: none;
+      border-bottom: var(--field-rule);
+      color: var(--on-surface);
+      padding: 0 var(--space-md);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Glossary */
+    .glossary-controls {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .glossary-search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background-color: var(--surface-container-high);
+    }
+    .filter-chip.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-card {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      border-top: var(--rule);
+    }
+    .glossary-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .glossary-term {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+    .glossary-abbr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--rounded-full);
+      margin-left: var(--space-xs);
+    }
+    .glossary-source-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      cursor: pointer;
+      text-transform: uppercase;
+      min-height: 28px;
+    }
+    .glossary-source-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Quiz */
+    .quiz-toolbar {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-question {
+      font-size: var(--headline-size);
+      font-weight: 400;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .quiz-option.is-selected {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .quiz-option.is-correct {
+      border-left: var(--callout-bar-ok);
+      background-color: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      border-left: var(--callout-bar-err);
+      background-color: var(--error-container);
+      color: var(--on-surface);
+    }
+    .quiz-option-marker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      background-color: var(--background);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.ok { border-left: var(--callout-bar-ok); }
+    .quiz-feedback.err { border-left: var(--callout-bar-err); }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .quiz-summary {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .summary-row {
+      background-color: var(--background);
+      padding: var(--space-md);
+      border-top: var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .status-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded-full);
+      text-transform: uppercase;
+    }
+    .status-tag.ok {
+      background-color: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .status-tag.repeat {
+      background-color: var(--warning-container);
+      color: var(--on-surface);
+    }
+
+    .site-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 860px) {
+      .modules-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .side-nav {
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+      }
+      .site-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-actions {
+        justify-content: flex-start;
+      }
+      .glossary-search-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Studienfach-Dashboard · OER-Skriptreihe ebwl-oer.nrw (Lektionen I–XVIII)</p>
+        <h1 class="headline-display">Einführung in die <strong>Betriebswirtschaftslehre</strong></h1>
+        <p class="header-sub">Strukturierte Lernlandkarte, kompakte Module mit Stolpersteinen, durchsuchbares Glossar und Active-Recall-Selbsttest auf Basis aller bereitgestellten Lehreinheiten.</p>
+      </div>
+      <div class="header-actions">
+        <div class="progress-pill" aria-live="polite">
+          <span class="progress-pill-label">Fortschritt</span>
+          <span class="progress-pill-val" id="header-progress-text">0 / 16 Lektionen</span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Farbschema wechseln">
+          <span id="theme-toggle-icon" aria-hidden="true"></span>
+          <span id="theme-toggle-label">Dark Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Dashboard-Bereiche">
+      <button type="button" class="nav-tab" role="tab" id="tab-map" aria-selected="true" onclick="switchTab('map')">
+        <span class="nav-tab-num">01</span> Themen-Landkarte
+      </button>
+      <button type="button" class="nav-tab" role="tab" id="tab-modules" aria-selected="false" onclick="switchTab('modules')">
+        <span class="nav-tab-num">02</span> Kompakte Lernmodule
+      </button>
+      <button type="button" class="nav-tab" role="tab" id="tab-glossary" aria-selected="false" onclick="switchTab('glossary')">
+        <span class="nav-tab-num">03</span> Glossar
+      </button>
+      <button type="button" class="nav-tab" role="tab" id="tab-quiz" aria-selected="false" onclick="switchTab('quiz')">
+        <span class="nav-tab-num">04</span> Active-Recall-Selbsttest
+      </button>
+    </nav>
+
+    <main>
+      <!-- VIEW 1: THEMEN-LANDKARTE -->
+      <section id="view-map" class="view-panel is-active" aria-labelledby="tab-map">
+        <div class="kpi-grid">
+          <div class="kpi-tile key-tile">
+            <span class="mono-label">Bearbeitete Lektionen</span>
+            <span class="kpi-value" id="kpi-lessons-val">0 / 16</span>
+            <span class="kpi-sub" id="kpi-lessons-pct">0 % abgeschlossen</span>
+            <div class="progress-track"><div class="progress-fill" id="kpi-lessons-bar" style="width: 0%;"></div></div>
+          </div>
+          <div class="kpi-tile">
+            <span class="mono-label">Hauptthemen (Bezugsrahmen)</span>
+            <span class="kpi-value" id="kpi-themes-val">0 / 6</span>
+            <span class="kpi-sub">Vollständig abgehakt</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="mono-label">Glossarbegriffe</span>
+            <span class="kpi-value" id="kpi-glossary-val">47</span>
+            <span class="kpi-sub">Begriffe &amp; Abkürzungen</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="mono-label">Selbsttest-Stand</span>
+            <span class="kpi-value" id="kpi-quiz-val">—</span>
+            <span class="kpi-sub" id="kpi-quiz-sub">Noch kein Test abgeschlossen</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <div>
+              <span class="mono-label">BWL-Bezugsrahmen nach Abbildung 1</span>
+              <h2 class="section-title">Logischer Aufbau &amp; <strong>Lernfortschritt</strong></h2>
+            </div>
+            <button type="button" class="btn btn-ghost" id="reset-progress-btn" onclick="handleResetProgress(this)">Fortschritt zurücksetzen</button>
+          </div>
+
+          <div class="note-strip" style="margin-bottom: var(--space-md);">
+            <strong>Aufbauprinzip aus den Quellen:</strong> Den Ausgangspunkt bilden die <em>Grundlagen &amp; konstitutiven Entscheidungen</em> (inkl. Rechtsform vor/bei Gründung). Darauf setzen die <em>Führung</em> (Strategie, Organisation, Personal, IT) und der <em>Wertschöpfungsprozess</em> (Innovation, Beschaffung, Fertigung, Service, Vertrieb/Marketing) auf. Über das <em>interne und externe Rechnungswesen</em> fließen Erfolgsrückschlüsse an die Geschäftsführung zurück. <em>Hinweis: Controlling (Lektion VI) und Logistik (Lektion IX) erscheinen im Bezugsrahmen, liegen jedoch nicht als eigene Skript-Auszüge vor.</em>
+          </div>
+
+          <div id="map-container" class="map-architecture"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: KOMPAKTE LERNMODULE -->
+      <section id="view-modules" class="view-panel" aria-labelledby="tab-modules">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">Strukturierte Wissenseinheiten</span>
+            <h2 class="section-title">Kompakte <strong>Lernmodule</strong></h2>
+          </div>
+          <span class="mono-label" id="module-progress-indicator">Thema 1 von 6</span>
+        </div>
+
+        <div class="modules-layout">
+          <aside class="side-nav" id="module-sidebar" aria-label="Hauptthemen auswählen"></aside>
+          <div class="module-content" id="module-detail"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: GLOSSAR -->
+      <section id="view-glossary" class="view-panel" aria-labelledby="tab-glossary">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">Fachbegriffe &amp; Abkürzungen</span>
+            <h2 class="section-title">Durchsuchbares <strong>BWL-Glossar</strong></h2>
+          </div>
+          <span class="mono-label" id="glossary-count-label">0 Begriffe</span>
+        </div>
+
+        <div class="glossary-controls">
+          <div class="glossary-search-row">
+            <div class="field-group">
+              <label class="field-label" for="glossary-search-input">Fachbegriff, Abkürzung oder Definition filtern</label>
+              <input type="search" id="glossary-search-input" class="field-input" placeholder="z. B. Typenzwang, KLR, GuV, sAR, Wertschöpfung…" oninput="filterGlossary()">
+            </div>
+            <button type="button" class="btn btn-ghost" onclick="clearGlossaryFilter()">Suche zurücksetzen</button>
+          </div>
+          <div>
+            <span class="mono-label" style="display:block; margin-bottom: var(--space-xs);">Nach Bereich filtern</span>
+            <div class="chip-row" id="glossary-chips"></div>
+          </div>
+        </div>
+
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </section>
+
+      <!-- VIEW 4: ACTIVE-RECALL-SELBSTTEST -->
+      <section id="view-quiz" class="view-panel" aria-labelledby="tab-quiz">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">Wissensüberprüfung &amp; Anwendung</span>
+            <h2 class="section-title">Active-Recall-<strong>Selbsttest</strong></h2>
+          </div>
+          <span class="mono-label" id="quiz-progress-label">Bereit</span>
+        </div>
+
+        <div class="quiz-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="quiz-topic-select">Themenbereich für den Selbsttest wählen</label>
+            <select id="quiz-topic-select" class="field-select" onchange="startQuiz()">
+              <option value="all">Alle Hauptthemen (Prüfungssimulation · 18 Fragen)</option>
+              <option value="t1">01 · Grundlagen &amp; Konstitutive Entscheidungen (3 Fragen)</option>
+              <option value="t2">02 · Führung, Organisation, Personal &amp; IT (4 Fragen)</option>
+              <option value="t3">03 · Wertschöpfung I: Innovation &amp; Beschaffung (2 Fragen)</option>
+              <option value="t4">04 · Wertschöpfung II: Fertigung, Service &amp; Marketing (3 Fragen)</option>
+              <option value="t5">05 · Finanzwirtschaft &amp; Internes Rechnungswesen (3 Fragen)</option>
+              <option value="t6">06 · Externes Rechnungswesen &amp; Steuern (3 Fragen)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="startQuiz()">Selbsttest neu starten</button>
+        </div>
+
+        <div id="quiz-stage"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Quellenbasis: OER-Skriptreihe „Einführung in die Betriebswirtschaftslehre“ (Lektionen I–V, VII–VIII, X–XVIII · CC BY-SA 4.0, ebwl-oer.nrw).</span>
+      <span>Alle Lerninhalte ausschließlich aus den bereitgestellten Auszügen abgeleitet.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const THEMES = [
+      {
+        id: `t1`,
+        num: `01`,
+        tier: `Ebene 1 · Fundament & konstitutive Entscheidungen`,
+        title: `Grundlagen der BWL, Marktwirtschaft & Rechtsformen`,
+        shortTitle: `Grundlagen & Rechtsformen`,
+        desc: `Wissenschaftliche Einordnung der BWL, Wirtschaften mit knappen Gütern, dezentrale Preissteuerung und die Wahl der passenden Rechtsform.`,
+        lessons: [
+          {
+            id: `l1`,
+            code: `Lektion I`,
+            title: `Grundlagen der Betriebswirtschaftslehre`,
+            concepts: [
+              `<strong>Wissenschaftlicher Kontext:</strong> Die BWL ist eine Sozialwissenschaft; Kernbegriffe sind unter anderem „Haushalt“ und „Betrieb“ sowie verschiedene Unternehmenstypen und Güterarten.`,
+              `<strong>Kern wirtschaftlichen Handelns:</strong> Wertschöpfung ist der Kern allen wirtschaftlichen Handelns; Wirtschaften konzentriert sich auf knappe Güter.`,
+              `<strong>Güterprozess:</strong> Unternehmen verbrauchen und produzieren verschiedene Formen von Gütern innerhalb der Marktwirtschaft als Handlungsrahmen.`,
+              `<strong>Preissteuerung:</strong> Preise steuern Angebot und Nachfrage. Die Mengenanpassung geschieht dezentral durch die Handlungen der einzelnen Beteiligten — nicht zentral „gemanagt“.`,
+              `<strong>Marktgleichgewicht:</strong> Übersteigt das Angebot den Konsum, wird der Überschuss durch Preisminderung abgebaut (Produktion wird weniger attraktiv, Konsumierende werden zu mehr Nachfrage stimuliert). Stabile Marktgleichgewichte gibt es selten; Mengen ändern sich konstant.`
+            ],
+            stolperstein: `Mengenanpassung in der Marktwirtschaft wird nicht zentral „gemanagt“, sondern über dezentrale Preisänderungen gesteuert. Zudem ist ein stabiles Marktgleichgewicht in der Praxis die Ausnahme.`,
+            exampleLabel: `Praxisbeispiel aus der Quelle`,
+            example: `<strong>Supermarkt-Bestellung:</strong> Die Ware wurde bestellt, bevor Kundschaft den Laden betritt. Passt die Planung nicht zur Realität, stimulieren Supermärkte bei zu geringer Nachfrage mit Rabattaktionen — oder realisieren bei überplanmäßiger Nachfrage Gewinnchancen durch Preissteigerungen.`,
+            widgetType: `price-mechanism`
+          },
+          {
+            id: `l2`,
+            code: `Lektion II`,
+            title: `Rechtsformen (Konstitutive Entscheidungen)`,
+            concepts: [
+              `<strong>Einordnung:</strong> Rechtsformentscheidungen liegen außerhalb direkter betrieblicher Prozesse und zählen zu den konstitutiven Entscheidungen (meist der Gründung vorgelagert oder bei Gründung getroffen; spätere Wechsel sind die Ausnahme).`,
+              `<strong>Regelungsbereich &amp; Typenzwang:</strong> Rechtsformen regeln Beziehungen im Innen- und Außenverhältnis; bei der Wahl besteht Typenzwang.`,
+              `<strong>Rechtssubjekte &amp; Firma:</strong> Juristische Personen nehmen über ihre Organe am Rechtsverkehr teil. „Firma“ bezeichnet den Namen, mit dem Unternehmen nach außen auftreten.`,
+              `<strong>Einzelunternehmen &amp; Gesellschaften:</strong> Einzelunternehmen sind selbstständige natürliche Personen. Gesellschaften sind Personenzusammenschlüsse auf Basis eines Gesellschaftsvertrags.`,
+              `<strong>Personengesellschaften:</strong> Überschaubare Zahl persönlich verbundener Gesellschafter*innen, die gemeinsam für Verbindlichkeiten haften. Zentrale Formen: GbR (Gesellschaft des bürgerlichen Rechts), oHG (offene Handelsgesellschaft) und KG (Kommanditgesellschaft).`,
+              `<strong>Abgrenzung Kapitalgesellschaften:</strong> Beschränkte Haftung (nicht mit dem gesamten Privatvermögen) und exklusive Möglichkeit zur Herausgabe von Aktien.`
+            ],
+            stolperstein: `„Firma“ meint rechtlich nur die Bezeichnung nach außen, nicht den Betrieb insgesamt. Bei Personengesellschaften haften Gesellschafter*innen gemeinsam für Verbindlichkeiten, während nur Kapitalgesellschaften Aktien herausgeben können.`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Gründungsentscheidung:</strong> Vor Aufnahme des Betriebs muss aufgrund des Typenzwangs eine gesetzlich vorgesehene Rechtsform gewählt werden (z. B. Einzelunternehmen vs. GbR, oHG oder KG vs. Kapitalgesellschaft bei geplanter Aktienausgabe).`
+          }
+        ]
+      },
+      {
+        id: `t2`,
+        num: `02`,
+        tier: `Ebene 2 · Unternehmensführung & Querschnittsfunktionen`,
+        title: `Strategisches Management, Organisation, Personal & IT`,
+        shortTitle: `Führung, Orga, Personal & IT`,
+        desc: `Ausrichtung des Unternehmens an einer dynamischen Umwelt, Aufbau- und Ablauforganisation, Personalzyklus sowie IT als Kernprozess.`,
+        lessons: [
+          {
+            id: `l3`,
+            code: `Lektion III`,
+            title: `Strategisches Management`,
+            concepts: [
+              `<strong>Prozess &amp; Umwelt:</strong> Strategieformulierung antizipiert Veränderungen der externen Unternehmensumwelt (staatlich, gesellschaftlich, ökonomisch, wettbewerblich, technisch), die grundsätzlich dynamisch und komplex ist.`,
+              `<strong>Aufgabe der Geschäftsführung:</strong> Identifikation von Chancen/Risiken sowie internen Ressourcen, Fähigkeiten, Unternehmenskultur und Erfahrungen zur Entwicklung von Vision, Zweck, Werten, langfristigen Zielen und Geschäftsmodellen.`,
+              `<strong>Erfolgspotenziale &amp; Wettbewerbsvorteile:</strong> Ressourcen und Fähigkeiten werden kombiniert, um Stärken auszubauen, Schwächen abzubauen und Wettbewerbsvorteile zu sichern oder neu zu erschließen.`,
+              `<strong>Implementierung &amp; Erfolgskontrolle:</strong> Strategien müssen in operative Prozesse (auf verschiedene Funktionsleitungen verteilt) integriert werden. Rückschlüsse über den Erfolg liefert das Rechnungswesen.`,
+              `<strong>Geschäftsbereichsebene (Wettbewerbsstrategie):</strong> Fokus darauf, wie einzelne Geschäftsbereiche konkurrieren, damit Käufer*innen das eigene Angebot statt der Konkurrenz wählen.`
+            ],
+            stolperstein: `Strategien scheitern nicht nur an fehlender Weitsicht der Planenden, sondern häufig an der Implementierung in den operativen Unternehmensfunktionen, deren Leitungen eigene Prozessvorstellungen verfolgen.`,
+            exampleLabel: `Praxisbeispiel aus der Quelle`,
+            example: `<strong>Ein-Produkt-Unternehmen vs. Siemens:</strong> Bei homogenen Produkten überlagern sich Unternehmens- und Geschäftsstrategie. Ein Konzern wie Siemens hingegen agiert in völlig unterschiedlichen Feldern wie Energieerzeugung und Antriebstechnik mit je eigener Kundschaft und Konkurrenz.`
+          },
+          {
+            id: `l4`,
+            code: `Lektion IV`,
+            title: `Organisation`,
+            concepts: [
+              `<strong>Doppelbedeutung:</strong> Organisation ist Substantiv (Struktur) und Verb (Gestaltungsprozess).`,
+              `<strong>Aufbauorganisation (2 Schritte):</strong> Erst Aufgabenanalyse (Differenzierung in Teilaufgaben), dann Aufgabensynthese (Integration zu Stellen). Stellen sind die kleinste analytische Einheit und sollten unabhängig von Personen gebildet werden.`,
+              `<strong>Abteilungen &amp; Organigramm:</strong> Abteilungen gruppieren Stellen und besitzen mindestens eine Leitungsinstanz. Organigramme regeln Zuständigkeiten, Verantwortlichkeiten und Weisungsbefugnisse als Vorab-Koordination.`,
+              `<strong>Fünf Strukturtypen (2. Ebene):</strong> Funktional (Normalfall, nach Verrichtungsprinzip für Spezialisierung und Effizienz), regional/geografisch, produktspezifisch, prozessorientiert und kundenorientiert.`,
+              `<strong>Matrixorganisation &amp; Ablauforganisation:</strong> Matrixorganisation strukturiert nach zwei Dimensionen (führt zum Mehrliniensystem). Arbeitsanalyse strukturiert Abläufe; Ablauforganisation betrachtet alle Prozesse; Reifegradmodelle systematisieren das Prozessmanagement.`
+            ],
+            stolperstein: `Organisationsgestaltung darf nicht auf das Organigramm (Aufbauorganisation) reduziert werden: Aufbau- und Ablauforganisation bedürfen einer gleichgewichtigen Optimierung. Stellen müssen unabhängig von konkreten Personen gebildet werden.`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Formaler Berichtsweg vs. funktionale Struktur:</strong> Bei der funktionalen Struktur werden gleichartige Tätigkeiten effizient gebündelt; eine Klärung zwischen zwei Angestellten verschiedener Bereiche müsste im strengen Berichtsweg über die Leitungen hinauf und zurück laufen.`
+          },
+          {
+            id: `l5`,
+            code: `Lektion V`,
+            title: `Personalmanagement`,
+            concepts: [
+              `<strong>Querschnittsfunktion:</strong> Zielt auf Verfügbarkeit und Effizienz des Produktionsfaktors Arbeit ab; betrifft Personalabteilung, Führungskräfte/Vorgesetzte und Interessenvertreter*innen.`,
+              `<strong>Besonderheit des Faktors Arbeit:</strong> Mitarbeitende sind Kostenfaktor und strategischer Erfolgsfaktor zugleich. Arbeit ist weder lagerfähig noch weist sie homogene Eigenschaften auf.`,
+              `<strong>Rechtlicher Rahmen:</strong> Eingebettet in Regeln zu Arbeitszeit, Urlaub, Teilzeit, Altersversorgung, Entgeltfortzahlung im Krankheitsfall, Kündigungsschutz, Mitspracherechten und Arbeitskämpfen.`,
+              `<strong>Leistungsdeterminanten:</strong> Die individuelle Arbeitsleistung hängt von Leistungsbereitschaft, Leistungsvermögen und konkreten Anforderungen ab.`
+            ],
+            stolperstein: `Personalmanagement wird nicht allein von der Personalabteilung ausgeführt — operative Personalführung obliegt den direkten Vorgesetzten. Zudem ist Arbeit nicht lagerfähig und heterogen.`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Personalauswahl &amp; Einsatz:</strong> Im Auswahlverfahren prüfen Assessment-Center und strukturierte Interviews die Passung der Qualifikationen; in der Einsatzplanung werden Einarbeitung sowie Arbeits- und Urlaubszeiten geregelt.`,
+            widgetType: `hr-cycle`
+          },
+          {
+            id: `l7`,
+            code: `Lektion VII`,
+            title: `Informationstechnologie (IT)`,
+            concepts: [
+              `<strong>Unternehmensweite Rolle:</strong> IT ist ein Kernprozess aller unternehmerischen Tätigkeiten und relevant in allen betrieblichen Funktionen.`,
+              `<strong>Aufgabenfeld von IT-Abteilungen:</strong> Strategie, Koordination, Service, Infrastruktur und Controlling aller informationstechnischen Investitionen und Prozesse.`
+            ],
+            stolperstein: `IT ist kein isolierter technischer Hilfsbereich, sondern durchdringt als Kernprozess sämtliche betrieblichen Funktionsbereiche.`,
+            exampleLabel: `Praxisbeispiel aus der Quelle`,
+            example: `<strong>IT-Konzept für einen Getränkelieferservice:</strong> Das Fallbeispiel im Skript zeigt, wie konkrete betriebliche Anforderungen direkt in passende technische IT-Lösungen übersetzt werden.`
+          }
+        ]
+      },
+      {
+        id: `t3`,
+        num: `03`,
+        tier: `Ebene 3a · Wertschöpfung (Upstream)`,
+        title: `Innovation & Beschaffung`,
+        shortTitle: `Innovation & Beschaffung`,
+        desc: `Ausrichtung von Innovationsstrategien an der Unternehmensstrategie sowie Kostenoptimierung bei der Beschaffung von A-Teilen.`,
+        lessons: [
+          {
+            id: `l8`,
+            code: `Lektion VIII`,
+            title: `Innovation`,
+            concepts: [
+              `<strong>Strategische Reihenfolge:</strong> Innovationsziele sollten auf die Unternehmensstrategie ausgerichtet sein; die Beschäftigung mit konkreten Innovationsinhalten erfolgt anschließend.`,
+              `<strong>Innovationsstrategien:</strong> Verfolgen unterschiedliche inhaltliche Schwerpunkte.`,
+              `<strong>Hype Cycle:</strong> Skizziert den generellen zeitlichen Verlauf von Technologie-Innovationen.`,
+              `<strong>Risiko &amp; interne Konflikte:</strong> Nur ca. 12 % der Innovationen sind wirtschaftlich erfolgreich; zudem können Innovationen im Betrieb Konflikte auslösen, die bei der Einführung bedacht werden müssen.`
+            ],
+            stolperstein: `Die wirtschaftliche Erfolgsquote wird häufig überschätzt (nur ca. 12 %). Zudem muss die strategische Zielausrichtung vor der Auswahl von Innovationsinhalten stehen.`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Technologie-Einführung im Betrieb:</strong> Neben dem Verlauf im Hype Cycle müssen Unternehmen mögliche interne Konflikte bei der Einführung neuer Lösungen aktiv mitplanen.`
+          },
+          {
+            id: `l10`,
+            code: `Lektion X`,
+            title: `Beschaffung`,
+            concepts: [
+              `<strong>Kostensenkung bei A-Teilen:</strong> Gesucht ist das optimale Verhältnis zwischen Lagerhaltungskosten und Kosten der Beschaffung (Bezugskosten).`,
+              `<strong>Optimale Bestellmenge:</strong> Beschreibt den Zustand, bei dem die Summe aus Lagerhaltungskosten und Bezugskosten — also die Gesamtkosten — minimal ist.`,
+              `<strong>Verlauf der Lagerhaltungskosten:</strong> Können als Zinssatz zum Kapitalbindungs- bzw. Beschaffungswert angegeben werden; grafisch eine Gerade aus dem Ursprung (X-Achse: Bestellmenge, Y-Achse: Kosten).`
+            ],
+            stolperstein: `Eine isolierte Minimierung nur der Bestellhäufigkeit (große Bestellmengen) treibt die Lagerhaltungs- und Kapitalbindungskosten linear in die Höhe — entscheidend ist das Minimum der Gesamtkosten.`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Beschaffung von A-Teilen:</strong> Über den Zinssatz auf den Kapitalbindungswert lässt sich im Kosten-Mengen-Diagramm exakt bestimmen, ab welcher Bestellmenge steigende Lagerkosten die sinkenden Bezugskosten überwiegen.`,
+            widgetType: `order-quantity`
+          }
+        ]
+      },
+      {
+        id: `t4`,
+        num: `04`,
+        tier: `Ebene 3b · Wertschöpfung (Erstellung & Absatz)`,
+        title: `Fertigung, Dienstleistungen (Service) & Marketing`,
+        shortTitle: `Fertigung, Service & Marketing`,
+        desc: `Prozess- und Organisationstypen der Produktion, subjektive Dienstleistungsqualität sowie marktorientierte Unternehmensführung.`,
+        lessons: [
+          {
+            id: `l11`,
+            code: `Lektion XI`,
+            title: `Fertigung`,
+            concepts: [
+              `<strong>Grundlage &amp; Ziele:</strong> Verwendet Werkstoffe, Materialien und Betriebsmittel zur Herstellung von Erzeugnissen (z. B. mengenoptimierte, ökologische oder soziale Fertigung).`,
+              `<strong>Systemdeterminanten:</strong> Fertigungsprogramm, Fertigungskapazität, Prozess- und Organisationstypen, Fertigungsverfahren, Qualitätssicherung und Fertigungslayout.`,
+              `<strong>Prozesstypen (erzeugnisbezogen):</strong> Einzel-, Serien-, Sorten-, Massen- und Chargenfertigung.`,
+              `<strong>Organisationstypen (Anordnung):</strong> Werkstatt-, Gruppen-, Fließ- und Baustellenfertigung legen die Anordnung von Arbeitsplätzen und Maschinen fest.`,
+              `<strong>Planungsebenen &amp; Optimierung:</strong> Strategische (langfristige Nachfrage), taktische (mittelfristig) und operative Fertigungsplanung (kurzfristig); Produktionsaufteilungsplanung (kostengünstigste Aggregatnutzung); operative Produktionsprogrammplanung bei Engpässen mittels linearer Programmierung.`
+            ],
+            stolperstein: `Prozesstypen (wie das Erzeugnis gefertigt wird) dürfen nicht mit Organisationstypen (wie Maschinen/Arbeitsplätze räumlich angeordnet sind) verwechselt werden. Bei mehreren Engpässen ist lineare Programmierung nötig.`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Mehrere Produktionsengpässe:</strong> Wenn verschiedene Anlagen gleichzeitig knapp sind, ermittelt die lineare Programmierung mathematisch das optimale Produktionsprogramm.`,
+            widgetType: `production-matrix`
+          },
+          {
+            id: `l12`,
+            code: `Lektion XII`,
+            title: `Service / Dienstleistungen`,
+            concepts: [
+              `<strong>Abgrenzung:</strong> Dienstleistungen unterscheiden sich substanziell von anderen Gütern; ihre Bereitstellung ist komplex.`,
+              `<strong>Subjektive Qualität:</strong> Die Qualität von Dienstleistungen ist immer subjektiv und wird individuell von Kund*innen bestimmt.`,
+              `<strong>Logik-Wandel:</strong> Die Service-Dominierte Logik (SDL) löst in weiten Unternehmensbereichen die Güter-Dominierte Logik ab.`,
+              `<strong>Qualitätsmessung:</strong> Zentrale Bausteine zur Service-Verbesserung sind das SERVQUAL-Gap-Modell, ein strukturiertes Beschwerdemanagement und Critical-Incident-Analysen.`
+            ],
+            stolperstein: `Dienstleistungsqualität lässt sich nicht rein objektiv technisch festlegen — sie wird immer subjektiv durch die individuellen Kund*innen beurteilt.`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Service-Verbesserung:</strong> Unternehmen kombinieren das SERVQUAL-Gap-Modell mit strukturiertem Beschwerdemanagement und Critical-Incident-Analysen, um Wahrnehmungslücken zu erkennen.`
+          },
+          {
+            id: `l13`,
+            code: `Lektion XIII`,
+            title: `Vertrieb / Marketing`,
+            concepts: [
+              `<strong>Definition Marketing:</strong> Marktorientierte Führung des gesamten Unternehmens — Planung, Koordination und Kontrolle aller auf den Markt ausgerichteten Maßnahmen unter konsequenter Ausrichtung an Kundenbedürfnissen zur Erzielung von Umsätzen und Gewinnen.`,
+              `<strong>Kommunikationspolitik:</strong> Systematische Planung, Durchführung und Kontrolle von Kommunikationsmaßnahmen mit dem Ziel, durch zielgruppengerechte Ansprache eine Kaufabsicht zu erreichen.`,
+              `<strong>Produktpolitik:</strong> Umfasst alle Entscheidungen über das bestehende und zukünftige Leistungsprogramm: Produkt- oder Programmveränderungen, Produktinnovation, Produktwahrnehmung (z. B. Verpackung) und produktbegleitende Serviceleistungen.`
+            ],
+            stolperstein: `Marketing ist nicht gleich Werbung! Werbung ist lediglich eine einzelne Facette der Kommunikationspolitik; Marketing hingegen steht für die marktorientierte Führung des gesamten Unternehmens.`,
+            exampleLabel: `Praxisbeispiel aus der Quelle`,
+            example: `<strong>Produktwahrnehmung &amp; Service:</strong> Zur Produktpolitik gehören neben technischen Änderungen auch die Verpackungsgestaltung sowie direkt zum Produkt angebotene Serviceleistungen.`
+          }
+        ]
+      },
+      {
+        id: `t5`,
+        num: `05`,
+        tier: `Ebene 4a · Finanzwirtschaft & Internes Rechnungswesen`,
+        title: `Finanzierung, Investition & Kosten- und Leistungsrechnung`,
+        shortTitle: `Finanzierung, Investition & KLR`,
+        desc: `Kapitalbeschaffung von außen und innen, statische Investitionsrechenverfahren sowie Kostenzurechnung auf Kostenträger und Bereiche.`,
+        lessons: [
+          {
+            id: `l14`,
+            code: `Lektion XIV`,
+            title: `Finanzierung`,
+            concepts: [
+              `<strong>Eigenkapitalfinanzierung (außen):</strong> Generiert Liquidität durch den Verkauf von Gesellschaftsanteilen oder die Ausgabe von Aktien.`,
+              `<strong>Fremdfinanzierung (außen):</strong> Kredite von unterschiedlichen Kapitalgebenden (Banken, Lieferant*innen, Kund*innen, Gesellschafter*innen) sowie Ausgabe von Schuldverschreibungen (Selbstverpflichtung zu Rückzahlung und Zinsen).`,
+              `<strong>Innenfinanzierung:</strong> Kapitalquellen liegen innerhalb des Unternehmens ohne direkte Kapitalzuführung von außen; entsteht vor allem aus der gewöhnlichen Geschäftstätigkeit.`,
+              `<strong>Voraussetzung Innenfinanzierung:</strong> Benötigt wird ein finanzwirtschaftlicher Überschuss (positiver Saldo an liquiden Mitteln aus dem normalen Umsatzprozess oder außergewöhnlichen Umsätzen).`
+            ],
+            stolperstein: `Fremdfinanzierung kommt nicht nur von Banken — auch Lieferant*innen, Kund*innen und Gesellschafter*innen können Fremdkapital geben. Innenfinanzierung erfordert zwingend einen positiven Saldo liquider Mittel.`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Finanzierungsquellen im Mix:</strong> Ein Unternehmen kann Liquidität extern über Aktien/Anteile (Eigenkapital), Bankkredite oder Schuldverschreibungen (Fremdkapital) oder intern aus einem finanzwirtschaftlichen Überschuss gewinnen.`
+          },
+          {
+            id: `l15`,
+            code: `Lektion XV`,
+            title: `Investition`,
+            concepts: [
+              `<strong>Rentabilitätsvergleichsrechnung:</strong> Misst die durchschnittliche Verzinsung des eingesetzten Kapitals.`,
+              `<strong>Vorteilhaftigkeitskriterium:</strong> Eine vorgegebene Mindestrentabilität sollte mindestens erreicht werden; beim Vergleich mehrerer Alternativen ist diejenige mit der höchsten Rentabilität vorteilhaft.`,
+              `<strong>Statische Amortisationsrechnung (sAR):</strong> Weiteres zentrales Verfahren der statischen Investitionsrechnung (abzugrenzen von der dynamischen Amortisationsrechnung).`
+            ],
+            stolperstein: `Die Amortisationsrechnung gibt es sowohl in der statischen (sAR) als auch in der dynamischen Investitionsrechnung — in Klausuren exakt unterscheiden! Gleichheit der Kosten zweier Alternativen ist reiner Zufall.`,
+            exampleLabel: `Praxisbeispiel aus der Quelle`,
+            example: `<strong>Maschinenvergleich:</strong> Stehen zwei Maschinen zur Wahl, entscheidet die Rentabilitätsvergleichsrechnung zugunsten der Maschine mit der höchsten Kapitalverzinsung oberhalb der Mindestrentabilität.`
+          },
+          {
+            id: `l16`,
+            code: `Lektion XVI`,
+            title: `Kosten- und Leistungsrechnung (KLR)`,
+            concepts: [
+              `<strong>Zurechenbarkeit auf Kostenträger:</strong> Nach Kostenermittlung und Kostenartenunterscheidung werden Kosten entsprechend ihrer Zurechenbarkeit auf Kostenträger in Einzelkosten und Gemeinkosten kategorisiert.`,
+              `<strong>Gliederung nach betrieblichen Tätigkeiten:</strong> In Vorbereitung auf die Kostenträgerrechnung werden vier Funktionsbereiche unterschieden: Materialbereich, Fertigungsbereich, Verwaltungsbereich und Vertriebsbereich.`
+            ],
+            stolperstein: `Einzel- und Gemeinkosten betreffen die Zurechenbarkeit auf Kostenträger, während Material-, Fertigungs-, Verwaltungs- und Vertriebsbereich die Kosten nach betrieblichen Tätigkeiten gliedern.`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Tätigkeitsbereiche in der KLR:</strong> Einkauf/Lagerung fallen in den Materialbereich, die Produkterstellung in den Fertigungsbereich, allgemeine Verwaltung in den Verwaltungsbereich und der Produktverkauf in den Vertriebsbereich.`,
+            widgetType: `klr-areas`
+          }
+        ]
+      },
+      {
+        id: `t6`,
+        num: `06`,
+        tier: `Ebene 4b · Externes Rechnungswesen & Steuern`,
+        title: `Buchführung, Bilanz, Jahresabschluss & Steuern`,
+        shortTitle: `Bilanzierung, JA & Steuern`,
+        desc: `Doppelte Buchführung, stichtagsbezogene Bilanz vs. periodenbezogene GuV, Jahresabschlussanalyse sowie Grundlagen der Einkommensteuer.`,
+        lessons: [
+          {
+            id: `l17`,
+            code: `Lektion XVII`,
+            title: `Externes Rechnungswesen & Jahresabschluss`,
+            concepts: [
+              `<strong>Adressat*innen &amp; Buchführung:</strong> Interne und externe Adressat*innengruppen. Buchführung erfasst Geschäftsvorfälle schematisch über Buchungssätze mit Soll- und Haben-Seite.`,
+              `<strong>Bestandteile des Jahresabschlusses:</strong> Bilanz, Gewinn- und Verlustrechnung (GuV), Anhang und weitere Elemente; ergänzend der Lagebericht (erläuternd und prognostisch).`,
+              `<strong>Bilanz (Stichtag):</strong> Kontenförmige, stichtagsbezogene Gegenüberstellung von Vermögen und Schulden; Eigenkapital = Vermögen − Schulden.`,
+              `<strong>GuV (Periode):</strong> Stellt periodenbezogen die betrieblichen Veränderungen des Eigenkapitals über Aufwand und Ertrag dar.`,
+              `<strong>Jahresabschlussanalyse:</strong> Horizontal oder vertikal anhand der Bilanz sowie Analyse der Erfolgsquelle; die Eigenkapitalrendite zeigt die Verzinsung des eingesetzten Kapitals.`
+            ],
+            formula: `Eigenkapital = Vermögen (Aktiva) − Schulden`,
+            stolperstein: `Liquide Mittel (Geld/Bankguthaben) stehen auf der Aktivseite unten links — niemals auf der Passivseite! Die Passivseite listet „Erinnerungen“ daran auf, dass Kapitalgebenden irgendwann Zahlungen zu leisten sind. Zudem: Bilanz = Stichtag, GuV = Periode.`,
+            exampleLabel: `Bilanz-Orientierung aus der Quelle`,
+            example: `<strong>Wo liegt das Bankguthaben?</strong> Geld und Bankguthaben gehören zum Vermögen und finden sich in der Bilanz auf der Aktivseite unten links; auf der Passivseite stehen dagegen die Verpflichtungen/Ansprüche der Kapitalgebenden.`,
+            widgetType: `balance-sheet`
+          },
+          {
+            id: `l18`,
+            code: `Lektion XVIII`,
+            title: `Steuern (Einkommensteuerpflicht)`,
+            concepts: [
+              `<strong>Subjektive Steuerpflicht:</strong> Abhängig von Wohnsitz oder gewöhnlichem Aufenthalt tritt eine unbeschränkte oder eine beschränkte Steuerpflicht ein.`,
+              `<strong>Objektive (sachliche) Steuerpflicht:</strong> Sachliche Grundlage ist das zu versteuernde Einkommen nach § 2 EStG.`,
+              `<strong>Sieben Einkunftsarten:</strong> Zur Berechnung des zu versteuernden Einkommens müssen zunächst die Einkünfte aus insgesamt 7 Einkunftsarten ermittelt und addiert werden.`
+            ],
+            stolperstein: `Die Prüfung erfolgt zweistufig: Erst die subjektive Steuerpflicht (Wer? → Wohnsitz/Aufenthalt), dann die objektive/sachliche Steuerpflicht (Was? → zu versteuerndes Einkommen aus 7 Einkunftsarten nach § 2 EStG).`,
+            exampleLabel: `Anwendungsbezug aus der Quelle`,
+            example: `<strong>Prüfschema § 2 EStG:</strong> Nach Klärung des Wohnsitzes bzw. gewöhnlichen Aufenthalts werden die Ergebnisse aller 7 Einkunftsarten ermittelt und aufaddiert.`
+          }
+        ]
+      }
+    ];
+
+    const GLOSSARY = [
+      { term: `Betriebswirtschaftslehre`, abbr: `BWL`, cat: `t1`, lesson: `Lektion I`, def: `Eine Sozialwissenschaft, die sich mit Wirtschaften, knappen Gütern, Unternehmenstypen, Güterarten und Wertschöpfung im Rahmen der Marktwirtschaft beschäftigt.` },
+      { term: `Wertschöpfung`, abbr: ``, cat: `t1`, lesson: `Lektion I`, def: `Der Kern allen wirtschaftlichen Handelns von Unternehmen, die verschiedene Formen von Gütern verbrauchen und produzieren.` },
+      { term: `Preissteuerung`, abbr: ``, cat: `t1`, lesson: `Lektion I`, def: `Dezentraler Mechanismus in der Marktwirtschaft, bei dem Preise Angebot und Nachfrage regulieren (z. B. Abbau eines Angebotsüberschusses durch Preisminderung).` },
+      { term: `Homo oeconomicus`, abbr: ``, cat: `t1`, lesson: `Lektion I`, def: `Zentrales Verhaltensmodell im Kontext der Grundlagen der Marktwirtschaft.` },
+      { term: `Konstitutive Entscheidungen`, abbr: ``, cat: `t1`, lesson: `Lektion II`, def: `Grundlegende Entscheidungen außerhalb direkter laufender Prozesse, z. B. Ziele und die der Gründung meist vorgelagerte Rechtsformentscheidung.` },
+      { term: `Typenzwang`, abbr: ``, cat: `t1`, lesson: `Lektion II`, def: `Grundsatz bei der Rechtsformwahl, wonach nur gesetzlich vorgegebene Rechtsformen gewählt werden können.` },
+      { term: `Firma`, abbr: ``, cat: `t1`, lesson: `Lektion II`, def: `Die Bezeichnung (der Name), mit der ein Unternehmen im Rechtsverkehr nach außen in Erscheinung tritt.` },
+      { term: `Juristische Person`, abbr: ``, cat: `t1`, lesson: `Lektion II`, def: `Rechtssubjekt, das wie natürliche Personen über seine Organe am Rechtsverkehr teilnimmt.` },
+      { term: `Einzelunternehmen`, abbr: ``, cat: `t1`, lesson: `Lektion II`, def: `Natürliche Personen, die selbstständig Geschäfte betreiben.` },
+      { term: `Gesellschaft`, abbr: ``, cat: `t1`, lesson: `Lektion II`, def: `Personenzusammenschluss, der gemeinsam einen bestimmten Zweck auf Basis eines Gesellschaftsvertrags verfolgt.` },
+      { term: `Personengesellschaft`, abbr: `GbR / oHG / KG`, cat: `t1`, lesson: `Lektion II`, def: `Zusammenschluss einer überschaubaren Anzahl persönlich verbundener Gesellschafter*innen, die gemeinsam für die Verbindlichkeiten der Gesellschaft haften (z. B. GbR, oHG, KG).` },
+      { term: `Kapitalgesellschaft`, abbr: ``, cat: `t1`, lesson: `Lektion II`, def: `Rechtsform-Typ mit beschränkter Haftung (nicht mit dem gesamten Privatvermögen), auf den die Herausgabe von Aktien beschränkt ist.` },
+      { term: `Strategisches Management`, abbr: ``, cat: `t2`, lesson: `Lektion III`, def: `Zukunftsgerichteter Führungsprozess der Geschäftsführung zur Identifikation von Chancen/Risiken, Kombination von Ressourcen/Fähigkeiten zu Erfolgspotenzialen und Sicherung von Wettbewerbsvorteilen.` },
+      { term: `Wettbewerbsstrategie`, abbr: ``, cat: `t2`, lesson: `Lektion III`, def: `Strategie auf Geschäftsbereichsebene (Business-Level), die festlegt, wie Produkte und Dienstleistungen gegenüber der Konkurrenz Wettbewerbsvorteile erzielen.` },
+      { term: `Aufgabenanalyse`, abbr: ``, cat: `t2`, lesson: `Lektion IV`, def: `Erster Schritt der Aufbauorganisation (Differenzierung): Zerlegung der zu erledigenden Gesamtarbeit in sinnvolle Teilaufgaben.` },
+      { term: `Aufgabensynthese`, abbr: ``, cat: `t2`, lesson: `Lektion IV`, def: `Zweiter Schritt der Aufbauorganisation (Integration): Sinnvolle Gruppierung der Teilaufgaben zu Stellen.` },
+      { term: `Stelle`, abbr: ``, cat: `t2`, lesson: `Lektion IV`, def: `Kleinste analytische Organisationseinheit, die unabhängig von konkreten Personen gebildet werden sollte.` },
+      { term: `Abteilung`, abbr: ``, cat: `t2`, lesson: `Lektion IV`, def: `Gruppierung von Stellen mit mindestens einer Leitungsinstanz.` },
+      { term: `Funktionale Organisationsstruktur`, abbr: ``, cat: `t2`, lesson: `Lektion IV`, def: `Normalfall der Abteilungsbildung auf der 2. Ebene nach dem Verrichtungsprinzip (Bündelung gleichartiger Tätigkeiten für Spezialisierung und Effizienz).` },
+      { term: `Matrixorganisation`, abbr: ``, cat: `t2`, lesson: `Lektion IV`, def: `Organisationsstruktur, die den Aufbau nach zwei Dimensionen gliedert und dadurch ein Mehrliniensystem zur Folge hat.` },
+      { term: `Ablauforganisation`, abbr: ``, cat: `t2`, lesson: `Lektion IV`, def: `Betrachtung der Gesamtheit aller Prozesse (auf Basis der Arbeitsanalyse); bedarf der gleichgewichtigen Optimierung neben der Aufbauorganisation.` },
+      { term: `Personalmanagement`, abbr: ``, cat: `t2`, lesson: `Lektion V`, def: `Querschnittsfunktion zur Gestaltung aller Bedingungen, die den effizienten und effektiven Einsatz des Personals für aktuelle und zukünftige Betriebsziele beeinflussen.` },
+      { term: `Produktionsfaktor Arbeit`, abbr: ``, cat: `t2`, lesson: `Lektion V`, def: `Strategischer Erfolgs- und Kostenfaktor zugleich; weder lagerfähig noch homogen.` },
+      { term: `Informationstechnologie`, abbr: `IT`, cat: `t2`, lesson: `Lektion VII`, def: `Kernprozess aller unternehmerischen Tätigkeiten in allen betrieblichen Funktionen; umfasst Strategie, Koordination, Service, Infrastruktur und Controlling.` },
+      { term: `Hype Cycle`, abbr: ``, cat: `t3`, lesson: `Lektion VIII`, def: `Modell, das den generellen Verlauf von Technologie-Innovationen skizziert.` },
+      { term: `Innovationserfolg (Empirie)`, abbr: ``, cat: `t3`, lesson: `Lektion VIII`, def: `Nur ca. 12 % der Innovationen sind auch wirtschaftlich erfolgreich; Innovationsziele müssen an der Unternehmensstrategie ausgerichtet werden.` },
+      { term: `Optimale Bestellmenge`, abbr: ``, cat: `t3`, lesson: `Lektion X`, def: `Zustand in der Beschaffung (z. B. bei A-Teilen), bei dem Lagerhaltungskosten und Bezugskosten — also die Gesamtkosten — minimal sind.` },
+      { term: `Lagerhaltungskosten`, abbr: ``, cat: `t3`, lesson: `Lektion X`, def: `Kosten der Lagerhaltung, angebbar als Zinssatz zum Kapitalbindungs- bzw. Beschaffungswert; grafisch eine Gerade aus dem Ursprung.` },
+      { term: `Prozesstypen`, abbr: ``, cat: `t4`, lesson: `Lektion XI`, def: `Erzeugnisbezogene Systematik des Fertigungsprozesses: Einzel-, Serien-, Sorten-, Massen- und Chargenfertigung.` },
+      { term: `Organisationstypen der Fertigung`, abbr: ``, cat: `t4`, lesson: `Lektion XI`, def: `Legen die Anordnung von Arbeitsplätzen und Maschinen fest: Werkstatt-, Gruppen-, Fließ- und Baustellenfertigung.` },
+      { term: `Lineare Programmierung`, abbr: ``, cat: `t4`, lesson: `Lektion XI`, def: `Mathematisches Verfahren zur Bestimmung des optimalen Produktionsprogramms bei mehreren gleichzeitigen Engpässen.` },
+      { term: `Dienstleistungsqualität`, abbr: ``, cat: `t4`, lesson: `Lektion XII`, def: `Qualität von Dienstleistungen ist immer subjektiv und wird individuell von Kund*innen bestimmt; messbar z. B. über das SERVQUAL-Gap-Modell oder Critical-Incident-Analysen.` },
+      { term: `Service-Dominierte Logik`, abbr: `SDL`, cat: `t4`, lesson: `Lektion XII`, def: `Moderne Unternehmenssicht, die in weiten Bereichen die klassische Güter-Dominierte Logik ablöst.` },
+      { term: `Marketing`, abbr: ``, cat: `t4`, lesson: `Lektion XIII`, def: `Marktorientierte Führung des gesamten Unternehmens (Planung, Koordination, Kontrolle aller auf den Markt und Kundenbedürfnisse ausgerichteten Maßnahmen).` },
+      { term: `Kommunikationspolitik`, abbr: ``, cat: `t4`, lesson: `Lektion XIII`, def: `Systematische Planung, Durchführung und Kontrolle von Kommunikationsmaßnahmen zur Erreichung einer Kaufabsicht (Werbung ist nur eine Facette davon).` },
+      { term: `Produktpolitik`, abbr: ``, cat: `t4`, lesson: `Lektion XIII`, def: `Alle Entscheidungen zum bestehenden und zukünftigen Leistungsprogramm (Produktveränderung, Innovation, Wahrnehmung/Verpackung, Serviceleistungen).` },
+      { term: `Eigenkapitalfinanzierung`, abbr: ``, cat: `t5`, lesson: `Lektion XIV`, def: `Außenfinanzierung, die Liquidität durch den Verkauf von Gesellschaftsanteilen oder die Ausgabe von Aktien generiert.` },
+      { term: `Fremdfinanzierung`, abbr: ``, cat: `t5`, lesson: `Lektion XIV`, def: `Kapitalzuführung über Kredite (von Banken, Lieferant*innen, Kund*innen, Gesellschafter*innen) oder Schuldverschreibungen mit Rückzahlungs- und Zinsverpflichtung.` },
+      { term: `Innenfinanzierung`, abbr: ``, cat: `t5`, lesson: `Lektion XIV`, def: `Kapitalbeschaffung aus unternehmensinternen Quellen ohne direkte Zuführung von außen; erfordert einen finanzwirtschaftlichen Überschuss.` },
+      { term: `Rentabilitätsvergleichsrechnung`, abbr: ``, cat: `t5`, lesson: `Lektion XV`, def: `Statisches Investitionsrechenverfahren, das die durchschnittliche Verzinsung des eingesetzten Kapitals misst (Vorteilhaftigkeit bei höchster Rentabilität oberhalb einer Mindestrentabilität).` },
+      { term: `Statische Amortisationsrechnung`, abbr: `sAR`, cat: `t5`, lesson: `Lektion XV`, def: `Zentrales statisches Verfahren der Investitionsrechnung (abzugrenzen vom gleichnamigen Verfahren der dynamischen Investitionsrechnung).` },
+      { term: `Einzel- und Gemeinkosten`, abbr: `KLR`, cat: `t5`, lesson: `Lektion XVI`, def: `Kategorisierung von Kosten in der Kosten- und Leistungsrechnung nach ihrer Zurechenbarkeit auf Kostenträger.` },
+      { term: `Bilanz`, abbr: ``, cat: `t6`, lesson: `Lektion XVII`, def: `Kontenförmige, stichtagsbezogene Gegenüberstellung von Vermögen (Aktivseite, inkl. liquider Mittel unten links) und Schulden zur Ermittlung des Eigenkapitals (= Vermögen − Schulden).` },
+      { term: `Gewinn- und Verlustrechnung`, abbr: `GuV`, cat: `t6`, lesson: `Lektion XVII`, def: `Element des Jahresabschlusses (JA), das periodenbezogen die betrieblichen Veränderungen des Eigenkapitals (Aufwand und Ertrag) abbildet.` },
+      { term: `Lagebericht`, abbr: ``, cat: `t6`, lesson: `Lektion XVII`, def: `Ergänzendes Element der Rechnungslegung neben dem Jahresabschluss mit erläuternden und prognostischen Elementen.` },
+      { term: `Eigenkapitalrendite`, abbr: ``, cat: `t6`, lesson: `Lektion XVII`, def: `Kennzahl der Jahresabschlussanalyse, die Aufschluss über die Verzinsung des eingesetzten Eigenkapitals gibt.` },
+      { term: `Subjektive & objektive Steuerpflicht`, abbr: `EStG`, cat: `t6`, lesson: `Lektion XVIII`, def: `Subjektiv: unbeschränkte/beschränkte Pflicht je nach Wohnsitz/Aufenthalt. Objektiv: zu versteuerndes Einkommen aus insgesamt 7 Einkunftsarten nach § 2 EStG.` }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: `q1`, themeId: `t1`, lesson: `Lektion I`, type: `single`,
+        prompt: `In einem Supermarkt übersteigt die bestellte Warenmenge die tatsächliche Kundennachfrage. Wie erfolgt die Anpassung in der Marktwirtschaft laut Skript?`,
+        options: [
+          `Eine zentrale Planungsstelle reduziert im nächsten Monat verbindlich die Produktionsquote.`,
+          `Der Überschuss wird dezentral durch Preisminderungen (z. B. Rabattaktionen) abgebaut, wodurch Produktion weniger attraktiv wird und Nachfrage stimuliert wird.`,
+          `Das Marktgleichgewicht bleibt automatisch stabil, da sich Konsumierende ohne Preisänderung anpassen.`,
+          `Supermärkte dürfen Preise bei bestehendem Warenüberschuss nicht verändern.`
+        ],
+        correct: [1],
+        explanation: `Laut Lektion I wird ein Angebotsüberschuss dezentral durch eine Preisminderung abgebaut (z. B. Rabattaktionen im Supermarkt). Dadurch wird die Produktion weniger attraktiv und Konsumierende werden zu mehr Nachfrage stimuliert.`
+      },
+      {
+        id: `q2`, themeId: `t1`, lesson: `Lektion II`, type: `multi`,
+        prompt: `Welche Aussagen zu Rechtsformen treffen nach Lektion II zu? (Mehrere Antworten möglich)`,
+        options: [
+          `Bei der Wahl der Rechtsform besteht gesetzlicher Typenzwang.`,
+          `Der Begriff „Firma“ bezeichnet rechtlich die Bezeichnung, mit der das Unternehmen nach außen in Erscheinung tritt.`,
+          `Gesellschafter*innen von Personengesellschaften (z. B. GbR, oHG, KG) haften gemeinsam für die Verbindlichkeiten der Gesellschaft.`,
+          `Sowohl Personengesellschaften als auch Einzelunternehmen können ohne Einschränkung Aktien ausgeben.`
+        ],
+        correct: [0, 1, 2],
+        explanation: `Lektion II hält fest: Es besteht Typenzwang, „Firma“ ist die Bezeichnung nach außen, und bei Personengesellschaften haften Gesellschafter*innen gemeinsam. Die Herausgabe von Aktien ist hingegen auf Kapitalgesellschaften beschränkt.`
+      },
+      {
+        id: `q3`, themeId: `t1`, lesson: `Lektion I`, type: `single`,
+        prompt: `Was bildet laut Lektion I den Kern allen wirtschaftlichen Handelns, und worauf konzentriert sich das Wirtschaften?`,
+        options: [
+          `Gewinnmaximierung als Kern; Wirtschaften konzentriert sich auf freie Güter.`,
+          `Wertschöpfung als Kern; Wirtschaften konzentriert sich auf knappe Güter.`,
+          `Buchführung als Kern; Wirtschaften konzentriert sich auf Dienstleistungen.`,
+          `Verwaltung als Kern; Wirtschaften konzentriert sich auf öffentliche Haushalte.`
+        ],
+        correct: [1],
+        explanation: `In der Zusammenfassung von Lektion I heißt es wörtlich: Wertschöpfung ist der Kern allen wirtschaftlichen Handelns, und Wirtschaften konzentriert sich auf knappe Güter.`
+      },
+      {
+        id: `q4`, themeId: `t2`, lesson: `Lektion III`, type: `single`,
+        prompt: `Warum können Unternehmensstrategien laut Lektion III in der Praxis scheitern?`,
+        options: [
+          `Ausschließlich wegen fehlender gesetzlicher Vorgaben.`,
+          `Nur dann, wenn das Unternehmen zu wenige Mitarbeiter*innen hat.`,
+          `Sowohl an unzureichender strategischer Weitsicht der Planenden als auch an der Implementierung in die operativen Funktionsbereiche.`,
+          `Weil das Rechnungswesen grundsätzlich keine Rückschlüsse über den Erfolg zulässt.`
+        ],
+        correct: [2],
+        explanation: `Lektion III erklärt ausdrücklich, dass Strategien in den operativen Bereichen mit jeweils eigenen Leitungen umgesetzt werden müssen — sie können sowohl an unzureichender Weitsicht als auch an der Implementierung scheitern.`
+      },
+      {
+        id: `q5`, themeId: `t2`, lesson: `Lektion IV`, type: `multi`,
+        prompt: `Welche Aussagen zu Aufbau- und Ablauforganisation entsprechen Lektion IV? (Mehrere Antworten möglich)`,
+        options: [
+          `Bei der Aufbauorganisation folgt auf die Aufgabenanalyse (Differenzierung) die Aufgabensynthese (Integration zu Stellen).`,
+          `Stellen sollten unabhängig von konkreten Personen gebildet werden.`,
+          `Die Matrixorganisation gliedert den Aufbau nach zwei Dimensionen und führt zu einem Mehrliniensystem.`,
+          `Die Aufbauorganisation muss immer zuerst vollständig abgeschlossen werden, bevor Prozesse optimiert werden dürfen.`
+        ],
+        correct: [0, 1, 2],
+        explanation: `Alle ersten drei Aussagen stammen direkt aus Lektion IV. Die vierte Aussage ist ein klassischer Stolperstein: Aufbau- und Ablauforganisation bedürfen einer gleichgewichtigen Optimierung.`
+      },
+      {
+        id: `q6`, themeId: `t2`, lesson: `Lektion V`, type: `single`,
+        prompt: `Was kennzeichnet den Produktionsfaktor Arbeit im Vergleich zu sachlichen Produktionsfaktoren laut Lektion V?`,
+        options: [
+          `Er ist unbegrenzt lagerfähig und weist homogene Eigenschaften auf.`,
+          `Er wird ausschließlich von der Personalabteilung ohne Mitwirkung von Vorgesetzten gesteuert.`,
+          `Er ist weder lagerfähig noch homogen; Mitarbeitende sind Kostenfaktor und strategischer Erfolgsfaktor zugleich.`,
+          `Er unterliegt keinen gesetzlichen Regelungen hinsichtlich Arbeitszeit oder Kündigungsschutz.`
+        ],
+        correct: [2],
+        explanation: `Laut Lektion V ist der Produktionsfaktor Arbeit weder lagerfähig noch homogen. Mitarbeitende sind Kosten- und Erfolgsfaktor zugleich, und auch direkte Vorgesetzte und Interessenvertreter*innen wirken mit.`
+      },
+      {
+        id: `q7`, themeId: `t2`, lesson: `Lektion VII`, type: `single`,
+        prompt: `Welche Stellung nimmt die Informationstechnologie (IT) im Unternehmen nach Lektion VII ein?`,
+        options: [
+          `Sie ist ausschließlich für das externe Rechnungswesen zuständig.`,
+          `Sie ist ein Kernprozess aller unternehmerischen Tätigkeiten und relevant in allen betrieblichen Funktionen.`,
+          `Sie beschränkt sich auf den technischen Betrieb von Hardware ohne Strategie- und Controlling-Aufgaben.`,
+          `Sie gehört laut Bezugsrahmen direkt zur Wertschöpfung neben der Fertigung.`
+        ],
+        correct: [1],
+        explanation: `Lektion VII betont: IT ist ein Kernprozess aller unternehmerischen Tätigkeiten, in allen Funktionen relevant und umfasst Strategie, Koordination, Service, Infrastruktur und Controlling.`
+      },
+      {
+        id: `q8`, themeId: `t3`, lesson: `Lektion VIII`, type: `multi`,
+        prompt: `Welche Aussagen zu Innovationen und Innovationsstrategien sind nach Lektion VIII zutreffend? (Mehrere Antworten möglich)`,
+        options: [
+          `Innovationsziele sollten auf die Unternehmensstrategie ausgerichtet sein, bevor man sich mit konkreten Innovationsinhalten beschäftigt.`,
+          `Nur etwa 12 % der Innovationen sind auch wirtschaftlich erfolgreich.`,
+          `Der Hype Cycle skizziert den generellen Verlauf von Technologie-Innovationen.`,
+          `Innovationen verlaufen im Betrieb grundsätzlich konfliktfrei.`
+        ],
+        correct: [0, 1, 2],
+        explanation: `Lektion VIII weist auf die strategische Vorordnung, die geringe Erfolgsquote von ca. 12 %, den Hype Cycle sowie darauf hin, dass Innovationen betriebliche Konflikte auslösen können.`
+      },
+      {
+        id: `q9`, themeId: `t3`, lesson: `Lektion X`, type: `single`,
+        prompt: `Wie stellen sich die Lagerhaltungskosten im Modell der optimalen Bestellmenge (Lektion X) grafisch dar, und wann ist die Bestellmenge optimal?`,
+        options: [
+          `Als konstante Waagerechte; optimal ist die kleinstmögliche Bestellmenge.`,
+          `Als Gerade aus dem Ursprung (linear steigend); optimal ist die Menge, bei der die Summe aus Lagerhaltungs- und Bezugskosten minimal ist.`,
+          `Als fallende Kurve; optimal ist die größtmögliche Bestellmenge.`,
+          `Als Gerade aus dem Ursprung; optimal ist der Punkt, an dem nur die Bezugskosten gleich null sind.`
+        ],
+        correct: [1],
+        explanation: `Lektion X-4.3 beschreibt: Die Lagerhaltungskosten verlaufen grafisch als Gerade aus dem Ursprung heraus (X-Achse: Bestellmenge, Y-Achse: Kosten). Optimal ist der Zustand minimaler Gesamtkosten (Lagerhaltungs- + Bezugskosten).`
+      },
+      {
+        id: `q10`, themeId: `t4`, lesson: `Lektion XI`, type: `single`,
+        prompt: `Welche Kombination ordnet einen Prozesstyp der Fertigung korrekt zu und benennt das Verfahren für das optimale Produktionsprogramm bei mehreren Engpässen?`,
+        options: [
+          `Werkstattfertigung (Prozesstyp) und Statische Amortisationsrechnung`,
+          `Chargenfertigung (Prozesstyp) und Lineare Programmierung`,
+          `Fließfertigung (Prozesstyp) und SERVQUAL-Gap-Modell`,
+          `Baustellenfertigung (Prozesstyp) und Rentabilitätsvergleichsrechnung`
+        ],
+        correct: [1],
+        explanation: `Nach Lektion XI sind Einzel-, Serien-, Sorten-, Massen- und Chargenfertigung Prozesstypen (Werkstatt-, Gruppen-, Fließ- und Baustellenfertigung dagegen Organisationstypen). Bei mehreren Engpässen bestimmt die lineare Programmierung das optimale Programm.`
+      },
+      {
+        id: `q11`, themeId: `t4`, lesson: `Lektion XII`, type: `multi`,
+        prompt: `Welche Aussagen charakterisieren Dienstleistungen nach Lektion XII? (Mehrere Antworten möglich)`,
+        options: [
+          `Die Qualität von Dienstleistungen ist immer subjektiv und wird individuell von Kund*innen bestimmt.`,
+          `Die Service-Dominierte Logik löst in weiten Unternehmensbereichen die Güter-Dominierte Logik ab.`,
+          `Die Bereitstellung von Dienstleistungen ist komplex.`,
+          `Zur Messung von Dienstleistungsqualität werden u. a. das SERVQUAL-Gap-Modell, Beschwerdemanagement und Critical-Incident-Analysen genutzt.`
+        ],
+        correct: [0, 1, 2, 3],
+        explanation: `Alle vier Punkte stehen ausdrücklich in der Zusammenfassung von Lektion XII.`
+      },
+      {
+        id: `q12`, themeId: `t4`, lesson: `Lektion XIII`, type: `single`,
+        prompt: `Welcher Aussage zur Abgrenzung von Marketing, Werbung und Produktpolitik stimmt Lektion XIII zu?`,
+        options: [
+          `Marketing und Werbung sind synonyme Begriffe für Anzeigenschaltung.`,
+          `Marketing ist die marktorientierte Führung des gesamten Unternehmens; Werbung ist lediglich eine Facette der Kommunikationspolitik.`,
+          `Produktpolitik beschäftigt sich nur mit der Preisgestaltung, nicht mit Verpackung oder Service.`,
+          `Kommunikationspolitik verfolgt das Ziel, interne Produktionskosten zu senken.`
+        ],
+        correct: [1],
+        explanation: `Lektion XIII betont explizit „Marketing ≠ Werbung“: Marketing ist die marktorientierte Führung des gesamten Unternehmens; Werbung ist nur ein Teil der Kommunikationspolitik (Ziel: Kaufabsicht). Zur Produktpolitik zählen auch Verpackung und Service.`
+      },
+      {
+        id: `q13`, themeId: `t5`, lesson: `Lektion XIV`, type: `multi`,
+        prompt: `Welche Aussagen zu Finanzierungsformen treffen nach Lektion XIV zu? (Mehrere Antworten möglich)`,
+        options: [
+          `Bei der Fremdfinanzierung stehen Kredite von Banken, Lieferant*innen, Kund*innen oder Gesellschafter*innen sowie Schuldverschreibungen im Mittelpunkt.`,
+          `Eigenkapitalfinanzierung generiert Liquidität durch den Verkauf von Gesellschaftsanteilen oder die Ausgabe von Aktien.`,
+          `Innenfinanzierung kommt ohne direkte Kapitalzuführung von außen aus und benötigt einen finanzwirtschaftlichen Überschuss.`,
+          `Innenfinanzierung entsteht ausschließlich durch Aufnahme neuer Bankkredite.`
+        ],
+        correct: [0, 1, 2],
+        explanation: `Lektion XIV unterscheidet Außenfinanzierung (Eigenkapital über Anteile/Aktien; Fremdkapital über Kredite verschiedener Kapitalgebender und Schuldverschreibungen) von der Innenfinanzierung (aus internen Quellen über einen finanzwirtschaftlichen Überschuss).`
+      },
+      {
+        id: `q14`, themeId: `t5`, lesson: `Lektion XV`, type: `single`,
+        prompt: `Ein Betrieb vergleicht zwei Maschinen mithilfe der Rentabilitätsvergleichsrechnung (Lektion XV). Welche Entscheidung ist richtig?`,
+        options: [
+          `Man wählt die Maschine mit dem niedrigsten Anschaffungspreis, unabhängig von der Verzinsung.`,
+          `Man wählt die Maschine mit der höchsten durchschnittlichen Kapitalverzinsung, sofern sie mindestens die vorgegebene Mindestrentabilität erreicht.`,
+          `Man wählt die Maschine, deren Kosten zufällig gleich hoch sind wie bei der anderen.`,
+          `Man verwendet stattdessen automatisch die dynamische Amortisationsrechnung.`
+        ],
+        correct: [1],
+        explanation: `Laut Lektion XV entspricht die Rentabilität der durchschnittlichen Verzinsung des eingesetzten Kapitals. Vorteilhaft ist bei zwei Maschinen jene mit der höchsten Rentabilität, wobei zumindest die Mindestrentabilität erreicht werden sollte.`
+      },
+      {
+        id: `q15`, themeId: `t5`, lesson: `Lektion XVI`, type: `single`,
+        prompt: `Wie werden Kosten in der Kosten- und Leistungsrechnung (Lektion XVI) systematisch eingeteilt?`,
+        options: [
+          `Nach Soll und Haben sowie nach Aktiva und Passiva.`,
+          `Nach Zurechenbarkeit auf Kostenträger (Einzel- und Gemeinkosten) sowie nach betrieblichen Tätigkeiten (Material-, Fertigungs-, Verwaltungs- und Vertriebsbereich).`,
+          `Ausschließlich nach steuerlichen Einkunftsarten gemäß § 2 EStG.`,
+          `Nach Prozesstypen (Einzel- bis Chargenfertigung).`
+        ],
+        correct: [1],
+        explanation: `Lektion XVI kategorisiert Kosten nach Zurechenbarkeit auf Kostenträger in Einzel- und Gemeinkosten sowie — vorbereitend für die Kostenträgerrechnung — in Material-, Fertigungs-, Verwaltungs- und Vertriebsbereich.`
+      },
+      {
+        id: `q16`, themeId: `t6`, lesson: `Lektion XVII`, type: `single`,
+        prompt: `Auf welcher Seite der Bilanz finden sich liquide Mittel (Geld/Bankguthaben), und was zeigt die Passivseite laut Lektion XVII?`,
+        options: [
+          `Liquide Mittel stehen auf der Passivseite oben rechts; die Aktivseite zeigt zukünftige Schulden.`,
+          `Liquide Mittel stehen auf der Aktivseite unten links; die Passivseite enthält eher „Erinnerungen“ daran, dass Kapitalgebenden irgendwann Zahlungen zu leisten sind.`,
+          `Liquide Mittel stehen gar nicht in der Bilanz, sondern nur in der GuV.`,
+          `Beide Seiten der Bilanz zeigen ausschließlich periodenbezogene Aufwendungen und Erträge.`
+        ],
+        correct: [1],
+        explanation: `Lektion XVII hebt genau diesen häufigen Irrtum hervor: Geld und Bankguthaben stehen auf der Aktivseite unten links — die Passivseite zeigt die Verpflichtungen („Erinnerungen“) gegenüber Kapitalgebenden.`
+      },
+      {
+        id: `q17`, themeId: `t6`, lesson: `Lektion XVII`, type: `multi`,
+        prompt: `Welche Aussagen zum Jahresabschluss und zur Buchführung treffen nach Lektion XVII zu? (Mehrere Antworten möglich)`,
+        options: [
+          `Die Bilanz ist eine kontenförmige, stichtagsbezogene Gegenüberstellung von Vermögen und Schulden (Eigenkapital = Vermögen − Schulden).`,
+          `Die Gewinn- und Verlustrechnung (GuV) stellt periodenbezogen Aufwand und Ertrag als Veränderungen des Eigenkapitals dar.`,
+          `Der Lagebericht ergänzt die Rechnungslegung um erläuternde und prognostische Elemente.`,
+          `Ein Buchungssatz enthält immer eine Soll-Seite und eine Haben-Seite.`
+        ],
+        correct: [0, 1, 2, 3],
+        explanation: `Alle vier Aussagen sind zentrale Lernpunkte am Abschluss von Lektion XVII.`
+      },
+      {
+        id: `q18`, themeId: `t6`, lesson: `Lektion XVIII`, type: `single`,
+        prompt: `Worauf stützen sich subjektive und objektive Steuerpflicht im Einkommensteuerrecht laut Lektion XVIII?`,
+        options: [
+          `Subjektive Steuerpflicht richtet sich nach dem Umsatz; objektive Steuerpflicht nach dem Alter.`,
+          `Subjektive Steuerpflicht richtet sich nach Wohnsitz oder gewöhnlichem Aufenthalt (unbeschränkt/beschränkt); objektive Steuerpflicht nach dem zu versteuernden Einkommen aus 7 Einkunftsarten (§ 2 EStG).`,
+          `Beide Begriffe bedeuten dasselbe und hängen vom Gesellschaftsvertrag ab.`,
+          `Die objektive Steuerpflicht wird aus der Anzahl der Mitarbeitenden abgeleitet.`
+        ],
+        correct: [1],
+        explanation: `Lektion XVIII unterscheidet: Subjektive Steuerpflicht = Wohnsitz oder gewöhnlicher Aufenthalt (unbeschränkt vs. beschränkt); objektive/sachliche Steuerpflicht = zu versteuerndes Einkommen aus insgesamt 7 Einkunftsarten nach § 2 EStG.`
+      }
+    ];
+
+    const GLOSSARY_CATS = [
+      { id: `all`, label: `Alle Bereiche` },
+      { id: `abbr`, label: `Nur Abkürzungen` },
+      { id: `t1`, label: `Grundlagen & Recht` },
+      { id: `t2`, label: `Führung, Orga, Personal & IT` },
+      { id: `t3`, label: `Innovation & Beschaffung` },
+      { id: `t4`, label: `Fertigung, Service & Marketing` },
+      { id: `t5`, label: `Finanzierung, Investition & KLR` },
+      { id: `t6`, label: `Bilanz & Steuern` }
+    ];
+
+    const ALL_LESSON_IDS = THEMES.flatMap(t => t.lessons.map(l => l.id));
+
+    let appState = {
+      theme: `light`,
+      activeTab: `map`,
+      activeThemeId: `t1`,
+      completedLessons: [],
+      glossaryQuery: ``,
+      glossaryCat: `all`,
+      quizHistory: {
+        lastPct: null,
+        bestPct: null,
+        totalAnswered: 0
+      }
+    };
+
+    let quizState = {
+      topic: `all`,
+      items: [],
+      currentIndex: 0,
+      selected: [],
+      submitted: false,
+      results: []
+    };
+
+    let orderQtySim = 120;
+
+    function getThemeIconSvg(isDark) {
+      if (isDark) {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+      }
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    }
+
+    function applyThemeUI() {
+      const isDark = appState.theme === `dark`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const iconEl = document.getElementById(`theme-toggle-icon`);
+      const labelEl = document.getElementById(`theme-toggle-label`);
+      if (iconEl) iconEl.innerHTML = getThemeIconSvg(isDark);
+      if (labelEl) labelEl.textContent = isDark ? `Light Mode` : `Dark Mode`;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      applyThemeUI();
+      persistState();
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      const tabs = [`map`, `modules`, `glossary`, `quiz`];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-` + t);
+        const panel = document.getElementById(`view-` + t);
+        if (btn) btn.setAttribute(`aria-selected`, t === tabName ? `true` : `false`);
+        if (panel) {
+          if (t === tabName) {
+            panel.classList.add(`is-active`);
+          } else {
+            panel.classList.remove(`is-active`);
+          }
+        }
+      });
+      persistState();
+    }
+
+    function openModule(themeId) {
+      appState.activeThemeId = themeId;
+      renderModules();
+      switchTab(`modules`);
+    }
+
+    function openModuleFromLesson(lessonLabel) {
+      const found = THEMES.find(t => t.lessons.some(l => l.code === lessonLabel));
+      if (found) {
+        openModule(found.id);
+      }
+    }
+
+    function toggleLessonComplete(lessonId) {
+      const idx = appState.completedLessons.indexOf(lessonId);
+      if (idx === -1) {
+        appState.completedLessons.push(lessonId);
+      } else {
+        appState.completedLessons.splice(idx, 1);
+      }
+      updateKPIs();
+      renderMap();
+      renderModules();
+      persistState();
+    }
+
+    function toggleThemeComplete(themeId) {
+      const theme = THEMES.find(t => t.id === themeId);
+      if (!theme) return;
+      const allDone = theme.lessons.every(l => appState.completedLessons.includes(l.id));
+      if (allDone) {
+        theme.lessons.forEach(l => {
+          const i = appState.completedLessons.indexOf(l.id);
+          if (i !== -1) appState.completedLessons.splice(i, 1);
+        });
+      } else {
+        theme.lessons.forEach(l => {
+          if (!appState.completedLessons.includes(l.id)) {
+            appState.completedLessons.push(l.id);
+          }
+        });
+      }
+      updateKPIs();
+      renderMap();
+      renderModules();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Erneut klicken zum Zurücksetzen`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Fortschritt zurücksetzen`;
+      appState.completedLessons = [];
+      updateKPIs();
+      renderMap();
+      renderModules();
+      persistState();
+    }
+
+    function updateKPIs() {
+      const totalL = ALL_LESSON_IDS.length;
+      const doneL = appState.completedLessons.filter(id => ALL_LESSON_IDS.includes(id)).length;
+      const pct = totalL > 0 ? Math.round((doneL / totalL) * 100) : 0;
+      const doneThemes = THEMES.filter(t => t.lessons.every(l => appState.completedLessons.includes(l.id))).length;
+
+      const headerProg = document.getElementById(`header-progress-text`);
+      if (headerProg) headerProg.textContent = `${doneL} / ${totalL} Lektionen`;
+
+      const kpiLVal = document.getElementById(`kpi-lessons-val`);
+      const kpiLPct = document.getElementById(`kpi-lessons-pct`);
+      const kpiLBar = document.getElementById(`kpi-lessons-bar`);
+      if (kpiLVal) kpiLVal.textContent = `${doneL} / ${totalL}`;
+      if (kpiLPct) kpiLPct.textContent = `${pct} % abgeschlossen`;
+      if (kpiLBar) kpiLBar.style.width = `${pct}%`;
+
+      const kpiTVal = document.getElementById(`kpi-themes-val`);
+      if (kpiTVal) kpiTVal.textContent = `${doneThemes} / ${THEMES.length}`;
+
+      const kpiGVal = document.getElementById(`kpi-glossary-val`);
+      if (kpiGVal) kpiGVal.textContent = String(GLOSSARY.length);
+
+      const kpiQVal = document.getElementById(`kpi-quiz-val`);
+      const kpiQSub = document.getElementById(`kpi-quiz-sub`);
+      if (kpiQVal && kpiQSub) {
+        if (appState.quizHistory && appState.quizHistory.bestPct !== null) {
+          kpiQVal.textContent = `${appState.quizHistory.bestPct} %`;
+          kpiQSub.textContent = `Letzter Test: ${appState.quizHistory.lastPct} % (${appState.quizHistory.totalAnswered} Antworten)`;
+        } else {
+          kpiQVal.textContent = `—`;
+          kpiQSub.textContent = `Noch kein Test abgeschlossen`;
+        }
+      }
+    }
+
+    function renderThemeCard(theme) {
+      const doneCount = theme.lessons.filter(l => appState.completedLessons.includes(l.id)).length;
+      const totalCount = theme.lessons.length;
+      const allDone = doneCount === totalCount;
+
+      const lessonsHtml = theme.lessons.map(l => {
+        const checked = appState.completedLessons.includes(l.id);
+        return `
+          <li class="lesson-check-item">
+            <label for="chk-${l.id}">
+              <input type="checkbox" id="chk-${l.id}" ${checked ? `checked` : ``} onchange="toggleLessonComplete('${l.id}')">
+              <span class="lesson-code">${l.code}</span>
+              <span>${l.title}</span>
+            </label>
+          </li>
+        `;
+      }).join(``);
+
+      return `
+        <article class="theme-card ${allDone ? `is-done` : ``}">
+          <div class="theme-card-top">
+            <div>
+              <span class="mono-label">Thema ${theme.num}</span>
+              <h3 class="theme-card-title">${theme.title}</h3>
+            </div>
+            <span class="theme-badge ${allDone ? `done` : ``}">${doneCount} / ${totalCount}</span>
+          </div>
+          <p class="theme-card-desc">${theme.desc}</p>
+          <ul class="lesson-checklist">${lessonsHtml}</ul>
+          <div class="theme-card-footer">
+            <button type="button" class="btn btn-ghost" onclick="toggleThemeComplete('${theme.id}')">${allDone ? `Thema öffnen` : `Alle abhaken`}</button>
+            <button type="button" class="btn btn-primary" onclick="openModule('${theme.id}')">Lernmodul öffnen</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMap() {
+      const container = document.getElementById(`map-container`);
+      if (!container) return;
+
+      const t1 = THEMES[0];
+      const t2 = THEMES[1];
+      const t3 = THEMES[2];
+      const t4 = THEMES[3];
+      const t5 = THEMES[4];
+      const t6 = THEMES[5];
+
+      container.innerHTML = `
+        <div class="arch-tier">
+          <div class="arch-tier-header">
+            <span class="mono-label">Stufe 1 · Fundament &amp; Konstitutive Rahmenbedingungen</span>
+            <span class="mono-label">Voraussetzung für alle Unternehmensprozesse</span>
+          </div>
+          ${renderThemeCard(t1)}
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">↓ bildet den rechtlichen &amp; marktwirtschaftlichen Rahmen für</div>
+
+        <div class="arch-tier">
+          <div class="arch-tier-header">
+            <span class="mono-label">Stufe 2 · Unternehmensführung &amp; Querschnittsfunktionen</span>
+            <span class="mono-label">Steuerung aller Teilbereiche (Bezugsrahmen inkl. Controlling)</span>
+          </div>
+          ${renderThemeCard(t2)}
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">↓ steuert und koordiniert die operative Wertschöpfung</div>
+
+        <div class="arch-tier">
+          <div class="arch-tier-header">
+            <span class="mono-label">Stufe 3 · Wertschöpfung (Bezugsrahmen inkl. Logistik)</span>
+            <span class="mono-label">Von Innovation &amp; Beschaffung bis Fertigung, Service &amp; Absatz</span>
+          </div>
+          <div class="arch-grid-2">
+            ${renderThemeCard(t3)}
+            ${renderThemeCard(t4)}
+          </div>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">↓ erfordert Kapital und liefert Zahlen für Rückschlüsse an die Geschäftsführung</div>
+
+        <div class="arch-tier">
+          <div class="arch-tier-header">
+            <span class="mono-label">Stufe 4 · Finanzwirtschaft, Internes &amp; Externes Rechnungswesen, Steuern</span>
+            <span class="mono-label">Dokumentation, Steuerung &amp; Rechenschaft</span>
+          </div>
+          <div class="arch-grid-2">
+            ${renderThemeCard(t5)}
+            ${renderThemeCard(t6)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWidget(widgetType) {
+      if (widgetType === `price-mechanism`) {
+        return `
+          <div class="model-widget">
+            <span class="mono-label">Modell-Überblick · Dezentrale Preissteuerung (Lektion I)</span>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Marktsituation</th>
+                  <th>Preissignal</th>
+                  <th>Wirkung auf Produktion &amp; Nachfrage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Angebotsüberschuss</strong> (Angebot &gt; Konsum)</td>
+                  <td>Preisminderung (z. B. Rabattaktionen)</td>
+                  <td>Produktion wird weniger attraktiv; Konsumierende werden zu mehr Nachfrage stimuliert.</td>
+                </tr>
+                <tr>
+                  <td><strong>Überplanmäßige Nachfrage</strong></td>
+                  <td>Preissteigerung</td>
+                  <td>Unternehmen realisieren Gewinnchancen; Nachfrage passt sich dezentral an.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (widgetType === `hr-cycle`) {
+        const steps = [
+          `Personalbedarfsplanung`, `Personalrekrutierung`, `Personalauswahlverfahren`,
+          `Personaleinsatz-Planung`, `Personalführung`, `Personalentwicklung`, `Personalfreisetzung`
+        ];
+        return `
+          <div class="model-widget">
+            <span class="mono-label">Prozesskette · 7 Aufgaben entlang des Beschäftigungszyklus (Abbildung 3, Lektion V)</span>
+            <div class="cycle-strip">
+              ${steps.map((s, i) => `
+                <div class="cycle-step">
+                  <span class="cycle-step-num">0${i + 1}</span>
+                  <span>${s}</span>
+                </div>
+              `).join(``)}
+            </div>
+          </div>
+        `;
+      }
+      if (widgetType === `order-quantity`) {
+        return `
+          <div class="model-widget" id="order-qty-widget">
+            <span class="mono-label">Schema · Optimale Bestellmenge (Abbildung 28, Lektion X)</span>
+            <p style="margin:0; font-size:0.9rem; color: var(--on-surface-variant);">
+              Lagerhaltungskosten steigen als Gerade aus dem Ursprung linear mit der Bestellmenge (X-Achse), während Bezugskosten pro Stück mit größeren Bestellungen sinken. Das Optimum liegt im Minimum der Gesamtkosten.
+            </p>
+            <div class="slider-row">
+              <div class="field-group" style="flex:1; min-width: 200px;">
+                <label class="field-label" for="order-qty-slider">Bestellmenge (X-Achse) zur Veranschaulichung variieren: <strong id="order-qty-readout">${orderQtySim} Stück</strong></label>
+                <input type="range" id="order-qty-slider" min="40" max="240" step="10" value="${orderQtySim}" oninput="updateOrderQtyChart(this.value)">
+              </div>
+              <div class="mono-label" id="order-qty-status">Optimum bei 120 Stück</div>
+            </div>
+            <div id="order-qty-svg-wrap" style="min-height: 210px;"></div>
+          </div>
+        `;
+      }
+      if (widgetType === `production-matrix`) {
+        return `
+          <div class="model-widget">
+            <span class="mono-label">Abgrenzung · Prozesstypen vs. Organisationstypen (Lektion XI)</span>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Prozesstypen (erzeugnisbezogene Systematik)</th>
+                  <th>Organisationstypen (Anordnung Arbeitsplätze &amp; Maschinen)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Einzelfertigung</td><td>Werkstattfertigung</td></tr>
+                <tr><td>Serienfertigung</td><td>Gruppenfertigung</td></tr>
+                <tr><td>Sortenfertigung</td><td>Fließfertigung</td></tr>
+                <tr><td>Massenfertigung</td><td>Baustellenfertigung</td></tr>
+                <tr><td>Chargenfertigung</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (widgetType === `klr-areas`) {
+        return `
+          <div class="model-widget">
+            <span class="mono-label">Kostengliederung nach betrieblichen Tätigkeitsbereichen (Lektion XVI)</span>
+            <div class="cycle-strip">
+              <div class="cycle-step"><span class="cycle-step-num">01</span><strong>Materialbereich</strong><br>Einkauf und Lagerung</div>
+              <div class="cycle-step"><span class="cycle-step-num">02</span><strong>Fertigungsbereich</strong><br>Produkterstellung</div>
+              <div class="cycle-step"><span class="cycle-step-num">03</span><strong>Verwaltungsbereich</strong><br>Verwaltung</div>
+              <div class="cycle-step"><span class="cycle-step-num">04</span><strong>Vertriebsbereich</strong><br>Veräußerung des Produkts</div>
+            </div>
+          </div>
+        `;
+      }
+      if (widgetType === `balance-sheet`) {
+        return `
+          <div class="model-widget">
+            <span class="mono-label">Bilanz-Struktur laut Lektion XVII (stichtagsbezogen)</span>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Aktivseite (Vermögen)</th>
+                  <th>Passivseite (Eigenkapital &amp; Schulden)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Vermögensgegenstände des Betriebs</td>
+                  <td><strong>Eigenkapital</strong> (= Vermögen − Schulden)</td>
+                </tr>
+                <tr>
+                  <td><strong>Unten links:</strong> Liquide Mittel (Geld / Bankguthaben)</td>
+                  <td><strong>Schulden:</strong> „Erinnerungen“, dass Kapitalgebenden irgendwann Zahlungen zu leisten sind</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      return ``;
+    }
+
+    function updateOrderQtyChart(val) {
+      orderQtySim = Number(val) || 120;
+      const readout = document.getElementById(`order-qty-readout`);
+      const status = document.getElementById(`order-qty-status`);
+      if (readout) readout.textContent = `${orderQtySim} Stück`;
+      if (status) {
+        if (orderQtySim === 120) {
+          status.textContent = `Optimum erreicht: Gesamtkosten minimal`;
+        } else if (orderQtySim < 120) {
+          status.textContent = `Kleine Menge: hohe Bezugskosten dominieren`;
+        } else {
+          status.textContent = `Große Menge: hohe Lagerhaltungskosten dominieren`;
+        }
+      }
+      drawOrderQtySvg();
+    }
+
+    function drawOrderQtySvg() {
+      const wrap = document.getElementById(`order-qty-svg-wrap`);
+      if (!wrap) return;
+      const w = 560;
+      const h = 200;
+      const padL = 46;
+      const padR = 20;
+      const padT = 16;
+      const padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Schematic curves normalized to q in [40..240], optimum at q = 120
+      const qToX = q => padL + ((q - 20) / 230) * plotW;
+      const costToY = c => padT + plotH - (c / 100) * plotH;
+
+      const holdingCost = q => q * 0.25;
+      const orderCost = q => 3600 / q;
+      const totalCost = q => holdingCost(q) + orderCost(q);
+
+      let holdPts = [];
+      let orderPts = [];
+      let totalPts = [];
+      for (let q = 40; q <= 240; q += 10) {
+        holdPts.push(`${qToX(q).toFixed(1)},${costToY(holdingCost(q)).toFixed(1)}`);
+        orderPts.push(`${qToX(q).toFixed(1)},${costToY(orderCost(q)).toFixed(1)}`);
+        totalPts.push(`${qToX(q).toFixed(1)},${costToY(totalCost(q)).toFixed(1)}`);
+      }
+
+      const selX = qToX(orderQtySim).toFixed(1);
+      const selY = costToY(totalCost(orderQtySim)).toFixed(1);
+      const optX = qToX(120).toFixed(1);
+      const optY = costToY(totalCost(120)).toFixed(1);
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width: 620px; display:block;" role="img" aria-label="Schematischer Kostenverlauf der optimalen Bestellmenge">
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="${padL - 8}" y="${padT + 10}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Kosten</text>
+          <text x="${padL + plotW}" y="${padT + plotH + 24}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Bestellmenge (X)</text>
+
+          <line x1="${qToX(20)}" y1="${costToY(holdingCost(20))}" x2="${qToX(240)}" y2="${costToY(holdingCost(240))}" stroke="var(--data-3)" stroke-width="2"/>
+          <polyline fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 3" points="${orderPts.join(` `)}"/>
+          <polyline fill="none" stroke="var(--data-1)" stroke-width="2.5" points="${totalPts.join(` `)}"/>
+
+          <line x1="${optX}" y1="${optY}" x2="${optX}" y2="${padT + plotH}" stroke="var(--outline)" stroke-dasharray="3 3"/>
+          <circle cx="${optX}" cy="${optY}" r="4.5" fill="var(--tertiary)"/>
+          <text x="${Number(optX) + 6}" y="${Number(optY) - 6}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">Optimum</text>
+
+          <line x1="${selX}" y1="${padT}" x2="${selX}" y2="${padT + plotH}" stroke="var(--primary)" stroke-width="1.5"/>
+          <circle cx="${selX}" cy="${selY}" r="5" fill="var(--primary)"/>
+
+          <text x="${qToX(240)}" y="${costToY(holdingCost(240)) - 6}" text-anchor="end" fill="var(--data-3)" font-family="var(--font-label)" font-size="10">Lagerhaltungskosten (Ursprungsgerade)</text>
+          <text x="${qToX(240)}" y="${costToY(totalCost(240)) - 8}" text-anchor="end" fill="var(--data-1)" font-family="var(--font-label)" font-size="10">Gesamtkosten</text>
+          <text x="${qToX(60) + 6}" y="${costToY(orderCost(60))}" fill="var(--data-2)" font-family="var(--font-label)" font-size="10">Bezugskosten</text>
+        </svg>
+      `;
+    }
+
+    function renderModules() {
+      const sidebar = document.getElementById(`module-sidebar`);
+      const detail = document.getElementById(`module-detail`);
+      const indicator = document.getElementById(`module-progress-indicator`);
+      if (!sidebar || !detail) return;
+
+      const activeIdx = THEMES.findIndex(t => t.id === appState.activeThemeId);
+      const theme = THEMES[activeIdx >= 0 ? activeIdx : 0];
+
+      if (indicator) {
+        indicator.textContent = `Thema ${theme.num} von 0${THEMES.length}`;
+      }
+
+      sidebar.innerHTML = THEMES.map(t => {
+        const done = t.lessons.filter(l => appState.completedLessons.includes(l.id)).length;
+        const active = t.id === theme.id;
+        return `
+          <button type="button" class="side-nav-btn ${active ? `is-active` : ``}" onclick="openModule('${t.id}')">
+            <span class="side-nav-meta">
+              <span>THEMA ${t.num}</span>
+              <span>${done}/${t.lessons.length}</span>
+            </span>
+            <span>${t.shortTitle}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const themeDone = theme.lessons.filter(l => appState.completedLessons.includes(l.id)).length;
+      const allThemeDone = themeDone === theme.lessons.length;
+
+      const lessonsHtml = theme.lessons.map(l => {
+        const isDone = appState.completedLessons.includes(l.id);
+        return `
+          <article class="lesson-block" id="lesson-${l.id}">
+            <div class="lesson-block-header">
+              <div>
+                <span class="mono-label">${l.code}</span>
+                <h3 class="lesson-block-title">${l.title}</h3>
+              </div>
+              <button type="button" class="btn ${isDone ? `btn-secondary` : `btn-ghost`}" onclick="toggleLessonComplete('${l.id}')">
+                ${isDone ? `✓ Bearbeitet` : `Als bearbeitet markieren`}
+              </button>
+            </div>
+
+            <ul class="concept-list">
+              ${l.concepts.map(c => `<li>${c}</li>`).join(``)}
+            </ul>
+
+            ${l.formula ? `<div class="formula-box"><strong>Zentrale Formel:</strong> ${l.formula}</div>` : ``}
+            ${l.widgetType ? renderWidget(l.widgetType) : ``}
+
+            <div class="callout-grid">
+              <div class="callout callout-warn">
+                <div class="callout-title">Klausur- &amp; Verständnis-Stolperstein</div>
+                <div>${l.stolperstein}</div>
+              </div>
+              <div class="callout callout-example">
+                <div class="callout-title">${l.exampleLabel}</div>
+                <div>${l.example}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      detail.innerHTML = `
+        <div class="module-hero">
+          <div class="module-hero-top">
+            <div>
+              <span class="mono-label">${theme.tier}</span>
+              <h3 class="section-title" style="margin-top: var(--space-xs);"><strong>${theme.num} · ${theme.title}</strong></h3>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="toggleThemeComplete('${theme.id}')">
+              ${allThemeDone ? `Alle Haken entfernen` : `Komplettes Thema abhaken (${themeDone}/${theme.lessons.length})`}
+            </button>
+          </div>
+          <p style="margin:0; color: var(--on-surface-variant); max-width: 70ch;">${theme.desc}</p>
+        </div>
+        ${lessonsHtml}
+      `;
+
+      if (theme.id === `t3`) {
+        drawOrderQtySvg();
+      }
+    }
+
+    function renderGlossaryChips() {
+      const container = document.getElementById(`glossary-chips`);
+      if (!container) return;
+      container.innerHTML = GLOSSARY_CATS.map(c => `
+        <button type="button" class="filter-chip ${appState.glossaryCat === c.id ? `is-active` : ``}" onclick="setGlossaryCat('${c.id}')">
+          ${c.label}
+        </button>
+      `).join(``);
+    }
+
+    function setGlossaryCat(catId) {
+      appState.glossaryCat = catId;
+      renderGlossaryChips();
+      filterGlossary();
+      persistState();
+    }
+
+    function clearGlossaryFilter() {
+      const input = document.getElementById(`glossary-search-input`);
+      if (input) input.value = ``;
+      appState.glossaryQuery = ``;
+      appState.glossaryCat = `all`;
+      renderGlossaryChips();
+      filterGlossary();
+      persistState();
+    }
+
+    function filterGlossary() {
+      const input = document.getElementById(`glossary-search-input`);
+      const q = input ? input.value.trim().toLowerCase() : appState.glossaryQuery.toLowerCase();
+      appState.glossaryQuery = input ? input.value : ``;
+
+      const filtered = GLOSSARY.filter(item => {
+        if (appState.glossaryCat === `abbr` && !item.abbr) return false;
+        if (appState.glossaryCat !== `all` && appState.glossaryCat !== `abbr` && item.cat !== appState.glossaryCat) return false;
+        if (!q) return true;
+        return (
+          item.term.toLowerCase().includes(q) ||
+          item.abbr.toLowerCase().includes(q) ||
+          item.def.toLowerCase().includes(q) ||
+          item.lesson.toLowerCase().includes(q)
+        );
+      });
+
+      const countEl = document.getElementById(`glossary-count-label`);
+      if (countEl) countEl.textContent = `${filtered.length} von ${GLOSSARY.length} Begriffen`;
+
+      const grid = document.getElementById(`glossary-grid`);
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="note-strip" style="grid-column: 1 / -1;">
+            <strong>Keine Treffer gefunden.</strong> Für diesen Suchbegriff oder Filter liegen keine Einträge vor. Passen Sie Ihre Eingabe an oder setzen Sie den Filter zurück.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="glossary-card">
+          <div class="glossary-card-head">
+            <h3 class="glossary-term">
+              ${item.term}${item.abbr ? `<span class="glossary-abbr">${item.abbr}</span>` : ``}
+            </h3>
+            <button type="button" class="glossary-source-btn" onclick="openModuleFromLesson('${item.lesson}')">${item.lesson} →</button>
+          </div>
+          <p style="margin:0; font-size:0.92rem; color: var(--on-surface-variant);">${item.def}</p>
+        </article>
+      `).join(``);
+    }
+
+    function startQuiz() {
+      const sel = document.getElementById(`quiz-topic-select`);
+      const topic = sel ? sel.value : `all`;
+      quizState.topic = topic;
+      quizState.items = topic === `all` ? QUESTIONS.slice() : QUESTIONS.filter(q => q.themeId === topic);
+      quizState.currentIndex = 0;
+      quizState.selected = [];
+      quizState.submitted = false;
+      quizState.results = [];
+      renderQuiz();
+    }
+
+    function toggleQuizOption(idx) {
+      if (quizState.submitted) return;
+      const q = quizState.items[quizState.currentIndex];
+      if (!q) return;
+
+      if (q.type === `single`) {
+        quizState.selected = [idx];
+      } else {
+        const pos = quizState.selected.indexOf(idx);
+        if (pos === -1) {
+          quizState.selected.push(idx);
+        } else {
+          quizState.selected.splice(pos, 1);
+        }
+      }
+      renderQuiz();
+    }
+
+    function submitQuizAnswer() {
+      if (quizState.submitted || quizState.selected.length === 0) return;
+      const q = quizState.items[quizState.currentIndex];
+      if (!q) return;
+
+      const sortedSel = quizState.selected.slice().sort((a, b) => a - b);
+      const sortedCor = q.correct.slice().sort((a, b) => a - b);
+      const isCorrect = sortedSel.length === sortedCor.length && sortedSel.every((v, i) => v === sortedCor[i]);
+
+      quizState.submitted = true;
+      quizState.results.push({
+        questionId: q.id,
+        themeId: q.themeId,
+        isCorrect: isCorrect
+      });
+
+      renderQuiz();
+    }
+
+    function nextQuizQuestion() {
+      if (quizState.currentIndex + 1 < quizState.items.length) {
+        quizState.currentIndex += 1;
+        quizState.selected = [];
+        quizState.submitted = false;
+        renderQuiz();
+      } else {
+        const correctCount = quizState.results.filter(r => r.isCorrect).length;
+        const pct = Math.round((correctCount / quizState.items.length) * 100);
+        appState.quizHistory.lastPct = pct;
+        appState.quizHistory.totalAnswered += quizState.items.length;
+        if (appState.quizHistory.bestPct === null || pct > appState.quizHistory.bestPct) {
+          appState.quizHistory.bestPct = pct;
+        }
+        updateKPIs();
+        persistState();
+        quizState.currentIndex += 1;
+        renderQuiz();
+      }
+    }
+
+    function startQuizForTheme(themeId) {
+      const sel = document.getElementById(`quiz-topic-select`);
+      if (sel) sel.value = themeId;
+      startQuiz();
+      switchTab(`quiz`);
+    }
+
+    function renderQuiz() {
+      const stage = document.getElementById(`quiz-stage`);
+      const progLabel = document.getElementById(`quiz-progress-label`);
+      if (!stage) return;
+
+      const total = quizState.items.length;
+      if (total === 0) {
+        stage.innerHTML = `<div class="note-strip">Keine Fragen für diese Auswahl gefunden.</div>`;
+        return;
+      }
+
+      if (quizState.currentIndex >= total) {
+        const correctCount = quizState.results.filter(r => r.isCorrect).length;
+        const pct = Math.round((correctCount / total) * 100);
+        if (progLabel) progLabel.textContent = `Auswertung (${correctCount} / ${total})`;
+
+        const themeIdsInQuiz = Array.from(new Set(quizState.items.map(q => q.themeId)));
+        const breakdownHtml = themeIdsInQuiz.map(tid => {
+          const themeObj = THEMES.find(t => t.id === tid);
+          const tRes = quizState.results.filter(r => r.themeId === tid);
+          const tCorrect = tRes.filter(r => r.isCorrect).length;
+          const tPct = Math.round((tCorrect / tRes.length) * 100);
+          const needsRepeat = tPct < 70;
+          return `
+            <div class="summary-row">
+              <div>
+                <span class="mono-label">Thema ${themeObj ? themeObj.num : ``}</span>
+                <div style="font-weight: 600;">${themeObj ? themeObj.title : tid}</div>
+                <div style="font-size:0.875rem; color: var(--on-surface-variant);">${tCorrect} von ${tRes.length} Fragen richtig (${tPct} %)</div>
+              </div>
+              <div style="display:flex; align-items:center; gap: var(--space-sm); flex-wrap:wrap;">
+                <span class="status-tag ${needsRepeat ? `repeat` : `ok`}">
+                  ${needsRepeat ? `Wiederholung empfohlen` : `Sicher beherrscht`}
+                </span>
+                ${needsRepeat ? `<button type="button" class="btn btn-secondary" onclick="openModule('${tid}')">Lernmodul wiederholen</button>` : ``}
+              </div>
+            </div>
+          `;
+        }).join(``);
+
+        const weakThemes = themeIdsInQuiz.filter(tid => {
+          const tRes = quizState.results.filter(r => r.themeId === tid);
+          const tCorrect = tRes.filter(r => r.isCorrect).length;
+          return (tCorrect / tRes.length) < 0.7;
+        });
+
+        stage.innerHTML = `
+          <div class="quiz-summary">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap: var(--space-md); align-items:center;">
+              <div>
+                <span class="mono-label">Selbsttest-Ergebnis</span>
+                <h3 class="section-title" style="margin-top: var(--space-xs);"><strong>${correctCount} von ${total} Punkten (${pct} %)</strong></h3>
+                <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);">
+                  ${weakThemes.length === 0
+                    ? `Sehr stark! Alle geprüften Themenbereiche sitzen mit mindestens 70 % sicher.`
+                    : `Empfehlung: Wiederholen Sie die unten markierten Themenmodule gezielt und testen Sie diese anschließend erneut.`}
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="startQuiz()">Selbsttest wiederholen</button>
+            </div>
+            <div style="display:grid; gap: var(--space-xs);">${breakdownHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quizState.items[quizState.currentIndex];
+      const themeObj = THEMES.find(t => t.id === q.themeId);
+      if (progLabel) progLabel.textContent = `Frage ${quizState.currentIndex + 1} von ${total}`;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optionsHtml = q.options.map((opt, idx) => {
+        const isSelected = quizState.selected.includes(idx);
+        const isCorrectOpt = q.correct.includes(idx);
+        let stateClass = ``;
+        if (quizState.submitted) {
+          if (isCorrectOpt) stateClass = `is-correct`;
+          else if (isSelected && !isCorrectOpt) stateClass = `is-wrong`;
+        } else if (isSelected) {
+          stateClass = `is-selected`;
+        }
+
+        return `
+          <button type="button" class="quiz-option ${stateClass}" ${quizState.submitted ? `disabled` : ``} onclick="toggleQuizOption(${idx})">
+            <span class="quiz-option-marker">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const lastRes = quizState.submitted ? quizState.results[quizState.results.length - 1] : null;
+      const feedbackHtml = quizState.submitted && lastRes ? `
+        <div class="quiz-feedback ${lastRes.isCorrect ? `ok` : `err`}" aria-live="polite">
+          <div class="mono-label" style="color: ${lastRes.isCorrect ? `var(--tertiary)` : `var(--error)`};">
+            ${lastRes.isCorrect ? `✓ Richtig beantwortet` : `✕ Nicht ganz richtig`} · Quelle: ${q.lesson}
+          </div>
+          <div>${q.explanation}</div>
+        </div>
+      ` : ``;
+
+      stage.innerHTML = `
+        <div class="quiz-card">
+          <div class="quiz-meta">
+            <span class="mono-label">Thema ${themeObj ? themeObj.num : ``} · ${q.lesson}</span>
+            <span class="theme-badge">${q.type === `multi` ? `Multiple-Choice (mehrere richtig)` : `Single-Choice (eine richtig)`}</span>
+          </div>
+          <h3 class="quiz-question">${q.prompt}</h3>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${feedbackHtml}
+          <div class="quiz-actions">
+            <span class="mono-label">${quizState.submitted ? `Antwort ausgewertet` : `Auswahl treffen und prüfen`}</span>
+            ${!quizState.submitted
+              ? `<button type="button" class="btn btn-primary" ${quizState.selected.length === 0 ? `disabled` : ``} onclick="submitQuizAnswer()">Antwort prüfen</button>`
+              : `<button type="button" class="btn btn-primary" onclick="nextQuizQuestion()">${quizState.currentIndex + 1 < total ? `Nächste Frage` : `Auswertung anzeigen`}</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme === `dark` || saved.theme === `light`) appState.theme = saved.theme;
+            if (typeof saved.activeTab === `string`) appState.activeTab = saved.activeTab;
+            if (typeof saved.activeThemeId === `string`) appState.activeThemeId = saved.activeThemeId;
+            if (Array.isArray(saved.completedLessons)) appState.completedLessons = saved.completedLessons;
+            if (typeof saved.glossaryQuery === `string`) appState.glossaryQuery = saved.glossaryQuery;
+            if (typeof saved.glossaryCat === `string`) appState.glossaryCat = saved.glossaryCat;
+            if (saved.quizHistory && typeof saved.quizHistory === `object`) appState.quizHistory = saved.quizHistory;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      applyThemeUI();
+      updateKPIs();
+      renderMap();
+      renderModules();
+
+      const gInput = document.getElementById(`glossary-search-input`);
+      if (gInput) gInput.value = appState.glossaryQuery;
+      renderGlossaryChips();
+      filterGlossary();
+
+      startQuiz();
+      switchTab(appState.activeTab || `map`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script src="autosave.js"></script></body>
+</html>
